@@ -140,10 +140,30 @@ cp .env.example .env
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Powers `/api/chat` and `/api/analyze-photo`. Without it those routes return `NO_GEMINI_KEY` and the site uses its offline chatbot fallback. | For AI features |
 | `ADMIN_TOKEN` | Shared secret protecting the admin dashboard APIs. **If unset, the admin API is disabled and returns 503** rather than being left open. `admin.html` prompts for this value once and caches it in the browser. | For `admin.html` |
+| `TELECRM_ENTERPRISE_ID`, `TELECRM_TOKEN` | TeleCRM credentials for `/api/telecrm-lead`. Server only, never in browser files. On Apache hosting, `frontend/api/telecrm-lead.php` reads them from `kezza-secrets.php` placed one level above the web root (format in the PHP file). | For CRM sync |
 | `SHEET_WEBHOOK_URL` | Google Apps Script webhook that appends leads to the clinic spreadsheet. | Optional |
 | `LEAD_STORE_PATH` | Where captured leads are written as JSON (default `./data/leads.json`). This file is patient data — it is gitignored and must never be committed or deployed. | Optional |
 
 > **⚠️ Patient data:** `frontend/uploads/photos/` and the lead store hold personal health information. Both are gitignored. Never commit them, and never deploy them to the public web root.
+
+### Website lead callbacks
+
+The Google Sheet's `Leads` tab is the intake record. On Apache, deploy `frontend/api/lead.php` with `frontend/.htaccess` and the generated form scripts. The booking and estimator forms check the Apps Script receipt and offer WhatsApp when the Sheet write could not be confirmed.
+
+`google-apps-script/LeadCalendar.gs` runs independently of the versioned intake webhook. Add it to the existing **kezza Lead Capture** project, enable the Google Calendar API service with the identifier `Calendar`, and run `installLeadCalendarSync` once from the Kezza Manager 1 account. The installer validates the Sheet and Calendar and creates a five-minute trigger. The trigger uses the saved project code, so activating the Calendar worker does not require a new `/exec` deployment.
+
+- The worker starts at activation and picks up fresh rows marked `New` or `Pending`. Repeat WhatsApp numbers within 24 hours get one callback reminder.
+- Booking requests and appointment requests within three days with a selected time get a 15-minute callback target. Other new leads get a two-hour target. Reminders are scheduled during the clinic's 09:00–20:00 IST hours.
+- The worker creates a private event on Kezza Manager 1 and sends an invitation to `kezzaclinic@gmail.com`. The invite contains the lead reference and callback priority. The clinic account may need to accept the first invitation, depending on its Calendar settings.
+- Check Apps Script **Triggers** for one `syncLeadCalendar` time-driven trigger and **Executions** for its first completed run. Delivery failures are retried while the lead is fresh. The Calendar event ID is deterministic so retries do not send duplicate invitations.
+
+### Jaipur hair transplant enquiry pilot
+
+The English and Hindi hair transplant pages use the same short callback form. It shows a reference after the Sheets webhook acknowledges the request, keeps Call and WhatsApp available, and sends `kezza_callback_confirmed` to the existing GA4 stream. The GA4 key event counts once per session. No form fields or lead reference are included in the analytics event.
+
+The Jaipur Business Profile website field points to `/locations/jaipur/` with `utm_source=google_business_profile&utm_medium=organic&utm_campaign=jaipur_hair_callback`. The branch page links to the callback form. For a direct campaign link, use `/hair-transplant/#jaipur-hair-callback` or `/hi/hair-transplant/#jaipur-hair-callback` and put campaign parameters before the anchor. Use `utm_campaign=jaipur_hair_callback` with `utm_source=instagram&utm_medium=social` for Instagram or `utm_source=google&utm_medium=cpc` for an approved Search campaign. The form records a fixed channel label in the clinic's lead tracker.
+
+Measure page traffic in GA4 and track unique enquiries, reached leads, bookings and completed consultations in the clinic records. The Google Apps Script function `logJaipurHairLeadTrend` reads the live Sheet and reports unique Jaipur scalp transplant enquiries and staff-recorded outreach for the two most recent complete seven-day periods. Treat 90% as the target increase in unique enquiries versus the preceding comparable seven-day period. Divide the change in unique enquiries by the preceding period's total. A zero prior count has no percentage change.
 
 ---
 

@@ -34,7 +34,7 @@ QUICK = [
 HAIR = [
     ("Hair Transplant", "/hair-transplant/", None, None),
     ("PRP Therapy", "/prp-therapy/", None, None),
-    ("GFC Therapy", "/gfc/", "gfc-treatment", "/prp-therapy/#gfc-therapy"),
+    ("GFC Therapy", "/gfc/", None, None),
     ("White Hair Removal", "/white-hair-removal/", None, None),
     ("Electrolysis", "/electrolysis/", None, None),
     ("Hair Wig &amp; Replacement", "/hair-wig/", None, None),
@@ -42,11 +42,11 @@ HAIR = [
 ]
 SKIN = [  # same order and names as the Skin Services menu in the header
     ("Hydra Facial", "/hydra-facial/", "hydra-facial", "/skin-services.html#hydra-facial"),
-    ("Acne &amp; Acne Scars", "/acne/", "acne-treatment", "/skin-services.html#acne"),
-    ("Pigmentation &amp; Melasma", "/pigmentation/", "pigmentation-treatment", "/skin-services.html#pigmentation"),
-    ("Botox &amp; Fillers", "/dermal-fillers/", "botox", "/skin-services.html#botox"),
-    ("Dark Circle Treatment", "/dark-circles/", "dark-circles-treatment", "/skin-services.html#dark-circles"),
-    ("Stretch Marks", "/stretch-marks/", "stretch-marks", "/skin-services.html#stretch-marks"),
+    ("Acne &amp; Acne Scars", "/acne/", None, None),
+    ("Pigmentation &amp; Melasma", "/pigmentation/", None, None),
+    ("Botox &amp; Fillers", "/dermal-fillers/", None, None),
+    ("Dark Circle Treatment", "/dark-circles/", None, None),
+    ("Stretch Marks", "/stretch-marks/", None, None),
     ("Medical Dermatology", "/medical-dermatology/", "medical-dermatology", "/skin-services.html#medical-derma"),
     ("Laser Hair Removal", "/laser-hair-removal/", "laser-hair-removal", "/skin-services.html#laser"),
     ("Skin Consultation", "/skin-consultation/", "skin-consultation", "/skin-services.html#consultation"),
@@ -65,7 +65,7 @@ def footer(root):
     def u(href):
         if not root or href.startswith(("http", "tel:", "mailto:")):
             return href
-        return href.lstrip("/")
+        return href.lstrip("/") or "/"
 
     def link(text, href, tid=None, fb=None):
         if tid:

@@ -107,9 +107,12 @@
     });
   }
   function p() {
+    // translate="no" keeps Google Translate off phone numbers. No class is added to them: a class takes a
+    // plain phone link out of the page's own link style (".pg-page a:not([class])"), so it showed in
+    // the browser's default blue when the page was opened directly.
     var e = document.querySelectorAll('a[href^="tel:"], .btn-nav-call, .dock-call');
     e.forEach(function(t) {
-      t.classList.add("notranslate"), t.setAttribute("translate", "no");
+      t.setAttribute("translate", "no");
     });
     var n = document.querySelectorAll(".nav-logo, .footer-logo, .brand-name");
     n.forEach(function(t) {

@@ -929,3 +929,17 @@ h1, .hero-h1, .hero-main-heading, .dc-hero-title, .sm-hero-title, .pmu-hero-cont
         box-sizing: border-box !important;
     }
 }
+
+/* ── 11. Page open: a short fade-in on every page load ──
+   Opacity only, on <body>: nothing moves, so the fixed header and floating buttons stay put, and the
+   script that wraps the page content after loading cannot restart it. It starts at 0.3, not 0, so the
+   first paint is not delayed. Page-to-page clicks are animated by js/soft-navigation.js.
+   Section 7 switches this off for "Reduce motion". */
+body {
+    animation: kz-page-open 0.4s ease-out;
+}
+
+@keyframes kz-page-open {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}

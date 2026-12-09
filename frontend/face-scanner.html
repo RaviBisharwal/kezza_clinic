@@ -15,7 +15,7 @@
 <noscript><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap\"/></noscript>
 <link as="style" href="/css/fa-subset.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/fa-subset.min.css" rel="stylesheet"/></noscript>
-    <link rel="stylesheet" href="css/bundle-face-scanner.min.css?v=a13d1596"><!-- built by tools/build-css.js from: face-scanner-styles.css, quick-actions.css, services-navigation.css, kezza-ai.css, responsive.css, scroll-3d.css, mobile-pro.css, site-footer.css, genuine-reviews.css, site-quality.css, header-pro.css, mobile-perf.css -->
+    <link rel="stylesheet" href="css/bundle-face-scanner.min.css?v=5681aea9"><!-- built by tools/build-css.js from: face-scanner-styles.css, quick-actions.css, services-navigation.css, kezza-ai.css, responsive.css, scroll-3d.css, mobile-pro.css, site-footer.css, genuine-reviews.css, site-quality.css, header-pro.css, mobile-perf.css -->
 <link href="/images/fallbacks/favicon.png" rel="icon" type="image/png"/>
 <link href="https://www.kezza.co.in/face-scanner.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
@@ -172,7 +172,7 @@
 </div>
 </div>
 </nav>
-<section class="scanner-hero" style="padding-top: clamp(28px, 3.5vw, 42px); min-height: auto;">
+<section class="scanner-hero">
 <div class="scanner-hero-content">
 <div class="scanner-badge">
 <i class="fas fa-microscope"></i>
@@ -184,7 +184,7 @@
 <i class="fas fa-shield-alt"></i>
 <span>Preliminary screening only — not a medical diagnosis. Verified by Kezza specialists.</span>
 </div>
-<div class="hero-actions" style="margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+<div class="hero-actions">
 <a class="btn-scanner-gold" href="#step1" id="btnHeroStart" style="padding: 0.75rem 1.6rem; font-size: 0.95rem; font-weight: 700;">
 <i class="fas fa-camera"></i> Start AI Scanner Now
 </a>
@@ -292,6 +292,10 @@ Capture Photo
 Upload Photo from Device
 <input accept="image/*" capture="environment" id="photoUpload" type="file"/>
 </label>
+<button class="btn-scanner-gold" disabled="" id="btnProceed">
+Continue to Questions
+<i class="fas fa-arrow-right"></i>
+</button>
 <div class="photo-tips">
 <h4><i class="fas fa-lightbulb"></i> Tips for best results</h4>
 <ul>
@@ -301,10 +305,6 @@ Upload Photo from Device
 <li><i class="fas fa-hand-paper"></i> Hold camera steady</li>
 </ul>
 </div>
-<button class="btn-scanner-gold" disabled="" id="btnProceed">
-Continue to Questions
-<i class="fas fa-arrow-right"></i>
-</button>
 </div>
 </div>
 <canvas id="captureCanvas" style="display:none"></canvas>
@@ -783,7 +783,7 @@ Start Over
                 <div class="footer-column">
                     <p class="footer-nav-title">Quick Links</p>
                     <ul>
-                        <li><a href="">Home</a></li>
+                        <li><a href="/">Home</a></li>
                         <li><a href="about/">About Us</a></li>
                         <li><a href="locations/">Our Clinics</a></li>
                         <li><a href="blog/">Hair &amp; Skin Blog</a></li>
@@ -800,7 +800,7 @@ Start Over
                     <ul>
                         <li><a href="hair-transplant/">Hair Transplant</a></li>
                         <li><a href="prp-therapy/">PRP Therapy</a></li>
-                        <li><a href="prp-therapy/#gfc-therapy" data-pseo="gfc-treatment" data-pseo-fallback="prp-therapy/#gfc-therapy">GFC Therapy</a></li>
+                        <li><a href="gfc/">GFC Therapy</a></li>
                         <li><a href="white-hair-removal/">White Hair Removal</a></li>
                         <li><a href="electrolysis/">Electrolysis</a></li>
                         <li><a href="hair-wig/">Hair Wig &amp; Replacement</a></li>
@@ -811,11 +811,11 @@ Start Over
                     <p class="footer-nav-title"><a href="skin-services.html">Skin Services</a></p>
                     <ul>
                         <li><a href="skin-services.html#hydra-facial" data-pseo="hydra-facial" data-pseo-fallback="skin-services.html#hydra-facial">Hydra Facial</a></li>
-                        <li><a href="skin-services.html#acne" data-pseo="acne-treatment" data-pseo-fallback="skin-services.html#acne">Acne &amp; Acne Scars</a></li>
-                        <li><a href="skin-services.html#pigmentation" data-pseo="pigmentation-treatment" data-pseo-fallback="skin-services.html#pigmentation">Pigmentation &amp; Melasma</a></li>
-                        <li><a href="skin-services.html#botox" data-pseo="botox" data-pseo-fallback="skin-services.html#botox">Botox &amp; Fillers</a></li>
-                        <li><a href="skin-services.html#dark-circles" data-pseo="dark-circles-treatment" data-pseo-fallback="skin-services.html#dark-circles">Dark Circle Treatment</a></li>
-                        <li><a href="skin-services.html#stretch-marks" data-pseo="stretch-marks" data-pseo-fallback="skin-services.html#stretch-marks">Stretch Marks</a></li>
+                        <li><a href="acne/">Acne &amp; Acne Scars</a></li>
+                        <li><a href="pigmentation/">Pigmentation &amp; Melasma</a></li>
+                        <li><a href="dermal-fillers/">Botox &amp; Fillers</a></li>
+                        <li><a href="dark-circles/">Dark Circle Treatment</a></li>
+                        <li><a href="stretch-marks/">Stretch Marks</a></li>
                         <li><a href="skin-services.html#medical-derma" data-pseo="medical-dermatology" data-pseo-fallback="skin-services.html#medical-derma">Medical Dermatology</a></li>
                         <li><a href="laser-hair-removal/" data-pseo="laser-hair-removal" data-pseo-fallback="skin-services.html#laser">Laser Hair Removal</a></li>
                         <li><a href="skin-services.html#consultation" data-pseo="skin-consultation" data-pseo-fallback="skin-services.html#consultation">Skin Consultation</a></li>
@@ -895,14 +895,14 @@ Start Over
 <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
 <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
 <script defer="" src="js/mobile-menu.min.js?v=eebe86c8"></script>
-<script defer="" src="js/telecrm.min.js?v=61919537"></script>
-<script defer="" src="js/services-navigation.min.js?v=39b863da"></script>
-<script defer="" src="js/face-scanner-script.min.js?v=9d40ec80"></script>
-<script defer="" src="js/quick-actions.min.js?v=232eb1d5"></script>
+<script defer="" src="js/telecrm.min.js?v=735d68b5"></script>
+<script defer="" src="js/services-navigation.min.js?v=2ef23824"></script>
+<script defer="" src="js/face-scanner-script.min.js?v=d41088d9"></script>
+<script defer="" src="js/quick-actions.min.js?v=6fa0b445"></script>
 <script defer="" src="js/smooth-scroll.min.js?v=9002ff5f"></script>
-<script defer="" src="js/scanner-launch.min.js?v=6aa890cb"></script>
+<script defer="" src="js/scanner-launch.min.js?v=bc141d1d"></script>
 <script defer="" src="js/scroll-3d.min.js?v=1903617f"></script>
-<script defer="" src="js/translate.min.js?v=70bbb3cd"></script>
+<script defer="" src="js/translate.min.js?v=3b52c48c"></script>
 <script defer="" src="js/pro-animations.min.js?v=97970ce8"></script>
 </body>
 </html>

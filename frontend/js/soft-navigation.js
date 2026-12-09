@@ -31,12 +31,37 @@
         'mobile-perf.css',
         'upgrades-pro.css'
     ]);
+    // The AI scanner page runs as its own app (camera, timers, saved session). It is always opened and
+    // left with a full page load, so nothing of it keeps running or showing on the next page.
+    // The booking confirmation page fills in the patient's reference and details from a script that also
+    // sends analytics events, which a page switch does not run: without a full load, Back showed
+    // "KZ-PENDING" in place of the reference.
+    var FULL_LOAD_PAGE = /\/(?:face-scanner|consultation-confirmed)(?:\.html|\/|$)/i;
+    // Pages in Hindi (/hi/...) and, once a visitor has chosen हिंदी, pages shown through Google Translate
+    // are opened with a full page load: the language switcher and the translation then start from the
+    // new page itself, as on a direct visit.
+    var HINDI_PAGE = /^\/hi(?:\/|$)/i;
+    // Outside the header and footer, a page's HTML can bring these. After a page switch they show only
+    // if the new page has them too: other pages' CSS may not style them, and they would then appear
+    // as plain text (skip link) or as a large logo above the content (logo watermark). A page that has
+    // one gets it even when the first page of the visit had none.
+    var PAGE_FURNITURE = ['a.skip-to-content', '.scroll3d-bg'];
+    // These stay on screen between pages, but each page has its own version: on treatment pages the
+    // floating dock's "Book Visit" goes to the page's own form (#schedule-assessment), which other pages
+    // do not have, and one article has its doctor's own numbers. Their links follow the page shown.
+    var PAGE_BARS = ['#floatingQuickDock', '.social-sidebar'];
     var outlet;
+    // Between showing a page and running its scripts, its forms have no handler yet.
+    var routeScriptsPending = false;
+    var heldSubmit = null;
+    // Site-wide scripts loaded in this visit (by the first page's HTML or since): each runs once and stays.
+    var siteScripts = new Set();
     var routeStyles = new Set();
+    var styleLoads = new WeakMap();
     var currentRuntime = null;
     var activeRequest = null;
     var navigationSequence = 0;
-    var initialRouteLeft = false;
+    var shownRequest = 0;
     var routeEventMarker = '__kezzaRouteNavigationHandled';
     var codeCache = new Map();
     var baseUrl = window.location.href;
@@ -138,7 +163,11 @@
         elements.forEach(function (element) {
             ['href', 'src', 'poster', 'action', 'formaction'].forEach(function (attribute) {
                 if (element.hasAttribute(attribute)) {
-                    element.setAttribute(attribute, normalizedUrl(element.getAttribute(attribute), referenceUrl));
+                    var value = element.getAttribute(attribute);
+                    // In-page references (#section) stay as written, as on a direct visit: page scripts
+                    // compare them with "#" + id, and an SVG <use href="#icon"> needs them that way.
+                    if (value.charAt(0) === '#') return;
+                    element.setAttribute(attribute, normalizedUrl(value, referenceUrl));
                 }
             });
             if (element.hasAttribute('srcset')) {
@@ -165,45 +194,109 @@
         });
     }
 
+    // Loads the next page's stylesheets without applying them (media=print) and resolves to a function
+    // that applies them and removes the others. navigate() calls it only when it shows that page, so a
+    // navigation that is cancelled or overtaken by a newer one leaves the page on screen as it is.
     function loadRouteStyles(sourceDocument, sourceUrl) {
-        var desired = routeStylesFrom(sourceDocument, sourceUrl);
-        var desiredHrefs = new Set(desired.map(function (entry) { return entry.href; }));
-        var additions = desired.filter(function (entry) {
-            return !Array.from(routeStyles).some(function (existing) {
+        var links = routeStylesFrom(sourceDocument, sourceUrl).map(function (entry) {
+            var link = Array.from(routeStyles).find(function (existing) {
                 return existing.href === entry.href;
             });
-        });
-
-        return Promise.all(additions.map(function (entry) {
-            return new Promise(function (resolve) {
-                var link = document.createElement('link');
-                link.rel = 'stylesheet';
-                link.href = entry.href;
-                link.media = 'print';
-                link.dataset.kzRouteStyle = 'true';
-                var completed = false;
-                var timeoutId;
+            if (link) return link;
+            link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = entry.href;
+            link.media = 'print';
+            link.dataset.kzRouteStyle = 'true';
+            styleLoads.set(link, new Promise(function (resolve) {
+                var timeoutId = window.setTimeout(resolve, 3000);
                 var finish = function () {
-                    if (completed) return;
-                    completed = true;
                     window.clearTimeout(timeoutId);
-                    link.media = 'all';
-                    routeStyles.add(link);
                     resolve();
                 };
                 link.addEventListener('load', finish, { once: true });
                 link.addEventListener('error', finish, { once: true });
-                document.head.appendChild(link);
-                timeoutId = window.setTimeout(finish, 3000);
+            }));
+            document.head.appendChild(link);
+            routeStyles.add(link);
+            return link;
+        });
+
+        // A stylesheet still loading for an earlier navigation is waited for, not loaded twice.
+        return Promise.all(links.map(function (link) { return styleLoads.get(link); })).then(function () {
+            return function applyRouteStyles() {
+                var wanted = new Set(links);
+                links.forEach(function (link) {
+                    if (styleLoads.has(link)) link.media = 'all';
+                });
+                Array.from(routeStyles).forEach(function (link) {
+                    if (!wanted.has(link)) {
+                        link.remove();
+                        routeStyles.delete(link);
+                    }
+                });
+            };
+        });
+    }
+
+    // A body-level part of the next page with its addresses made absolute. In-page links (#...) stay as
+    // they are, so they work on whichever page is shown, as on a direct visit.
+    function pagePartCopy(source, sourceUrl) {
+        var copy = source.cloneNode(true);
+        [copy].concat(Array.from(copy.querySelectorAll('*'))).forEach(function (element) {
+            ['href', 'src', 'poster'].forEach(function (attribute) {
+                var value = element.getAttribute(attribute);
+                if (value && value.charAt(0) !== '#') element.setAttribute(attribute, normalizedUrl(value, sourceUrl));
             });
-        })).then(function () {
-            Array.from(routeStyles).forEach(function (link) {
-                if (!desiredHrefs.has(link.href)) {
-                    link.remove();
-                    routeStyles.delete(link);
+        });
+        return copy;
+    }
+
+    function matchPageFurniture(sourceDocument, sourceUrl) {
+        PAGE_FURNITURE.forEach(function (selector) {
+            var source = sourceDocument.querySelector('body > ' + selector);
+            var elements = document.querySelectorAll('body > ' + selector);
+            if (source && !elements.length) {
+                var nav = document.querySelector('body > .navbar');
+                document.body.insertBefore(pagePartCopy(source, sourceUrl), nav || document.body.firstChild);
+                return;
+            }
+            elements.forEach(function (element) {
+                if (!source) {
+                    element.setAttribute('data-kz-route-hidden', '');
+                    return;
+                }
+                element.removeAttribute('data-kz-route-hidden');
+                // The skip link leads to the new page's own start (#home on the home page, #content-start
+                // on most others).
+                var href = source.getAttribute('href');
+                if (href && element.getAttribute('href') !== href) {
+                    element.setAttribute('href', href.charAt(0) === '#' ? href : normalizedUrl(href, sourceUrl));
                 }
             });
         });
+        PAGE_BARS.forEach(function (selector) {
+            var bar = document.querySelector('body > ' + selector);
+            if (!bar) return;
+            var source = sourceDocument.querySelector('body > ' + selector);
+            if (!source) {
+                bar.setAttribute('data-kz-route-hidden', '');
+                return;
+            }
+            bar.removeAttribute('data-kz-route-hidden');
+            // The same element is kept (scripts hold it); its links and labels come from the new page.
+            var copy = pagePartCopy(source, sourceUrl);
+            if (bar.innerHTML !== copy.innerHTML) bar.innerHTML = copy.innerHTML;
+        });
+    }
+
+    function elementForHash(hash) {
+        if (!hash || hash.length < 2) return null;
+        var id = hash.slice(1);
+        try {
+            id = decodeURIComponent(id);
+        } catch (error) {}
+        return document.getElementById(id);
     }
 
     function replaceRouteStyles(sourceDocument) {
@@ -277,7 +370,37 @@
         });
     }
 
-    function updateActiveNavigation(url) {
+    // The header marks the same items as the new page's own HTML does (on treatment pages: SERVICES and
+    // the page's entry in the services menu), so it looks as it does when that page is opened directly.
+    function updateActiveNavigation(url, sourceDocument) {
+        var sourceMenu = sourceDocument && sourceDocument.querySelector('.nav-menu');
+        if (sourceMenu) {
+            // A header link and its counterpart in the new page's header: same address (or id) and same
+            // classes. Several links can share an address (the drawer logo and "Home" both go to /).
+            var keyOf = function (link, reference) {
+                var address = '';
+                try {
+                    address = link.id ? '#' + link.id : new URL(link.getAttribute('href'), reference).pathname;
+                } catch (error) {}
+                var classes = Array.from(link.classList).filter(function (name) {
+                    return name !== 'active' && name !== 'notranslate';
+                }).sort().join(' ');
+                return address + ' ' + classes;
+            };
+            var sourceLinks = Array.from(sourceMenu.querySelectorAll('a[href]'));
+            var sourceKeys = sourceLinks.map(function (link) { return keyOf(link, url); });
+            var used = new Set();
+            document.querySelectorAll('.nav-menu a[href]').forEach(function (link) {
+                var key = keyOf(link, window.location.href);
+                var index = sourceKeys.findIndex(function (sourceKey, i) { return sourceKey === key && !used.has(i); });
+                var match = index === -1 ? null : sourceLinks[index];
+                if (match) used.add(index);
+                link.classList.toggle('active', !!match && match.classList.contains('active'));
+                if (match && match.getAttribute('aria-current') === 'page') link.setAttribute('aria-current', 'page');
+                else link.removeAttribute('aria-current');
+            });
+            return;
+        }
         var currentPath = url.pathname.replace(/index\.html$/, '');
         if (!currentPath.endsWith('/') && !/\.[a-z0-9]+$/i.test(currentPath)) currentPath += '/';
         document.querySelectorAll('.nav-menu a[href]').forEach(function (link) {
@@ -322,6 +445,8 @@
         var root = document.documentElement;
         var previousScrollBehavior = root.style.scrollBehavior;
         root.style.scrollBehavior = 'auto';
+        // Without this the scroll can still be smooth (seen on the home page).
+        void root.offsetWidth;
         window.scrollTo(0, Math.max(0, Number(top) || 0));
         root.style.scrollBehavior = previousScrollBehavior;
     }
@@ -550,19 +675,37 @@
             source.indexOf('footer-year') !== -1;
     }
 
-    async function loadRouteCode(sourceDocument, scripts, sourceUrl) {
+    // Resolves to the function that removes what the page's scripts set up, to null when another page was
+    // shown meanwhile, or to false when one of them could not be loaded.
+    async function loadRouteCode(sourceDocument, scripts, sourceUrl, isShown) {
         var routeCode = [];
+        var missingCode = false;
+        var siteScriptLoads = [];
         for (var index = 0; index < scripts.length; index += 1) {
             var script = scripts[index];
             if (script.hasAttribute('src')) {
                 var scriptUrl = new URL(script.getAttribute('src'), sourceUrl);
                 if (scriptUrl.origin !== window.location.origin) continue;
                 var filename = scriptUrl.pathname.split('/').pop();
-                if (!filename.endsWith('.js') || COMMON_SCRIPTS.has(filename)) continue;
-                if (!initialRouteLeft && scriptUrl.origin === window.location.origin &&
-                    Array.from(document.scripts).some(function (loadedScript) {
-                        return loadedScript.src && new URL(loadedScript.src).href === scriptUrl.href;
-                    })) continue;
+                if (!filename.endsWith('.js')) continue;
+                if (COMMON_SCRIPTS.has(filename)) {
+                    // A site-wide script that the first page did not have (the confirmation page has no
+                    // TeleCRM script, for example) is loaded once, as a normal script, and stays.
+                    if (!siteScripts.has(filename) && isShown()) {
+                        siteScripts.add(filename);
+                        var siteScript = document.createElement('script');
+                        siteScript.src = scriptUrl.href;
+                        siteScriptLoads.push(new Promise(function (resolve) {
+                            siteScript.addEventListener('load', resolve, { once: true });
+                            siteScript.addEventListener('error', resolve, { once: true });
+                            window.setTimeout(resolve, 5000);
+                        }));
+                        document.body.appendChild(siteScript);
+                    }
+                    continue;
+                }
+                // Page scripts run for every page shown, even when the first page already loaded
+                // the same file: its listeners are on elements that no longer exist.
                 try {
                     if (!codeCache.has(scriptUrl.href)) {
                         codeCache.set(scriptUrl.href, fetch(scriptUrl.href).then(function (response) {
@@ -574,11 +717,17 @@
                 } catch (error) {
                     codeCache.delete(scriptUrl.href);
                     console.error('Kezza page script failed to load', scriptUrl.href, error);
+                    missingCode = true;
                 }
             } else if (script.type !== 'application/ld+json' && !isTrackingScript(script)) {
                 routeCode.push(script.textContent || '');
             }
         }
+        // The page's own scripts may use them (TeleCRM), and its forms are held until those have run.
+        await Promise.all(siteScriptLoads);
+        // Another page was shown while these scripts were loading: they must not run on it.
+        if (!isShown()) return null;
+        if (missingCode) return false;
 
         var runtime = new createRouteRuntime();
         var globalHandlers = routeInlineHandlerNames(sourceDocument);
@@ -604,18 +753,34 @@
         var nav = document.querySelector('.navbar');
         var footer = document.querySelector('.footer');
         if (!nav || !footer) return false;
+        // Noted before makeOutlet() takes the first page's script tags out of the content.
+        Array.from(document.scripts).forEach(function (script) {
+            if (!script.src) return;
+            try {
+                siteScripts.add(new URL(script.src, window.location.href).pathname.split('/').pop());
+            } catch (error) {}
+        });
         outlet = document.getElementById('kz-route-outlet') || makeOutlet(nav, footer);
         if (!outlet) return false;
-        routeStyles = new Set(Array.from(document.head.querySelectorAll('link[rel~="stylesheet"][href]')).filter(function (link) {
+        // Stylesheets the page loads late (rel=preload, made a stylesheet once loaded) count too: one still
+        // loading when the visitor moves on would otherwise style every later page.
+        routeStyles = new Set(Array.from(document.head.querySelectorAll('link[rel~="stylesheet"][href], link[rel="preload"][as="style"][href]')).filter(function (link) {
             var name = new URL(link.href, window.location.href).pathname.split('/').pop();
             return name.indexOf('bundle-') === 0 ||
                 (new URL(link.href, window.location.href).pathname.indexOf('/css/') !== -1 && !excludedStyles.has(name));
         }));
         normalizeShellLinks();
 
+        // The first page's own <style> blocks (from its HTML and its page scripts) would otherwise stay
+        // for the whole visit and restyle every later page: remove them on leaving, as for later pages.
+        document.head.querySelectorAll('style:not([id])').forEach(function (style) {
+            style.dataset.kzRouteInlineStyle = 'true';
+        });
+
         var style = document.createElement('style');
         style.id = 'kz-soft-navigation-style';
         style.textContent = [
+            '[data-kz-route-hidden]{display:none!important}',
             '#kz-soft-nav-progress{position:fixed;z-index:10001;top:0;left:0;width:100%;height:3px;pointer-events:none;opacity:0;transition:opacity .18s ease}',
             '#kz-soft-nav-progress::before{content:"";display:block;width:100%;height:100%;background:#00afc0;transform:scaleX(0);transform-origin:left;transition:transform .22s ease}',
             '#kz-soft-nav-progress.is-loading{opacity:1}',
@@ -644,9 +809,21 @@
         if (outlet) outlet.classList.toggle('is-loading', active);
     }
 
-    function loadRouteImages() {
+    // A newly opened page fades in and rises a little; only the content between header and footer moves.
+    // Without the rise (a #section link, already in place) it only brightens from the loading dim.
+    function playPageEnter(rise) {
+        if (!outlet.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        outlet.animate(rise
+            ? [{ opacity: 0.3, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }]
+            : [{ opacity: 0.62 }, { opacity: 1 }],
+        { duration: 400, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }
+
+    // takenToSection: false when the visitor is not being taken to a #section (a page opened at its
+    // top, or Back/Forward to a saved place), so no booking-section entrance is due.
+    function loadRouteImages(takenToSection) {
         if (window.KezzaQuickActions && typeof window.KezzaQuickActions.refresh === 'function') {
-            window.KezzaQuickActions.refresh();
+            window.KezzaQuickActions.refresh(takenToSection);
         }
         if (window.KezzaMediaFallbacks && typeof window.KezzaMediaFallbacks.refresh === 'function') {
             window.KezzaMediaFallbacks.refresh();
@@ -697,7 +874,7 @@
             var prepared = prepareSourceContent(sourceDocument, finalUrl.href);
             if (!prepared) throw new Error('This page uses a separate layout');
 
-            await loadRouteStyles(sourceDocument, finalUrl.href);
+            var applyRouteStyles = await loadRouteStyles(sourceDocument, finalUrl.href);
             if (requestId !== navigationSequence) return;
 
             if (settings.push) {
@@ -721,39 +898,74 @@
             var persistentBodyClasses = Array.from(document.body.classList).filter(function (name) {
                 return /^(?:kezza-chat|ks-modal|kz-modal|nav-drawer|services-menu|is-scrolling)/.test(name);
             });
+            // <body> survives a page switch: remove what the previous page put there for itself.
+            document.querySelectorAll('body > .wa-followup-backdrop, body > [data-kz-page-only]').forEach(function (element) {
+                element.remove();
+            });
+            // The fade-in on <body> belongs to the first page load only: without this, a new page's stylesheet
+            // that arrives late would start it again, header and all.
+            document.body.style.animation = 'none';
+            applyRouteStyles();
             outlet.replaceChildren(prepared.content);
+            shownRequest = requestId;
+            routeScriptsPending = true;
+            heldSubmit = null;
+            matchPageFurniture(sourceDocument, finalUrl.href);
             document.body.className = sourceDocument.body.className;
             persistentBodyClasses.forEach(function (name) { document.body.classList.add(name); });
             updateHead(sourceDocument, finalUrl.href);
             replaceRouteStyles(sourceDocument);
-            updateActiveNavigation(new URL(window.location.href));
+            updateActiveNavigation(new URL(window.location.href), sourceDocument);
             baseUrl = finalUrl.href;
             normalizeShellLinks(baseUrl);
+            // A link to a whole page opens at its top at once and plays its entrance there. With a #section,
+            // or on Back/Forward, the place is only set after the page's scripts: the dim stays until then.
+            var opensAtTop = Boolean(settings.push) && !finalUrl.hash;
+            if (opensAtTop) {
+                outlet.classList.remove('is-loading');
+                scrollToInstant(0);
+                playPageEnter(true);
+            }
             try {
-                currentRuntime = await loadRouteCode(sourceDocument, prepared.scripts, finalUrl.href);
+                var dispose = await loadRouteCode(sourceDocument, prepared.scripts, finalUrl.href, function () {
+                    return shownRequest === requestId;
+                });
+                if (dispose === false && shownRequest === requestId) {
+                    // Without its scripts the page's forms would be sent by the browser itself (name and
+                    // number in the web address, enquiry lost): open it again with a full page load.
+                    window.location.reload();
+                    return;
+                }
+                // A newer page may have been shown while this page's scripts were loading.
+                if (shownRequest === requestId) currentRuntime = dispose;
+                else if (dispose) dispose();
             } catch (error) {
                 console.error('Kezza route behavior could not start', error);
             }
+            if (shownRequest === requestId) releaseHeldSubmit();
 
-            loadRouteImages();
-            initialRouteLeft = true;
+            if (shownRequest !== requestId) return;
+            loadRouteImages(settings.push ? Boolean(finalUrl.hash) : !settings.restoreScroll);
 
-            if (requestId !== navigationSequence) return;
             var destination = new URL(window.location.href);
             if (!settings.push && settings.restoreScroll && Number.isFinite(settings.scrollY)) {
                 scrollToInstant(settings.scrollY);
             } else if (destination.hash) {
-                var target = document.getElementById(decodeURIComponent(destination.hash.slice(1)));
+                var target = elementForHash(destination.hash);
                 if (target) target.scrollIntoView({ block: 'start' });
                 else scrollToInstant(0);
             } else if (!settings.push && Number.isFinite(settings.scrollY)) {
                 scrollToInstant(settings.scrollY);
-            } else {
+            } else if (!opensAtTop) {
+                // (A page opened at its top is left alone: the visitor may have scrolled since.)
                 scrollToInstant(0);
             }
+            // A #section link: the section is in place now (unless an even newer page is on its way).
+            if (settings.push && finalUrl.hash && requestId === navigationSequence) playPageEnter(false);
 
             var heading = outlet.querySelector('h1');
-            if (heading) {
+            // Not if the visitor is already in a field of this page: on phones that would close the keyboard.
+            if (heading && !outlet.contains(document.activeElement)) {
                 if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
                 heading.focus({ preventScroll: true });
             }
@@ -773,6 +985,19 @@
         }
     }
 
+    function hindiChosen() {
+        try {
+            if (window.localStorage.getItem('kz_user_lang') === 'hi') return true;
+        } catch (error) {}
+        return /(?:^|;\s*)googtrans=[^;]*\/hi/.test(document.cookie);
+    }
+
+    function needsFullLoad(url) {
+        return FULL_LOAD_PAGE.test(url.pathname) ||
+            HINDI_PAGE.test(url.pathname) !== HINDI_PAGE.test(new URL(baseUrl).pathname) ||
+            hindiChosen();
+    }
+
     function shouldHandleLink(event, link) {
         if (!link || event.defaultPrevented || event.button !== 0 ||
             event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
@@ -788,7 +1013,7 @@
         } catch (error) {
             return false;
         }
-        if (url.origin !== window.location.origin || /\/face-scanner(?:\.html|\/|$)/i.test(url.pathname)) return false;
+        if (url.origin !== window.location.origin || needsFullLoad(url)) return false;
         if (/^\/api(?:\/|$)/i.test(url.pathname) || /\.(?:pdf|zip|rar|7z|docx?|xlsx?|pptx?|mp4|webm|mp3|wav|jpe?g|png|gif|webp|svg|ico)$/i.test(url.pathname)) return false;
         return true;
     }
@@ -811,10 +1036,50 @@
         navigate(targetUrl, { push: true, fallback: true });
     }
 
+    // A form shown before its page's scripts have run would be sent by the browser itself: the visitor's
+    // name and number would go into the web address and the enquiry nowhere. It is held, and sent again
+    // once the scripts have set it up. (Listens on window, so it runs before any other submit listener.)
+    function holdEarlySubmit(event) {
+        if (!routeScriptsPending || !outlet || !outlet.contains(event.target)) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        heldSubmit = event.target;
+    }
+
+    function releaseHeldSubmit() {
+        routeScriptsPending = false;
+        var form = heldSubmit;
+        heldSubmit = null;
+        if (form && form.isConnected && typeof form.requestSubmit === 'function') form.requestSubmit();
+    }
+
+    // Back/forward between #sections of the page already shown: scroll, and leave the content
+    // and its working scripts alone.
+    function showSection(url, state) {
+        navigationSequence += 1;
+        if (activeRequest) activeRequest.abort();
+        activeRequest = null;
+        setProgress(false);
+        var saved = state && Number.isFinite(state.kzScrollY) && state.kzScrollRestore !== false;
+        var section = elementForHash(url.hash);
+        if (saved) scrollToInstant(state.kzScrollY);
+        else if (section) section.scrollIntoView({ block: 'start' });
+        else scrollToInstant(0);
+    }
+
     function onPopState(event) {
         if (event[routeEventMarker]) return;
         event[routeEventMarker] = true;
         var currentUrl = new URL(window.location.href);
+        var shownUrl = new URL(baseUrl);
+        if (currentUrl.pathname === shownUrl.pathname && currentUrl.search === shownUrl.search) {
+            showSection(currentUrl, event.state);
+            return;
+        }
+        if (needsFullLoad(currentUrl)) {
+            window.location.reload();
+            return;
+        }
         if (event.state && Number.isFinite(event.state.kzScrollY)) {
             navigate(currentUrl, {
                 push: false,
@@ -828,8 +1093,9 @@
     }
 
     function start() {
-        if (!prepareInitialPage()) return;
+        if (FULL_LOAD_PAGE.test(window.location.pathname) || !prepareInitialPage()) return;
         document.addEventListener('click', onLinkClick, true);
+        window.addEventListener('submit', holdEarlySubmit, true);
         // Run ahead of legacy route listeners and claim each history event once.
         window.addEventListener('popstate', onPopState, true);
         history.scrollRestoration = 'manual';

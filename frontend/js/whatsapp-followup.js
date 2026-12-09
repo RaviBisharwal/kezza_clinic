@@ -113,6 +113,13 @@
 
     var clinicKey = details.clinic || 'Jaipur';
     var clinic = CLINIC_INFO[clinicKey] || CLINIC_INFO['Jaipur'];
+    var submitted = details.submitted !== false;
+    document.getElementById('kz-wa-title').textContent = !submitted ? 'Send Your Request on WhatsApp' :
+      (details.estimate ? 'Estimate Request Received' : 'Appointment Request Received');
+    document.getElementById('kz-wa-subtitle').textContent = submitted ?
+      'The clinic has received your request. You can also contact the team on WhatsApp.' :
+      'We could not confirm delivery from the website. Send these details directly to the clinic on WhatsApp.';
+    backdrop.querySelector('.wa-modal-icon i').className = submitted ? 'fas fa-check' : 'fab fa-whatsapp';
 
     document.getElementById('kz-wa-patient-name').textContent = details.name || 'Valued Patient';
     document.getElementById('kz-wa-treatment-name').textContent = details.treatment || 'Consultation';
@@ -139,9 +146,9 @@
     }
 
     // WhatsApp Message
-    var leadId = details.leadId || ('KEZZA-' + Math.floor(1000 + Math.random() * 9000));
     var msgLines = [
-      'Hi Kezza Clinic (' + clinicKey + '), I just booked a consultation on your website.',
+      'Hi Kezza Clinic (' + clinicKey + '), I would like to ' +
+        (details.estimate ? 'ask about my estimate.' : 'request a consultation.'),
       '',
       '👤 Name: ' + (details.name || ''),
       '🩺 Treatment: ' + (details.treatment || ''),
@@ -149,18 +156,20 @@
       details.date ? '📅 Date: ' + details.date : '',
       details.time ? '⏰ Preferred Slot: ' + details.time : '',
       details.estimate ? '💰 Online Estimate: ' + details.estimate : '',
-      '🆔 Reference: ' + leadId,
+      details.leadId ? '🆔 Reference: ' + details.leadId : '',
       '',
-      'Please confirm my appointment and share the clinic Google Maps location.'
+      details.estimate ? 'Please share the next steps.' : 'Please confirm availability and share the clinic Google Maps location.'
     ].filter(Boolean).join('\n');
 
     var waUrl = details.whatsappUrl || ('https://wa.me/' + clinic.phone + '?text=' + encodeURIComponent(msgLines));
     var directBtn = document.getElementById('kz-wa-direct-btn');
     directBtn.href = waUrl;
+    directBtn.innerHTML = '<i class="fab fa-whatsapp"></i> ' +
+      (details.estimate || !submitted ? 'Continue on WhatsApp' : 'Check Availability on WhatsApp');
 
     // Calendar (.ics) setup if date is present
     var calBtn = document.getElementById('kz-wa-cal-btn');
-    if (details.date) {
+    if (details.date && submitted) {
       calBtn.style.display = 'inline-flex';
       calBtn.onclick = function() {
         downloadIcsFile(details, clinic);
@@ -194,7 +203,7 @@
       'LOCATION:' + loc + '\n' +
       'DTSTART;VALUE=DATE:' + dtStr + '\n' +
       'DTEND;VALUE=DATE:' + dtStr + '\n' +
-      'STATUS:CONFIRMED\n' +
+      'STATUS:TENTATIVE\n' +
       'END:VEVENT\n' +
       'END:VCALENDAR';
 
@@ -216,11 +225,8 @@
     clinics: CLINIC_INFO
   };
 
-  // Auto-init modal markup on DOMContentLoaded
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', createModalHtml);
-  } else {
-    createModalHtml();
-  }
+  // The markup is built by show(), never on page load. It sits directly in <body>,
+  // so one built early would stay there when soft navigation replaces the page and
+  // removes its stylesheet, and would then appear unstyled below the footer.
 
 })();

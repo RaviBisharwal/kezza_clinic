@@ -83,6 +83,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Add print button (optional)
     const printBtn = document.createElement('button');
     printBtn.className = 'print-btn';
+    printBtn.setAttribute('data-kz-page-only', ''); // soft navigation removes it on leaving this page
     printBtn.innerHTML = '🖨️ Print';
     printBtn.style.cssText = `
         position: fixed;
@@ -201,6 +202,10 @@ function showNotification(message, duration = 3000) {
 
 // Keyboard navigation
 document.addEventListener('keydown', function(e) {
+    // These shortcuts belong to this page only. The listener can outlive it after soft navigation,
+    // and a second copy runs on a return visit.
+    if (e.defaultPrevented || !document.querySelector('.terms-section')) return;
+
     // Never hijack keys while the visitor is typing (chatbot, forms)
     if (e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
 
@@ -231,6 +236,7 @@ document.addEventListener('keydown', function(e) {
 document.addEventListener('DOMContentLoaded', function() {
     const shortcutsInfo = document.createElement('div');
     shortcutsInfo.className = 'shortcuts-info';
+    shortcutsInfo.setAttribute('data-kz-page-only', '');
     shortcutsInfo.innerHTML = `
         <small style="
             position: fixed;

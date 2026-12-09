@@ -628,6 +628,10 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #5eead4;outline-of
   .branch-selector{grid-template-columns:1fr}
   .branch-btn{min-height:42px}
 }
+/* Page open: the same short fade-in as the rest of the website */
+body{animation:kz-page-open .4s ease-out}
+@keyframes kz-page-open{from{opacity:.3}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){body{animation:none}}
 </style>
 </head>
 <body>

@@ -121,8 +121,7 @@ be reviewed separately.
   not send `PageView`.
 - Terms page (desktop/tablet): until the chatbot's "Ask Kezza!" bubble is dismissed it covers the *Print*
   button (the `P` shortcut still works). Moving the button was left for a design decision.
-- Admin API: when `ADMIN_TOKEN` is not set and `NODE_ENV` is not `production`, `server.js` accepts the built-in
-  token `kezza-admin-secret-2026`. Set `ADMIN_TOKEN` (or `NODE_ENV=production`) wherever the server is reachable.
+- Admin API: there is no built-in token. Set `ADMIN_TOKEN` or the admin API returns 503.
 
 ## How it was verified
 - **Styles:** every element on all 26 pages at desktop (1366 px), tablet (820 px) and phone (390 px) widths was

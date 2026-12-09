@@ -175,7 +175,9 @@
     function initWaTracking() {
         document.addEventListener('click', function (ev) {
             var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me/"]') : null;
-            if (!a) return;
+            // Soft navigation runs this file again while an earlier listener is still active: count a click once.
+            if (!a || ev.kzWaTracked) return;
+            ev.kzWaTracked = true;
             track('whatsapp_click', { link_location: a.getAttribute('data-cta') || 'page', page_path: location.pathname });
         }, { passive: true });
     }

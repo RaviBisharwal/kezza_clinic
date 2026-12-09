@@ -25,6 +25,8 @@ data/
 *.db
 *.sqlite
 *.sqlite3
+*.jsonl
+kezza-secrets.php
 *.zip
 *.tar
 *.gz

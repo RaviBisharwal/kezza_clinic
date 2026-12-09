@@ -558,6 +558,12 @@
                 kz_hp: ''
             };
 
+            // TeleCRM gets the lead from here, once the form has passed its checks, with the same
+            // reference number as the confirmation page (telecrm.js does not listen to this form).
+            if (window.KezzaTeleCRM && typeof window.KezzaTeleCRM.sendLead === 'function') {
+                try { window.KezzaTeleCRM.sendLead(payload); } catch (crmErr) { /* ignore */ }
+            }
+
             // Enter loading state
             isSubmitting = true;
             submitBtn.disabled = true;
@@ -619,33 +625,19 @@
             }
 
             if (syncSuccess) {
-                // Track GA4, GTM and Meta Pixel Lead event with specific procedure
+                // Tell Google Tag Manager about the lead, with the chosen procedure
                 try {
                     window.dataLayer = window.dataLayer || [];
                     window.dataLayer.push({
                         event: 'generate_lead',
-                        lead_id: leadId,
+                        lead_id: returnedLeadId,
                         treatment: combinedTreatment,
                         category: concernVal,
                         clinic: clinicVal,
                         slot: preferredSlotVal
                     });
-                    if (typeof gtag === 'function') {
-                        gtag('event', 'generate_lead', {
-                            event_category: 'consultation',
-                            event_label: combinedTreatment,
-                            clinic: clinicVal,
-                            value: 1
-                        });
-                    }
-                    if (typeof fbq === 'function') {
-                        fbq('track', 'Lead', {
-                            content_name: combinedTreatment,
-                            content_category: concernVal,
-                            clinic_location: locationVal,
-                            slot: preferredSlotVal
-                        });
-                    }
+                    // gtag 'generate_lead' and the Meta Pixel 'Lead' are fired once, by
+                    // consultation-confirmed.html; firing them here too would count each lead twice.
                 } catch (pxErr) {
                     console.warn('[Analytics Lead Warning]:', pxErr);
                 }
@@ -707,8 +699,6 @@
 
             // Build URL params as a lightweight fallback
             const p = new URLSearchParams({
-                name:    lead.name        || '',
-                phone:   lead.whatsapp    || lead.phone || '',
                 service: lead.treatment   || lead.category || '',
                 branch:  lead.clinic      || '',
                 time:    lead.preferredSlot || '',

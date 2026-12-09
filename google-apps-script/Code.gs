@@ -1,6 +1,6 @@
 /**
  * Kezza Clinic — Google Apps Script Lead Webhook (doPost)
- * Connected to Sheet ID: 1irDNf3n2se1R-lQEw3EFCYY2zaL5xD9mhDEgf0VV1gI
+ * Writes to the Leads tab of the clinic workbook.
  * Handles leads from:
  *   1. Contact Us Form ("Contact Us Form")
  *   2. AI Face & Scalp Scanner Modal ("AI Scanner Modal")
@@ -17,11 +17,52 @@
  *   - Column Q+ protection (never touches or overwrites column Q onward)
  */
 
-function doGet(e) {
-  return ContentService.createTextOutput(JSON.stringify({
-    status: "OK",
-    message: "Kezza Lead API is running"
-  })).setMimeType(ContentService.MimeType.JSON);
+var LEAD_WORKBOOK_ID = "1irDNf3n2se1R-lQEw3EFCYY2zaL5xD9mhDEgf0VV1gI";
+var LEAD_SHEET_NAME = "Leads";
+var LEAD_SHEET_WIDTH = 16;
+var LEAD_TIME_ZONE = "Asia/Kolkata";
+var LEAD_ID_PATTERN = /^KEZZA-[A-Za-z0-9][A-Za-z0-9_-]{0,53}$/;
+
+function getLeadSheet_() {
+  var sheet = SpreadsheetApp.openById(LEAD_WORKBOOK_ID).getSheetByName(LEAD_SHEET_NAME);
+  if (!sheet) throw new Error("Lead worksheet is missing.");
+  return sheet;
+}
+
+function getLeadColumns_(headers) {
+  var columns = Object.create(null);
+  headers.forEach(function(header, index) {
+    var name = String(header).trim().toLowerCase().replace(/\s+/g, " ");
+    if (name && columns[name] === undefined) columns[name] = index;
+  });
+  // The existing Leads tab stores its generated reference in column A with a blank A1.
+  if (columns["lead id"] === undefined && !String(headers[0]).trim()) columns["lead id"] = 0;
+  ["lead id", "date & time", "whatsapp"].forEach(function(name) {
+    if (columns[name] === undefined) throw new Error("Missing lead column: " + name);
+  });
+  return columns;
+}
+
+function normalizeLeadPhone_(value) {
+  var digits = String(value || "").replace(/\D/g, "");
+  if (/^91[6-9]\d{9}$/.test(digits)) digits = digits.slice(2);
+  if (/^0[6-9]\d{9}$/.test(digits)) digits = digits.slice(1);
+  return /^[6-9]\d{9}$/.test(digits) ? digits : "";
+}
+
+function leadResponse_(body) {
+  return ContentService.createTextOutput(JSON.stringify(body))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet() {
+  try {
+    getLeadColumns_(getLeadSheet_().getRange(1, 1, 1, LEAD_SHEET_WIDTH).getValues()[0]);
+    return leadResponse_({ status: "OK", message: "Kezza lead worksheet is readable" });
+  } catch (err) {
+    console.error("Lead worksheet health check failed: " + err.message);
+    return leadResponse_({ status: "ERROR", message: "Kezza lead worksheet is unavailable" });
+  }
 }
 
 function doPost(e) {
@@ -62,13 +103,7 @@ function doPost(e) {
     var name = (rawData.name || rawData.Name || rawData.full_name || "").toString().trim();
     var rawPhone = (rawData.whatsapp || rawData.WhatsApp || rawData.phone || rawData.mobile_number || "").toString().trim();
     
-    // Normalize phone (strip +91 or leading 0, keep last 10 digits)
-    var cleanPhone = rawPhone.replace(/[\s\-\+]/g, "").replace(/\D/g, "");
-    if (cleanPhone.length === 12 && cleanPhone.indexOf("91") === 0) {
-      cleanPhone = cleanPhone.substring(2);
-    } else if (cleanPhone.length === 11 && cleanPhone.indexOf("0") === 0) {
-      cleanPhone = cleanPhone.substring(1);
-    }
+    var cleanPhone = normalizeLeadPhone_(rawPhone);
 
     // Server-side validation
     if (!name || name.length < 2) {
@@ -78,7 +113,7 @@ function doPost(e) {
       })).setMimeType(ContentService.MimeType.JSON);
     }
 
-    if (!cleanPhone || cleanPhone.length !== 10 || !/^[6-9]\d{9}$/.test(cleanPhone)) {
+    if (!cleanPhone) {
       return ContentService.createTextOutput(JSON.stringify({
         ok: false,
         error: "Valid 10-digit Indian WhatsApp number is required."
@@ -86,46 +121,40 @@ function doPost(e) {
     }
 
     // 3. Open Spreadsheet & Sheet
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss.getActiveSheet();
-
-    // Verify row 1 headers
-    var lastCol = Math.max(sheet.getLastColumn(), 16);
-    var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
-
-    // Build header-to-column index lookup (lowercase normalized)
-    var colMap = {};
-    for (var c = 0; c < headers.length; c++) {
-      var hName = headers[c].toString().trim().toLowerCase();
-      if (hName) {
-        colMap[hName] = c + 1; // 1-indexed column
-      }
-    }
+    var sheet = getLeadSheet_();
+    var headers = sheet.getRange(1, 1, 1, LEAD_SHEET_WIDTH).getValues()[0];
+    var columns = getLeadColumns_(headers);
 
     // 4. Generate Unique Lead ID (KEZZA-<year>-<4 digits>)
-    var year = Utilities.formatDate(new Date(), "Asia/Kolkata", "yyyy");
-    var existingIds = {};
+    var now = new Date();
+    var year = Utilities.formatDate(now, LEAD_TIME_ZONE, "yyyy");
+    var leadId = String(rawData.leadId || rawData.lead_id || rawData.consultationId || "").trim();
+    var existingIds = Object.create(null);
     var lastRow = sheet.getLastRow();
     if (lastRow > 1) {
-      var colAValues = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
-      for (var r = 0; r < colAValues.length; r++) {
-        var idVal = colAValues[r][0].toString().trim();
-        if (idVal) existingIds[idVal] = true;
+      var storedIds = sheet.getRange(2, columns["lead id"] + 1, lastRow - 1, 1).getValues();
+      for (var r = 0; r < storedIds.length; r++) {
+        var storedId = String(storedIds[r][0]).trim();
+        if (!storedId) continue;
+        if (storedId === leadId && normalizeLeadPhone_(sheet.getRange(r + 2, columns.whatsapp + 1).getValue()) === cleanPhone) {
+          return leadResponse_({ ok: true, status: "OK", leadId: leadId, duplicate: true });
+        }
+        existingIds[storedId] = true;
       }
     }
 
-    var leadId = (rawData.leadId || rawData.consultationId || "").toString().trim();
-    if (!leadId || existingIds[leadId] || leadId.indexOf("KEZZA-") !== 0) {
+    if (!LEAD_ID_PATTERN.test(leadId) || existingIds[leadId]) {
       var attempts = 0;
       do {
         var randomNum = Math.floor(1000 + Math.random() * 9000);
         leadId = "KEZZA-" + year + "-" + randomNum;
         attempts++;
       } while (existingIds[leadId] && attempts < 100);
+      if (existingIds[leadId]) leadId = "KEZZA-" + year + "-" + Utilities.getUuid();
     }
 
     // 5. Build Formatted Field Values (Columns A–P)
-    var timestampIST = Utilities.formatDate(new Date(), "Asia/Kolkata", "dd-MMM-yyyy HH:mm:ss");
+    var timestampIST = Utilities.formatDate(now, LEAD_TIME_ZONE, "dd-MMM-yyyy HH:mm:ss");
 
     var ageVal = rawData.age || rawData.Age || "";
     if (ageVal !== "") {
@@ -158,12 +187,14 @@ function doPost(e) {
     // Preferred Date (dd MMM yyyy, e.g. 26 Sep 2026)
     var prefDate = (rawData.preferredDate || rawData["Preferred Date"] || rawData.date || "").toString().trim();
     if (prefDate && /^\d{4}-\d{2}-\d{2}$/.test(prefDate)) {
-      var parts = prefDate.split("-");
-      var dObj = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-      prefDate = Utilities.formatDate(dObj, "Asia/Kolkata", "dd MMM yyyy");
+      var dateChoice = new Date(prefDate + "T00:00:00+05:30");
+      if (!isNaN(dateChoice.getTime())) prefDate = Utilities.formatDate(dateChoice, LEAD_TIME_ZONE, "dd MMM yyyy");
     }
 
-    var prefTime = (rawData.preferredTime || rawData["Preferred Time"] || rawData.time || "Any Time").toString().trim();
+    var prefTime = (rawData.preferredTime || rawData["Preferred Time"] || rawData.time || "").toString().trim();
+    if (!prefTime || /^any\s*time$/i.test(prefTime)) {
+      prefTime = String(rawData.preferredSlot || rawData["Preferred Slot"] || prefTime || "Any Time").trim();
+    }
     var sourceVal = (rawData.source || rawData.Source || "Contact Us Form").toString().trim();
     var statusVal = (rawData.status || rawData.Status || "New").toString().trim();
 
@@ -201,9 +232,8 @@ function doPost(e) {
 
     // 7. Construct Row Array by matching header names
     var rowArray = [];
-    var maxIndex = 16; // columns A–P
-    for (var k = 0; k < maxIndex; k++) {
-      var h = (headers[k] || "").toString().trim().toLowerCase();
+    for (var k = 0; k < LEAD_SHEET_WIDTH; k++) {
+      var h = String(headers[k] || "").trim().toLowerCase().replace(/\s+/g, " ");
       var valToInsert = "";
       if (h && rowDataMap.hasOwnProperty(h)) {
         valToInsert = rowDataMap[h];
@@ -233,27 +263,16 @@ function doPost(e) {
 
     // 8. Append Row to Sheet (Strictly Columns A–P, rowArray length 16)
     var nextRow = sheet.getLastRow() + 1;
-    var targetRange = sheet.getRange(nextRow, 1, 1, 16);
-    targetRange.setValues([rowArray]);
-
-    // Ensure WhatsApp number displays cleanly as text
-    if (colMap["whatsapp"]) {
-      sheet.getRange(nextRow, colMap["whatsapp"]).setNumberFormat("@");
-    }
+    sheet.getRange(nextRow, columns.whatsapp + 1).setNumberFormat("@");
+    sheet.getRange(nextRow, 1, 1, LEAD_SHEET_WIDTH).setValues([rowArray]);
 
     SpreadsheetApp.flush();
 
-    return ContentService.createTextOutput(JSON.stringify({
-      ok: true,
-      status: "OK",
-      leadId: leadId
-    })).setMimeType(ContentService.MimeType.JSON);
+    return leadResponse_({ ok: true, status: "OK", leadId: leadId });
 
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({
-      ok: false,
-      error: err.toString()
-    })).setMimeType(ContentService.MimeType.JSON);
+    console.error("Lead worksheet write failed: " + err.message);
+    return leadResponse_({ ok: false, error: "Unable to save the lead. Please try again." });
 
   } finally {
     lock.releaseLock();

@@ -340,7 +340,7 @@
     var form = document.getElementById('kz-estimator-form');
     if (!form) return;
 
-    form.addEventListener('submit', function(e) {
+    form.addEventListener('submit', async function(e) {
       e.preventDefault();
 
       var nameInput = document.getElementById('est-patient-name');
@@ -351,19 +351,23 @@
       var phone = (phoneInput ? phoneInput.value : '').replace(/\D/g, '');
       var clinic = (clinicSelect ? clinicSelect.value : 'Jaipur') || 'Jaipur';
 
-      if (!name) {
+      if (name.length < 2) {
         alert('Please enter your full name.');
         if (nameInput) nameInput.focus();
         return;
       }
-      if (phone.length < 10) {
+      if (!/^[6-9]\d{9}$/.test(phone)) {
         alert('Please enter a valid 10-digit Indian WhatsApp mobile number.');
         if (phoneInput) phoneInput.focus();
         return;
       }
 
+      var consent = form.elements.consent;
+      if (!consent || !consent.checked) return;
+
       var currentCalc = state.tab === 'hair' ? calculateHair() : (state.tab === 'laser' ? calculateLaser() : calculateSkin());
       var submitBtn = document.getElementById('kz-est-submit-btn');
+      var originalLabel = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating WhatsApp Quote...';
@@ -378,55 +382,23 @@
         treatment: currentCalc.procedure,
         estimate: currentCalc.priceRangeStr,
         source: 'Online Cost Estimator (' + state.tab.toUpperCase() + ')',
-        message: 'Patient used online cost estimator. Selected: ' + currentCalc.procedure + ' | Estimate: ' + currentCalc.priceRangeStr
+        message: 'Patient used online cost estimator. Selected: ' + currentCalc.procedure + ' | Estimate: ' + currentCalc.priceRangeStr,
+        consent: true
       };
 
-      // 1. TeleCRM integration if present
-      if (window.KezzaTeleCRM && typeof window.KezzaTeleCRM.sendLead === 'function') {
-        window.KezzaTeleCRM.sendLead(leadData);
-      }
-
-      // 2. Local / Server API lead capture
-      fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(leadData)
-      })
-      .then(function(res) { return res.json(); })
-      .then(function(data) {
+      var data = await window.KezzaTeleCRM.submitWebsiteLead(form, leadData).finally(function() {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Get Instant Estimate on WhatsApp';
+          submitBtn.innerHTML = originalLabel;
         }
-        var leadId = (data && data.leadId) || ('KEZZA-' + Math.floor(1000 + Math.random() * 9000));
-        var waUrl = data && data.whatsappUrl;
-
-        // Show follow-up modal
-        if (window.KezzaFollowUp && typeof window.KezzaFollowUp.show === 'function') {
-          window.KezzaFollowUp.show({
-            name: name,
-            treatment: currentCalc.procedure,
-            estimate: currentCalc.priceRangeStr,
-            clinic: clinic,
-            leadId: leadId,
-            whatsappUrl: waUrl
-          });
-        }
-      })
-      .catch(function(err) {
-        console.error('Estimate submission error:', err);
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Get Instant Estimate on WhatsApp';
-        }
-        if (window.KezzaFollowUp && typeof window.KezzaFollowUp.show === 'function') {
-          window.KezzaFollowUp.show({
-            name: name,
-            treatment: currentCalc.procedure,
-            estimate: currentCalc.priceRangeStr,
-            clinic: clinic
-          });
-        }
+      });
+      window.KezzaFollowUp.show({
+        name: name,
+        treatment: currentCalc.procedure,
+        estimate: currentCalc.priceRangeStr,
+        clinic: clinic,
+        leadId: data && data.leadId,
+        submitted: Boolean(data)
       });
     });
   }

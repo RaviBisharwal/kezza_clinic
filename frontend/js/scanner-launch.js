@@ -2,7 +2,7 @@
  * Kezza AI Scanner launcher.
  * Opens the scanner as a full-screen popup from any entry point
  * (header nav link, hero CTA, floating dock) instead of navigating away,
- * and shows it once per visit about 6 seconds after the page opens.
+ * and shows it once per visit about 30 seconds after the page opens.
  *
  * The popup's files (about 70 KB) are fetched shortly before the automatic popup,
  * or as soon as a visitor touches/hovers a scanner button, rather than while the
@@ -81,7 +81,7 @@
   // Deep link: /face-scanner.html#scanner or any page with #scanner opens it
   if (window.location.hash === '#scanner') openScanner();
 
-  // ── Automatic popup: once per visit, ~6 s after the page opens ──
+  // ── Automatic popup: once per visit, ~30 s after the page opens ──
   var path = (window.location.pathname || '').toLowerCase();
   var isScannerPage = path.endsWith('face-scanner.html') || path.endsWith('face-scanner');
   var isAdminPage   = path.indexOf('admin') !== -1;
@@ -114,6 +114,6 @@
   setTimeout(function () {
     if ('requestIdleCallback' in window) requestIdleCallback(function () { loadOnce().catch(function () {}); }, { timeout: 1200 });
     else loadOnce().catch(function () {});
-  }, 4500);
-  setTimeout(autoOpen, 6000);
+  }, 28500);
+  setTimeout(autoOpen, 30000);
 })();

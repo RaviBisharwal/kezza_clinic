@@ -1,6 +1,6 @@
 /**
  * Kezza Clinic — Real Slot Booking Engine & Modal
- * Synchronizes clinic calendars with TeleCRM & Google Sheets with WhatsApp confirmations.
+ * Captures consultation requests and offers a direct WhatsApp follow-up.
  */
 (function() {
   'use strict';
@@ -113,26 +113,30 @@
     });
   }
 
-  function handleBookingSubmit(form) {
+  async function handleBookingSubmit(form) {
     var name = (form.querySelector('[name="name"]') || {}).value || '';
     var phone = ((form.querySelector('[name="phone"]') || {}).value || '').replace(/\D/g, '');
     var treatment = (form.querySelector('[name="treatment"]') || {}).value || bookingState.treatment;
     var doctor = (form.querySelector('[name="doctor"]') || {}).value || bookingState.doctor;
     var notes = (form.querySelector('[name="notes"]') || {}).value || '';
 
-    if (!name.trim()) {
+    if (name.trim().length < 2) {
       alert('Please enter your full name.');
       return;
     }
-    if (phone.length < 10) {
+    if (!/^[6-9]\d{9}$/.test(phone)) {
       alert('Please enter a valid 10-digit Indian WhatsApp mobile number.');
       return;
     }
 
+    var consent = form.elements.consent;
+    if (!consent || !consent.checked) return;
+
     var submitBtn = form.querySelector('.booking-confirm-btn');
+    var originalLabel = submitBtn ? submitBtn.innerHTML : '';
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Securing Real Slot in TeleCRM...';
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending Consultation Request…';
     }
 
     var leadData = {
@@ -145,61 +149,26 @@
       preferredDate: bookingState.selectedDate,
       preferredTime: bookingState.selectedSlot,
       message: 'Real Slot Booking requested for ' + bookingState.selectedDate + ' at ' + bookingState.selectedSlot + '. Doctor: ' + doctor + (notes ? ' | Notes: ' + notes : ''),
-      source: 'Real Slot Booking Engine'
+      source: 'Real Slot Booking Engine',
+      consent: true
     };
 
-    // 1. Sync to TeleCRM
-    if (window.KezzaTeleCRM && typeof window.KezzaTeleCRM.sendLead === 'function') {
-      window.KezzaTeleCRM.sendLead(leadData);
-    }
-
-    // 2. Dispatch to Server Backend
-    fetch('/api/lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(leadData)
-    })
-    .then(function(res) { return res.json(); })
-    .then(function(data) {
+    var data = await window.KezzaTeleCRM.submitWebsiteLead(form, leadData).finally(function() {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<i class="fas fa-calendar-check"></i> Confirm Real Consultation Slot';
+        submitBtn.innerHTML = originalLabel;
       }
-      var leadId = (data && data.leadId) || ('KEZZA-' + Math.floor(1000 + Math.random() * 9000));
-      var waUrl = data && data.whatsappUrl;
-
-      // Close modal if popup
-      var modalWrap = document.getElementById('kz-booking-modal-overlay');
-      if (modalWrap) modalWrap.classList.remove('active');
-
-      // Launch universal WhatsApp follow-up modal
-      if (window.KezzaFollowUp && typeof window.KezzaFollowUp.show === 'function') {
-        window.KezzaFollowUp.show({
-          name: name,
-          treatment: treatment,
-          clinic: bookingState.clinic,
-          date: bookingState.selectedDate,
-          time: bookingState.selectedSlot,
-          leadId: leadId,
-          whatsappUrl: waUrl
-        });
-      }
-    })
-    .catch(function(err) {
-      console.error('Booking submission error:', err);
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<i class="fas fa-calendar-check"></i> Confirm Real Consultation Slot';
-      }
-      if (window.KezzaFollowUp && typeof window.KezzaFollowUp.show === 'function') {
-        window.KezzaFollowUp.show({
-          name: name,
-          treatment: treatment,
-          clinic: bookingState.clinic,
-          date: bookingState.selectedDate,
-          time: bookingState.selectedSlot
-        });
-      }
+    });
+    var modalWrap = document.getElementById('kz-booking-modal-overlay');
+    if (modalWrap) modalWrap.classList.remove('active');
+    window.KezzaFollowUp.show({
+      name: leadData.name,
+      treatment: leadData.treatment,
+      clinic: leadData.clinic,
+      date: leadData.preferredDate,
+      time: leadData.preferredTime,
+      leadId: data && data.leadId,
+      submitted: Boolean(data)
     });
   }
 
@@ -217,8 +186,8 @@
       overlay.innerHTML = 
         '<div class="wa-followup-modal" style="max-width:680px; text-align:left; max-height:90vh; overflow-y:auto;">' +
           '<button type="button" class="wa-modal-close" id="kz-booking-close-btn">&times;</button>' +
-          '<h3 style="margin:0 0 6px; font-size:22px; color:#0c1a2e;"><i class="fas fa-calendar-alt" style="color:#00afc0;"></i> Book Real Clinic Slot</h3>' +
-          '<p style="margin:0 0 18px; font-size:13px; color:#64748b;">Instant direct booking in clinic calendar. Confirmed via TeleCRM & WhatsApp.</p>' +
+          '<h3 style="margin:0 0 6px; font-size:22px; color:#0c1a2e;"><i class="fas fa-calendar-alt" style="color:#00afc0;"></i> Request a Clinic Consultation</h3>' +
+          '<p style="margin:0 0 18px; font-size:13px; color:#64748b;">Choose your preferred date and time. Our team will confirm availability.</p>' +
           
           '<label style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; display:block; margin-bottom:6px;">1. Choose Clinic Location</label>' +
           '<div class="clinic-select-strip" id="modal-clinic-strip">' +
@@ -271,7 +240,8 @@
                 '<select name="doctor" id="booking-doctor-select" class="lp-select" style="padding:10px 12px;"></select>' +
               '</div>' +
             '</div>' +
-            '<button type="submit" class="booking-confirm-btn" style="padding:14px;"><i class="fas fa-calendar-check"></i> Confirm Real Consultation Slot</button>' +
+            '<label style="display:block; margin-bottom:14px; font-size:13px; color:#475569;"><input type="checkbox" name="consent" required> I agree that Kezza Clinic can call or WhatsApp me about this request.</label>' +
+            '<button type="submit" class="booking-confirm-btn" style="padding:14px;"><i class="fas fa-calendar-check"></i> Request Consultation</button>' +
           '</form>' +
         '</div>';
       document.body.appendChild(overlay);
@@ -308,6 +278,8 @@
       });
     }
 
+    // Lay out the closed state first: without this a newly built popup appears with no animation.
+    void overlay.offsetWidth;
     overlay.classList.add('active');
   }
 

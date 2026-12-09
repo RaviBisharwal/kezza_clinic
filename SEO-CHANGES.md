@@ -1,3 +1,125 @@
+# Update — 7 December 2026: enquiries, security, links, SEO and chatbot / scanner fixes
+
+**Not yet uploaded.** Everything to upload is in `kezza-upload-2026-12-07.zip` (139 files). The live site is losing some enquiries today (see C), so upload soon.
+
+## A. Upload (do these in order)
+
+1. **Make a new TeleCRM token** (the old one was readable in the website's JavaScript). On the server, create `kezza-secrets.php` one folder **above** `public_html`:
+   `<?php return ['enterprise_id' => 'YOUR_ENTERPRISE_ID', 'token' => 'YOUR_NEW_TOKEN'];`
+   Without this file, website enquiries will not reach TeleCRM.
+2. In cPanel File Manager (turn on *Show Hidden Files*), download a copy of the live `.htaccess`. If it has cPanel lines such as `AddHandler` or `AddType` for PHP, add them to the new `.htaccess`.
+3. Upload the zip into `public_html` and extract it, replacing files.
+4. Delete from the server: `telecrm.min.js` (the one directly in `public_html`), `server.py`, `kezza-medical-claims-register.csv` and `kezza-seo-page-map.csv` (**both can be downloaded by anyone today**), and any `kezza-*.md` or `leads.jsonl` files.
+5. Send three test enquiries with the name "TEST". Use a different test number each time, because TeleCRM merges enquiries that have the same number:
+   - from the contact page, opened directly;
+   - from the contact page, reached by clicking a "Book" button on another page;
+   - from a treatment page's form, reached by clicking a link on another treatment page.
+
+   Each must arrive **once** in the Google Sheet and **once** in TeleCRM, with the reference number shown to the patient. Then revoke the old token.
+6. Check: `/about.html` and `/acne-treatment/` jump to the new addresses; the AI scanner camera opens on a phone.
+
+## B. Search Console: why it shows almost no traffic
+
+Most likely cause: the property being watched is `https://kezza.co.in/` (no www), but the site now lives on `https://www.kezza.co.in/`. A URL-prefix property counts only its exact prefix ([Google help](https://support.google.com/webmasters/answer/34592?hl=en)), and its "Page with redirect" and "Alternate page with proper canonical" rows are what the old no-www addresses would show.
+
+1. Add a **Domain property** `kezza.co.in` (DNS TXT record at GoDaddy). Or add the URL-prefix property `https://www.kezza.co.in/` (its verification file is already live).
+2. Submit `https://www.kezza.co.in/sitemap.xml`.
+3. URL Inspection → *Request indexing* for the home page and main service pages.
+4. Check *Manual actions* and *Security issues* (both should be clear).
+5. In Google Business Profile, point each clinic's website link to its `https://www.kezza.co.in/locations/...` page.
+6. After a week, read the *Performance → Queries* tab in the new property before changing keywords.
+
+## C. What changed
+
+**Enquiries** (the live site is losing some today)
+- **Lost enquiries:** on 22 of the 24 treatment and doctor pages, the enquiry form and the FAQ did not work when the visitor came from another treatment page. Sending the form put the patient's name and number in the web address, and the enquiry reached neither the Google Sheet nor TeleCRM. Fixed. To find the patients affected, see D1.
+- On a slow connection, a form sent before the page had finished loading did the same. The enquiry is now held and sent once the page is ready. If part of the page cannot be downloaded, the page reloads instead.
+- Treatment and doctor pages sent each enquiry to TeleCRM twice, and also sent tries with a wrong number, each time with a different reference number. Now once, with the reference number the patient sees.
+- The contact form sent every try to TeleCRM, including ones the form rejected, with a different reference number from the confirmation page. When the contact page was reached by clicking a link (for example "Book"), or after the confirmation page, the enquiry never reached TeleCRM. The same was true of the hair wig and electrolysis booking forms. Now each valid enquiry is sent once.
+- The 4 offer pages accepted a phone number of any length (for example 5 digits) and still said the slot was booked. They now need a 10-digit mobile number, like the other forms.
+- WhatsApp button clicks sent the whole WhatsApp message to Google Analytics, Tag Manager and Facebook, including the patient's name, treatment, date and reference number. Now only the WhatsApp number is sent.
+
+**Pages opened by clicking a link** (the site swaps in the next page without a full reload). All of these are fixed:
+- The "Appointment Request Received!" box showed, without its design, at the bottom of every page visited after the home page.
+- After visiting /contact/, /about/, /weight-loss/ or 10 other pages, treatment pages showed a large Kezza logo above the content.
+- The design of the first page opened (for example /weight-loss/ or /pigmentation/) stayed active on every page visited after it. A visitor who left the home page before it had finished loading got its design on the About page.
+- The header lost its SERVICES highlight on 45 pages. The breadcrumb Back button was missing on blog articles and some other pages. The floating "Book Visit" button did nothing after leaving a treatment page. The White Hair Removal sub-menu lost its highlight. These pages now look and work as they do when opened directly.
+- Moving between English and Hindi pages: the language switch showed the wrong language, and tapping हिंदी did nothing.
+- On phones, after tapping a menu link while SERVICES was open, the first tap on SERVICES on the next page did nothing.
+- Pressing Back after a jump link (for example "Cost" on a treatment page) reloaded the page and its FAQ stopped working.
+- Going from the booking confirmation page to another page and pressing Back showed "KZ-PENDING" instead of the patient's reference number and booking details.
+- The Terms page's Print button and shortcut hint followed the visitor to other pages, and the P key printed on every page.
+- Leaving the AI scanner page is now a normal page load, so its camera and timers stop.
+- On a slow connection, a page that finished loading late could jump back to the top, or take the cursor out of the field the visitor was typing in.
+
+**Security**
+- TeleCRM token removed from the browser code; enquiries go through `api/telecrm-lead.php`.
+- Admin page and local servers hardened; `.htaccess` blocks `.csv` / `.jsonl` downloads.
+
+**Links and SEO**
+- Fixed: empty footer "Home" links, About page video posters, blog jump links, dead menu anchors on one article (now also linked from the blog), 6 dead reference links.
+- Footer links on 87 pages now go to the published treatment pages. 10 links to renamed pages updated.
+- `.htaccess`: renamed-page redirects no longer produce `//`; the scanner is allowed to use the camera.
+- Clearer titles on 4 pages; one wrong schema address fixed; sitemap dates updated.
+
+**Chatbot**
+- Messages containing "appointment" or "treatment" (e.g. "book appointment") could be booked as **Rhinoplasty with Dr. Mandhata Sharma**. Words are now matched as whole words.
+- Questions about acne, Botox, dark circles and PMU, and 11 of the chat's own buttons, crashed and gave a generic reply.
+- While booking, an answer like "sometimes, since 2 months" set a 2 PM appointment time.
+- Address, hours, dental, email and "open pores" questions now get the matching answer.
+- No longer says "closed" on Sundays. Jaipur pincode corrected to 302012. Repeated words removed.
+
+**AI face scanner**
+- When the AI service failed, choosing "hair loss" showed Rhinoplasty.
+- Only the first appointment request per page visit was saved.
+- Better layout on phones and tablets; the popup opens after 30 seconds.
+
+**Contact form**
+- The Google Tag Manager `generate_lead` event never fired (code error). It does now. The confirmation page still sends the GA4 conversion, so after uploading, check in Tag Assistant that GTM does not send a second GA4 `generate_lead` for the same enquiry.
+- The patient's name is no longer put in the confirmation page's web address.
+
+**Animations** (added 8 December)
+- A page now fades in when it opens. Going to another page by clicking a link also slides the new content up a little. Back and Forward add nothing extra.
+- After tapping a "Book" button or another link to a booking section, the section slides into place and a short ring appears around the booking form (teal; white on the teal banners). On phones the ring shows when the visitor scrolls down to the form. Where the block is as wide as the screen (permanent makeup page on phones) there is no ring.
+- Opening a booking link directly (from an ad, WhatsApp or a bookmark) shows the page fade and the ring only, so a section already on screen does not move.
+- The booking pop-up now animates the first time too; before, it appeared at once.
+- Clicking through to the home page now opens it at the top at once; before, it scrolled up on screen.
+- Visitors who turned on "Reduce motion" on their device see none of this.
+
+**Other**
+- One missing background image removed from Hair Services (the page looks the same).
+- 21 pages had an old version number, or none, on their style file, so returning visitors could keep seeing an old design on them. The style build now updates these too.
+- Phone numbers in the text of treatment pages showed in the browser's default blue when the page was opened directly. They now have the site's teal link colour, as they already did after clicking through from another page.
+
+## D. For you to do or decide (not changed)
+
+1. **Find the patients whose enquiries were lost.** Each lost enquiry left the patient's name and number in a web address on the site. Search for addresses that contain `name=`:
+   - cPanel → *Metrics → Raw Access*: download the logs and search them. cPanel keeps these logs only for a short time unless log archiving is on, so do this soon.
+   - GA4 → *Explore*: use the dimension *Page location* and filter for `name=`.
+2. **Remove patient details from Google Analytics.** Google does not allow names or phone numbers in Analytics. Remove the `name=` page addresses and the WhatsApp click events (they held the patient's WhatsApp message) in GA4 → *Admin → Data deletion requests*. Facebook (Meta Pixel) received the same WhatsApp links.
+3. **11 pages are still hidden from Google** until a doctor approves them: hydra-facial, microblading, lip-blush, permanent-eyeliner, pmu-correction, medical-dermatology, skin-consultation, weight-management, hifu-body-sculpting, cryolipolysis, blog/semaglutide-for-weight-loss.
+4. **Pages competing for the same search:** `/hair-and-skin-clinic-sikar/` and `/locations/sikar/`; `/skin-clinic-in-jaipur/`, `/skin-services.html` and `/locations/jaipur/`; `/hair-treatment-in-jaipur/` and `/hair-services.html`.
+5. **"Dermatologist" wording** (home page, skin clinic page, chatbot): no doctor page lists a dermatology degree. The booking box calls Dr. Aliza Rizvi "Clinical Dermatologist (MD)"; the doctor's own profile page says Oral and Maxillofacial Surgeon.
+6. **Review totals do not agree:** home page hidden data says 500; the home page clinic cards say 480+, 320+ and 210+ (about 1,010); the locations and confirmation pages say 2,500+. Show only what Google actually shows.
+7. "Vaishali Nagar" is used for the Khatipura clinic on two landing pages; the hair wig page says "Ajmer (Vaishali Nagar)".
+8. Confirm someone answers each WhatsApp number: 9284517427, 9216063681, 9216063686, 9216088257, 9079161300, 8130888129, 9216063683, 9216063688, 9057546221.
+9. Dr. Dhiral's profile has empty cells in the qualifications table.
+10. **AI scanner:** if the AI fails it shows a pre-written result as though the photo was analysed; name and phone are sent to the AI service; "Not stored" under the phone field is not true.
+11. **Chat photo upload** always answers "photo unclear": it is not connected to any AI.
+12. The Kamlesh Nagarkoti article says consultations are Monday to Saturday; the rest of the site says all 7 days.
+13. **Some forms have no backup if TeleCRM fails.** Only the contact form and the treatment and doctor page forms also send to the Google Sheet.
+    - The booking page and booking box, the cost estimator and the 4 offer pages say the request was received even when sending failed.
+    - The hair wig and electrolysis forms send to TeleCRM and open WhatsApp.
+14. **The /acne/ and /pigmentation/ forms only open WhatsApp.** The clinic gets the enquiry only if the visitor presses Send in WhatsApp; nothing goes to the Sheet or TeleCRM.
+15. The booking box always shows "1 left" on the 02:30 PM slot.
+16. Small things:
+    - on the before-after page, "Book Similar Result" opens the booking box and then moves to the contact page half a second later;
+    - the menu order differs on the home page (Locations before Blog) and on doctor pages (About second), and the header keeps the first page's order during a visit;
+    - a double tap on the hair wig form sends the enquiry to TeleCRM twice, with two reference numbers (TeleCRM keeps one lead per phone number);
+    - on the permanent makeup page, the words "Ready for" in the last heading are hard to read on the dark background.
+
+---
+
 # Update — 10 October 2026: faster, fixed mobile view + Semrush fixes
 
 Built on your latest upload (GitHub commit `5dd9c3b`, 10 Oct 15:01). Your changes from that commit are kept: the EN / हिंदी switcher, the new header, the consultation form with procedure sub-categories, the new skin pages and the direct menu links.

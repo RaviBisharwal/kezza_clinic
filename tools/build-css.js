@@ -328,6 +328,24 @@ function main() {
       }
     })(FE);
   }
+  // Restamp bundle links on every page, also pages that link a bundle without being listed in the
+  // config. Stylesheets are cached for a year: an old stamp keeps returning visitors on the old CSS.
+  // Only the ?v= part changes.
+  let restamped = 0;
+  (function restampBundles(dir) {
+    for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, d.name);
+      if (d.isDirectory()) {
+        if (!['images', 'video', 'posters', 'uploads', 'css', 'js'].includes(d.name)) restampBundles(p);
+      } else if (d.name.endsWith('.html')) {
+        const h = fs.readFileSync(p, 'utf8');
+        const next = h.replace(/(href=(["'])\/?css\/bundle-([a-z0-9-]+)\.min\.css)(?:\?v=[^"']*)?\2/g,
+          (whole, start, quote, name) => (versions[name] ? `${start}?v=${versions[name]}${quote}` : whole));
+        if (next !== h) { fs.writeFileSync(p, next); restamped += 1; }
+      }
+    }
+  })(FE);
+  if (restamped) console.log(`bundle version restamped on ${restamped} page(s) outside the config`);
   console.log(`total ${(rawTotal / 1024).toFixed(0)} KB of source CSS -> ${(minTotal / 1024).toFixed(0)} KB in ${Object.keys(cfg.bundles).length} bundles; ${Object.keys(cfg.pages).length} pages updated`);
 }
 

@@ -58,14 +58,15 @@
             const menuCard  = dropdownItem.querySelector('.services-dropdown-menu, .services-mega-menu, #servicesDropdownMenu, #servicesMegaMenu');
             const accordionItems = dropdownItem.querySelectorAll('.services-cat-item');
 
-            let isDropdownOpen = false;
+            // Opened by a click or tap. The class is the state, not a variable: soft navigation closes the
+            // menu on a page switch by removing it, and the next tap must then open it again.
+            const isDropdownOpen = () => dropdownItem.classList.contains('services-dropdown-open');
             let dropdownHoverTimer = null;
             let categoryHoverTimer = null;
             const HOVER_INTENT_MS = 170; // 170ms hover-intent delay prevents rapid flickering
 
             function openDropdown() {
                 const wasOpen = isCurrentlyOpen();
-                isDropdownOpen = true;
                 document.body.classList.add('services-menu-open');
                 dropdownItem.classList.add('services-dropdown-open', 'dropdown-active', 'services-mega-open', 'mega-active');
                 if (window.innerWidth <= 1024) {
@@ -81,7 +82,6 @@
             }
 
             function closeDropdown() {
-                isDropdownOpen = false;
                 document.body.classList.remove('services-menu-open');
                 clearTimeout(dropdownHoverTimer);
                 clearTimeout(categoryHoverTimer);
@@ -95,8 +95,7 @@
             }
 
             function isCurrentlyOpen() {
-                return isDropdownOpen ||
-                       dropdownItem.classList.contains('services-dropdown-open') ||
+                return isDropdownOpen() ||
                        dropdownItem.classList.contains('mobile-dropdown-open') ||
                        dropdownItem.classList.contains('dropdown-active');
             }
@@ -377,7 +376,7 @@
 
                 dropdownItem.addEventListener('mouseleave', () => {
                     if (window.innerWidth > 1024) {
-                        if (!isDropdownOpen) {
+                        if (!isDropdownOpen()) {
                             dropdownHoverTimer = setTimeout(() => {
                                 dropdownItem.classList.remove('dropdown-active', 'mega-active');
                             }, 450);
@@ -444,7 +443,7 @@
 
             // Close on ESC Key Press
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && (isDropdownOpen || dropdownItem.classList.contains('dropdown-active') || dropdownItem.classList.contains('mega-active'))) {
+                if (e.key === 'Escape' && (isDropdownOpen() || dropdownItem.classList.contains('dropdown-active') || dropdownItem.classList.contains('mega-active'))) {
                     closeDropdown();
                     if (toggleBtn) {
                         toggleBtn.focus();

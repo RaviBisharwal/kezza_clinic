@@ -12,7 +12,7 @@
         });
     }
 
-    var CHATBOT_SRC = '/js/kezza-ai.min.js?v=123f2287';
+    var CHATBOT_SRC = '/js/kezza-ai.min.js?v=17ca0556';
     var SCANNER_CSS = '/css/bundle-scanner-modal.min.css?v=d9a3dc0c';
     var SCANNER_JS = '/js/scanner-modal.min.js?v=e7fbbc22';
 
@@ -68,11 +68,79 @@
     function loadSoftNavigation() {
         if (document.querySelector('script[data-kezza-soft-navigation]')) return;
         var script = document.createElement('script');
-        script.src = '/js/soft-navigation.min.js?v=cb78fba8';
+        script.src = '/js/soft-navigation.min.js?v=37687611';
         script.async = false;
         script.defer = true;
         script.dataset.kezzaSoftNavigation = 'true';
         document.body.appendChild(script);
+    }
+
+    // Sections the Book buttons lead to. Blog headings with similar ids are skipped below.
+    var BOOKING_SECTION = /^#(?:contact-form-anchor|schedule-assessment|consultation|book-consultation|kz-ad-[a-z]+-form)$/;
+    var arrivalObserver = null;
+    var ringTimer = 0;
+
+    // One short ring around the booking form (or block), to show where to type or tap.
+    function ringAround(card) {
+        var box = card.getBoundingClientRect();
+        // A block as wide as the screen has no room for a ring: it would show as two stray lines.
+        if (box.left < 8 && box.right > document.documentElement.clientWidth - 8) return;
+        // Teal does not show on the teal call-to-action bands: white there.
+        var colour = card.closest('.final-cta-section, .prp-cta-banner-section') ? '255, 255, 255' : '0, 175, 192';
+        var from = { outlineStyle: 'solid', outlineWidth: '3px', outlineColor: 'rgba(' + colour + ', 0.95)', outlineOffset: '6px' };
+        var to = { outlineStyle: 'solid', outlineWidth: '3px', outlineColor: 'rgba(' + colour + ', 0)', outlineOffset: '14px' };
+        // A bare form has square edges flush with its fields: round the ring.
+        if (getComputedStyle(card).borderRadius === '0px') from.borderRadius = to.borderRadius = '14px';
+        card.animate([from, to], { duration: 1100, easing: 'ease-out' });
+    }
+
+    // On reaching a booking section, its content rises into place as the heading comes on screen, and the
+    // form gets the ring once it has stayed on screen (on phones it is often well below the heading).
+    // ringOnly: on a direct visit the page's own fade is the entrance, and a later rise would dim a
+    // section already being read. Script animations, not CSS classes: a card's own CSS entrance
+    // animation would start again when such a class was removed.
+    function playBookingArrival(hash, ringOnly) {
+        if (arrivalObserver) arrivalObserver.disconnect();
+        arrivalObserver = null;
+        window.clearTimeout(ringTimer);
+        if (!BOOKING_SECTION.test(hash) || !('IntersectionObserver' in window) ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        var section = document.getElementById(hash.slice(1));
+        if (!section || /^H[1-6]$/.test(section.tagName)) return;
+        // An offer page's id is on the form itself; elsewhere it is on the section around it.
+        var isForm = section.tagName === 'FORM';
+        var form = isForm ? section : section.querySelector('form');
+        var block = isForm ? section.closest('.lp-form-card') || section : section.firstElementChild || section;
+        if (!form && block.childElementCount === 1) block = block.firstElementChild;
+        var card = form ? form.closest('.form-card, .cta-booking-form-box, .lp-form-card') || form : block;
+        var heading = section.querySelector('h2, h3') || block;
+        if (!block.animate) return;
+
+        // Waits for each to be on screen, so a movement is not over before the page has scrolled there.
+        var risen = ringOnly === true;
+        arrivalObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (entry.target === heading && entry.isIntersecting && !risen) {
+                    risen = true;
+                    block.animate([
+                        { opacity: 0.3, transform: 'translateY(18px)' },
+                        { opacity: 1, transform: 'translateY(0)' }
+                    ], { duration: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+                }
+                if (entry.target === card) {
+                    // Only after it has stayed there: a scroll passing over the form must not use the ring up.
+                    window.clearTimeout(ringTimer);
+                    if (!entry.isIntersecting) return;
+                    ringTimer = window.setTimeout(function () {
+                        observer.unobserve(card);
+                        ringAround(card);
+                    }, 300);
+                }
+            });
+        }, { rootMargin: '0px 0px -25% 0px' });
+        arrivalObserver.observe(heading);
+        arrivalObserver.observe(card);
     }
 
     function bindBookingNavigation() {
@@ -126,6 +194,7 @@
                 var contactFormAnchor = document.getElementById('contact-form-anchor');
                 if (contactFormAnchor) {
                     contactFormAnchor.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+                    playBookingArrival('#contact-form-anchor');
                 } else {
                     window.location.assign(targetUrl.href);
                 }
@@ -151,6 +220,22 @@
                     window.location.assign(targetUrl.href);
                 }
             }, reducedMotion ? 0 : (mobileMotion ? 420 : 300));
+        }, true);
+
+        // A link to a section of the page already shown. Other pages are handled when they open.
+        document.addEventListener('click', function (event) {
+            var link = event.target.closest && event.target.closest('a[href]');
+            if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            var url;
+            try {
+                url = new URL(link.href, window.location.href);
+            } catch (error) {
+                return;
+            }
+            if (url.origin === window.location.origin && url.hash &&
+                normalizePath(url.pathname) === normalizePath(window.location.pathname)) {
+                playBookingArrival(url.hash);
+            }
         }, true);
     }
 
@@ -184,8 +269,10 @@
     }
 
     window.KezzaQuickActions = {
-        refresh: function () {
+        refresh: function (takenToSection) {
             observeVideos(document.getElementById('kz-route-outlet') || document);
+            // false: see loadRouteImages() in soft-navigation.js. A ring still waiting is left to wait.
+            if (takenToSection !== false) playBookingArrival(window.location.hash);
         }
     };
 
@@ -366,24 +453,26 @@
 
             var waLink = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], .btn-wa, .cty-btn-wa, .dock-wa');
             if (waLink) {
-                var waHref = waLink.getAttribute('href') || '';
+                // Only the address goes to analytics, never the prefilled message (?text=...): that can
+                // hold the visitor's name, treatment, date and reference number.
+                var waTarget = (waLink.getAttribute('href') || '').split(/[?#]/)[0];
                 try {
                     window.dataLayer = window.dataLayer || [];
                     window.dataLayer.push({
                         event: 'click_whatsapp',
-                        target_url: waHref,
+                        target_url: waTarget,
                         link_text: (waLink.innerText || '').trim().slice(0, 50),
                         page_path: window.location.pathname
                     });
                     if (typeof window.gtag === 'function') {
                         window.gtag('event', 'click_whatsapp', {
                             event_category: 'engagement',
-                            event_label: waHref,
+                            event_label: waTarget,
                             value: 1
                         });
                     }
                     if (typeof window.fbq === 'function') {
-                        window.fbq('trackCustom', 'ClickWhatsApp', { url: waHref });
+                        window.fbq('trackCustom', 'ClickWhatsApp', { url: waTarget });
                     }
                 } catch (err) {}
             }
@@ -464,6 +553,7 @@
         scheduleChatbot();
         bindBookingNavigation();
         loadSoftNavigation();
+        playBookingArrival(window.location.hash, true);
     }
 
     if (document.readyState === 'loading') {

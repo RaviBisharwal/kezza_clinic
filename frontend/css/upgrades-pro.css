@@ -1761,6 +1761,16 @@
   transform: translateY(0);
 }
 
+/* Booking popup: rises and grows into place (the WhatsApp popup keeps the plain slide above) */
+#kz-booking-modal-overlay .wa-followup-modal {
+  transform: translateY(28px) scale(0.97);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#kz-booking-modal-overlay.active .wa-followup-modal {
+  transform: none;
+}
+
 .wa-modal-close {
   position: absolute;
   top: 16px;

@@ -13,6 +13,10 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # CRM proxy (keeps the TeleCRM token on the server)
+    RewriteRule ^api/telecrm-lead$ /api/telecrm-lead.php [L]
+    RewriteRule ^api/lead$ /api/lead.php [L]
+
     # 301: /weight-loss.html -> /weight-loss/ (clean URL)
     RewriteRule ^weight-loss\.html$ /weight-loss/ [R=301,L]
 
@@ -59,37 +63,37 @@ ErrorDocument 404 /404.html
 
 
     # 301: /stretch-marks-treatment/ -> /stretch-marks/ (permanent rename)
-    RewriteRule ^stretch-marks-treatment(/.*)?$ /stretch-marks/$1 [R=301,L]
+    RewriteRule ^stretch-marks-treatment(?:/(.*))?$ /stretch-marks/$1 [R=301,L]
 
 
     # 301: /pigmentation-treatment/ -> /pigmentation/ (permanent rename)
-    RewriteRule ^pigmentation-treatment(/.*)?$ /pigmentation/$1 [R=301,L]
+    RewriteRule ^pigmentation-treatment(?:/(.*))?$ /pigmentation/$1 [R=301,L]
 
 
     # 301: /acne-treatment/ -> /acne/ (permanent rename)
-    RewriteRule ^acne-treatment(/.*)?$ /acne/$1 [R=301,L]
+    RewriteRule ^acne-treatment(?:/(.*))?$ /acne/$1 [R=301,L]
 
 
     # 301: /gfc-treatment/ -> /gfc/ (permanent rename)
-    RewriteRule ^gfc-treatment(/.*)?$ /gfc/$1 [R=301,L]
-    RewriteRule ^gfc-therapy(/.*)?$ /gfc/$1 [R=301,L]
+    RewriteRule ^gfc-treatment(?:/(.*))?$ /gfc/$1 [R=301,L]
+    RewriteRule ^gfc-therapy(?:/(.*))?$ /gfc/$1 [R=301,L]
 
 
     # 301: /dark-circles-treatment/ -> /dark-circles/ (permanent rename)
-    RewriteRule ^dark-circles-treatment(/.*)?$ /dark-circles/$1 [R=301,L]
+    RewriteRule ^dark-circles-treatment(?:/(.*))?$ /dark-circles/$1 [R=301,L]
 
 
     # 301: /acne-scar-treatment/ -> /acne-scar/ (permanent rename)
-    RewriteRule ^acne-scar-treatment(/.*)?$ /acne-scar/$1 [R=301,L]
-    RewriteRule ^acne-scars(/.*)?$ /acne-scar/$1 [R=301,L]
+    RewriteRule ^acne-scar-treatment(?:/(.*))?$ /acne-scar/$1 [R=301,L]
+    RewriteRule ^acne-scars(?:/(.*))?$ /acne-scar/$1 [R=301,L]
 
 
     # 301: /botox/ -> /dermal-fillers/ (permanent rename)
-    RewriteRule ^botox(/.*)?$ /dermal-fillers/$1 [R=301,L]
+    RewriteRule ^botox(?:/(.*))?$ /dermal-fillers/$1 [R=301,L]
 
 
     # 301: /glutathione-treatment/ → /skin-brightening/ (permanent SEO rename)
-    RewriteRule ^glutathione-treatment(/.*)?$ /skin-brightening/$1 [R=301,L]
+    RewriteRule ^glutathione-treatment(?:/(.*))?$ /skin-brightening/$1 [R=301,L]
 
 
     # kezza.co.in (http or https)  ->  https://www.kezza.co.in  (single 301 hop)
@@ -172,7 +176,7 @@ ErrorDocument 404 /404.html
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set X-XSS-Protection "1; mode=block"
-    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self), fullscreen=(self)"
+    Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=(self), fullscreen=(self)"
 
     # Internal pages must never be indexed, whatever a crawler does with robots.txt
     <FilesMatch "^(admin\.html)$">
@@ -181,7 +185,7 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 # ── 4. Keep private files off the public web ─────────────────────────
-<FilesMatch "^\.|\.(env|log|bak|sql|db|md|py|sh)$">
+<FilesMatch "^\.|\.(env|log|bak|sql|db|md|py|sh|csv|jsonl)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>

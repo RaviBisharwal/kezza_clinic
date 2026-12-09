@@ -1,4 +1,9 @@
-document.addEventListener("DOMContentLoaded", function () {
+// Runs once per visit. Soft navigation (js/soft-navigation.js) can load this file after the page has
+// loaded, when the first page did not have it.
+(function (init) {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})(function () {
   // 1. Navbar Scroll Glassmorphism (skipped if smooth-scroll.js is already running)
   const navbar = document.querySelector(".navbar");
   if (navbar && !window.KezzaSmoothScroll) {
@@ -79,6 +84,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
   ensureBackButton();
+  // A page shown by soft navigation brings new breadcrumbs.
+  document.addEventListener('kezza:routechange', ensureBackButton);
 
   // 4. Floating Back to Top Button
   function ensureBackToTop() {

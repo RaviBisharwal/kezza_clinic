@@ -12,6 +12,24 @@
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 <link rel="icon" type="image/png" href="images/logo.png">
 <style>*,*:before,*:after{box-sizing:border-box;margin:0;padding:0}:root{--gold: #00AFC0;--gold-dark: #a07830;--dark-bg: #080a10;--sidebar-bg: #0d0f18;--card-bg: rgba(255,255,255,.035);--border: rgba(0,175,192,.18);--text: #e8e0d0;--muted: #888;--green: #5bc47f;--red: #e05b5b;--orange: #e0903a;--blue: #5ba4e0}html,body{height:100%;font-family:Inter,sans-serif;color:var(--text);background:var(--dark-bg)}.admin-layout{display:flex;min-height:100vh}.sidebar{width:240px;min-height:100vh;background:var(--sidebar-bg);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:50;transition:transform .3s}.sidebar-logo{padding:1.4rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.7rem}.sidebar-logo img{height:36px}.sidebar-logo-text{font-size:.78rem;font-weight:600;color:var(--gold);line-height:1.2}.sidebar-logo-text span{display:block;font-size:.65rem;color:var(--muted);font-weight:400}.sidebar-nav{flex:1;padding:1rem 0}.nav-item{display:flex;align-items:center;gap:.7rem;padding:.7rem 1.2rem;color:var(--muted);font-size:.85rem;cursor:pointer;transition:all .2s;border-left:3px solid transparent}.nav-item:hover{color:var(--text);background:rgba(255,255,255,.04)}.nav-item.active{color:var(--gold);border-left-color:var(--gold);background:rgba(0,175,192,.06)}.nav-item i{width:18px;text-align:center}.sidebar-footer{padding:1rem 1.2rem;border-top:1px solid var(--border)}.user-chip{display:flex;align-items:center;gap:.6rem;font-size:.78rem;margin-bottom:.8rem}.user-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#00afc0,#a07830);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;color:#000}.btn-logout{width:100%;padding:.5rem;border:1px solid rgba(224,91,91,.3);border-radius:8px;background:transparent;color:var(--red);font-family:Inter,sans-serif;font-size:.8rem;cursor:pointer;transition:all .2s}.btn-logout:hover{background:rgba(224,91,91,.1)}.main-content{margin-left:240px;flex:1;padding:1.8rem;min-height:100vh}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.8rem}.topbar h1{font-family:Plus Jakarta Sans,Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:1.6rem;color:#fff}.topbar-right{display:flex;gap:.7rem;align-items:center}.btn-refresh{padding:.5rem 1rem;border:1px solid var(--border);border-radius:8px;background:var(--card-bg);color:var(--muted);font-family:Inter,sans-serif;font-size:.82rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.4rem}.btn-refresh:hover{color:var(--gold);border-color:var(--gold)}.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:1.8rem}.stat-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:1.2rem;position:relative;overflow:hidden}.stat-card:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent, var(--gold))}.stat-card.green{--accent: var(--green)}.stat-card.orange{--accent: var(--orange)}.stat-card.blue{--accent: var(--blue)}.stat-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}.stat-val{font-size:1.9rem;font-weight:800;color:#fff;font-family:Plus Jakarta Sans,Inter,-apple-system,BlinkMacSystemFont,sans-serif}.stat-sub{font-size:.72rem;color:var(--muted);margin-top:.3rem}.filters-bar{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.2rem;align-items:center}.filter-input{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:Inter,sans-serif;font-size:.84rem;padding:.5rem .8rem;outline:none;transition:border-color .2s}.filter-input:focus{border-color:rgba(0,175,192,.5)}.filter-input::placeholder{color:var(--muted)}.search-input{min-width:200px}.table-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;overflow:hidden}.table-header{padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}.table-header h2{font-size:.9rem;font-weight:700;color:var(--gold)}.record-count{font-size:.78rem;color:var(--muted)}.records-table{width:100%;border-collapse:collapse}.records-table th{padding:.7rem .9rem;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}.records-table td{padding:.75rem .9rem;font-size:.84rem;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}.records-table tr:hover td{background:rgba(255,255,255,.02)}.records-table tr:last-child td{border-bottom:none}.badge{display:inline-block;padding:.2rem .6rem;border-radius:6px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.badge-pending{background:rgba(224,144,58,.15);color:var(--orange)}.badge-paid{background:rgba(91,196,127,.15);color:var(--green)}.badge-pending_verification{background:rgba(91,164,224,.15);color:var(--blue)}.badge-booked{background:rgba(0,175,192,.12);color:var(--gold)}.badge-confirmed{background:rgba(91,196,127,.12);color:var(--green)}.badge-completed{background:rgba(150,150,255,.12);color:#a0a0ff}.badge-cancelled{background:rgba(224,91,91,.12);color:var(--red)}.btn-sm{padding:.25rem .6rem;border-radius:6px;font-family:Inter,sans-serif;font-size:.72rem;cursor:pointer;border:1px solid;transition:all .2s}.btn-view{border-color:rgba(0,175,192,.4);color:var(--gold);background:transparent}.btn-view:hover{background:rgba(0,175,192,.1)}.btn-confirm{border-color:rgba(91,196,127,.4);color:var(--green);background:transparent}.btn-confirm:hover{background:rgba(91,196,127,.1)}.modal-overlay{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:200;align-items:center;justify-content:center;padding:1rem}.modal-overlay.open{display:flex}.modal{background:#0f1220;border:1px solid var(--border);border-radius:18px;width:100%;max-width:620px;max-height:85vh;overflow-y:auto;animation:fadeUp .3s ease}@keyframes fadeUp{0%{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}.modal-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:-webkit-sticky;position:sticky;top:0;background:#0f1220;z-index:1}.modal-header h3{font-family:Plus Jakarta Sans,Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:1.1rem;color:#fff}.btn-close-modal{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--muted);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center}.modal-body{padding:1.5rem}.modal-photo{width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin-bottom:1rem;border:1px solid var(--border)}.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem}.modal-field{display:flex;flex-direction:column}.modal-field label{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:.25rem}.modal-field p{font-size:.88rem;color:#fff;font-weight:500}.modal-actions{display:flex;gap:.7rem;margin-top:1rem}.btn-confirm-pay{flex:1;padding:.7rem;border:none;border-radius:10px;background:linear-gradient(135deg,#5bc47f,#2ea85a);color:#fff;font-family:Inter,sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4rem}.status-select{flex:1;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:Inter,sans-serif;font-size:.88rem;padding:.7rem;outline:none}.empty-state{padding:3rem;text-align:center;color:var(--muted)}.empty-state i{font-size:2.5rem;margin-bottom:.8rem;opacity:.3;display:block}.loading-state{padding:3rem;text-align:center;color:var(--muted)}@media(max-width:768px){.sidebar{transform:translate(-100%)}.sidebar.open{transform:translate(0)}.main-content{margin-left:0}.records-table{font-size:.78rem}.records-table th:nth-child(4),.records-table td:nth-child(4),.records-table th:nth-child(5),.records-table td:nth-child(5){display:none}}</style>
+<style>
+.pilot-funnel { margin-bottom: 1.8rem; }
+.pilot-funnel .table-header { gap: .65rem; flex-wrap: wrap; }
+.pilot-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(122px, 1fr)); gap: .85rem; padding: 1rem 1.2rem; }
+.pilot-metrics .stat-card { min-width: 0; padding: .9rem; }
+.pilot-metrics .stat-val { font-size: 1.5rem; }
+.pilot-note { color: #aab2c4; font-size: .78rem; line-height: 1.5; padding: 0 1.2rem 1rem; }
+.pilot-comparison { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .45rem 1.5rem; padding: .85rem 1.2rem; border-bottom: 1px solid var(--border); }
+.pilot-comparison h3 { color: var(--text); font-size: .87rem; }
+.pilot-comparison p { color: #aab2c4; font-size: .8rem; line-height: 1.45; }
+.pilot-subheading { color: var(--text); font-size: .87rem; padding: 1rem 1.2rem 0; }
+.pilot-channels { overflow-x: auto; padding: 0 1.2rem 1rem; }
+.pilot-channels table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: .83rem; }
+.pilot-channels caption { text-align: left; font-weight: 650; color: var(--text); padding: 0 0 .55rem; }
+.pilot-channels th, .pilot-channels td { padding: .45rem .6rem; border-bottom: 1px solid var(--border); text-align: right; }
+.pilot-channels th:first-child, .pilot-channels td:first-child { padding-left: 0; text-align: left; }
+.pilot-channels thead { color: #aab2c4; }
+</style>
 </head>
 <body>
 <div class="admin-layout">
@@ -45,7 +63,7 @@
 <div class="topbar">
 <h1 id="sectionTitle">Patient Records</h1>
 <div class="topbar-right">
-<button class="btn-refresh" onclick="loadRecords()"><i class="fas fa-sync-alt"></i> Refresh</button>
+<button class="btn-refresh" onclick="loadStats();loadRecords()"><i class="fas fa-sync-alt"></i> Refresh</button>
 </div>
 </div>
 
@@ -58,6 +76,33 @@
 <div class="stat-card blue"><div class="stat-label">Sikar Clinic</div><div class="stat-val" id="statSikar">—</div><div class="stat-sub">Branch count</div></div>
 <div class="stat-card blue"><div class="stat-label">Ajmer Clinic</div><div class="stat-val" id="statAjmer">—</div><div class="stat-sub">Branch count</div></div>
 </div>
+
+<section class="table-card pilot-funnel" aria-labelledby="pilotTitle">
+<header class="table-header">
+<h2 id="pilotTitle">Jaipur hair transplant enquiries</h2>
+<p class="record-count">Last 7 days · IST</p>
+</header>
+<div class="pilot-comparison">
+<h3>All Jaipur scalp hair transplant enquiries</h3>
+<p id="pilotComparison">Last 7 days compared with the previous 7 days</p>
+</div>
+<h3 class="pilot-subheading">Website callback form</h3>
+<dl class="pilot-metrics">
+<div class="stat-card"><dt class="stat-label">Unique enquiries</dt><dd class="stat-val" id="pilotUnique">—</dd><dd class="stat-sub">One per mobile number</dd></div>
+<div class="stat-card blue"><dt class="stat-label">Sheet confirmed</dt><dd class="stat-val" id="pilotSheet">—</dd><dd class="stat-sub" id="pilotSheetRate">—</dd></div>
+<div class="stat-card green"><dt class="stat-label">Reached</dt><dd class="stat-val" id="pilotReached">—</dd><dd class="stat-sub" id="pilotReachedRate">—</dd></div>
+<div class="stat-card green"><dt class="stat-label">Booked</dt><dd class="stat-val" id="pilotBooked">—</dd><dd class="stat-sub" id="pilotBookedRate">—</dd></div>
+<div class="stat-card green"><dt class="stat-label">Completed</dt><dd class="stat-val" id="pilotCompleted">—</dd><dd class="stat-sub" id="pilotCompletedRate">—</dd></div>
+</dl>
+<p class="pilot-note" id="pilotNote" role="status">Sign in to load enquiry metrics.</p>
+<div class="pilot-channels" id="pilotChannels" hidden>
+<table>
+<caption>Enquiries by first source</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">Enquiries</th><th scope="col">Sheet confirmed</th><th scope="col">Reached</th><th scope="col">Booked</th><th scope="col">Completed</th></tr></thead>
+<tbody id="pilotChannelRows"></tbody>
+</table>
+</div>
+</section>
 
 <div class="filters-bar">
 <input type="text" class="filter-input search-input" id="searchInput" placeholder="🔍 Search name / mobile / ID / city" oninput="debounceFilter()">
@@ -86,6 +131,10 @@
 <option value="COMPLETED">COMPLETED</option>
 <option value="CANCELLED">CANCELLED</option>
 </select>
+<select class="filter-input" id="filterCampaign" onchange="loadRecords()" aria-label="Filter by campaign">
+<option value="">All sources</option>
+<option value="jaipur-hair-pilot">Jaipur hair website enquiries</option>
+</select>
 <input type="date" class="filter-input" id="filterDateFrom" onchange="loadRecords()" title="Date from">
 <input type="date" class="filter-input" id="filterDateTo" onchange="loadRecords()" title="Date to">
 </div>
@@ -111,7 +160,95 @@
 <div class="modal-body" id="modalBody">Loading…</div>
 </div>
 </div>
-<script>const isLocal=window.location.hostname==="localhost"||window.location.hostname==="127.0.0.1",API_BASE=isLocal&&window.location.port!=="3001"?"http://localhost:3001":window.location.origin;let authToken="",currentSection="patients",debounceTimer=null;(function(){if(authToken=localStorage.getItem("kezza_token")||"",!authToken){promptForToken();return}loadStats(),loadRecords()})();function promptForToken(){const a=isLocal?"kezza-admin-secret-2026":"",o=window.prompt("Enter the Kezza admin access token:",a);if(!o){showTableError("An admin access token is required to view consultations.");return}authToken=o.trim(),localStorage.setItem("kezza_token",authToken),loadStats(),loadRecords()}function signOut(){localStorage.removeItem("kezza_token"),authToken="",window.location.reload()}async function loadStats(){try{const o=await(await apiFetch("/api/admin/stats")).json();if(o.status==="OK"){const e=o.stats;document.getElementById("statTotal").textContent=e.total||e.totalPatients||0,document.getElementById("statToday").textContent=e.today||e.todayCount||0,document.getElementById("statPending").textContent=e.newCount||e.pendingPayment||0,document.getElementById("statConfirmed").textContent=e.confirmed||e.paidCount||0,document.getElementById("statJaipur").textContent=e.jaipur||0,document.getElementById("statSikar").textContent=e.sikar||0,document.getElementById("statAjmer")&&(document.getElementById("statAjmer").textContent=e.ajmer||0)}}catch(a){console.warn("Stats error:",a)}}async function loadRecords(){document.getElementById("tableBody").innerHTML='<div class="loading-state"><i class="fas fa-circle-notch fa-spin"></i> &nbsp;Loading records from SQL…</div>';const a=new URLSearchParams,o=document.getElementById("searchInput").value.trim(),e=document.getElementById("filterClinic").value,t=document.getElementById("filterCategory").value,n=document.getElementById("filterStatus").value,i=document.getElementById("filterDateFrom").value,l=document.getElementById("filterDateTo").value;if(o&&a.set("search",o),e&&a.set("clinic",e),t&&a.set("category",t),n&&a.set("status",n),i&&a.set("startDate",i),l&&a.set("endDate",l),currentSection==="today"){const s=new Date().toISOString().split("T")[0];a.set("startDate",s),a.set("endDate",s)}try{const s=await apiFetch(`/api/admin/consultations?${a}`);if(s.status===401){localStorage.removeItem("kezza_token"),showTableError("Access token rejected. Reload the page to enter a valid token.");return}if(s.status===503){showTableError("The admin API is disabled. Set ADMIN_TOKEN in the server .env file and restart the server.");return}const d=await s.json();d.status==="OK"?(renderTable(d.records),document.getElementById("recordCount").textContent=`${d.total} consultation${d.total!==1?"s":""}`):showTableError("Failed to load consultations.")}catch(s){showTableError("Cannot connect to SQL backend. Make sure the server is running on port 3001.")}}function renderTable(a){if(!a||a.length===0){document.getElementById("tableBody").innerHTML=`
+<script>const isLocal=window.location.hostname==="localhost"||window.location.hostname==="127.0.0.1",API_BASE=isLocal&&window.location.port!=="3001"?"http://localhost:3001":window.location.origin;let authToken="",currentSection="patients",debounceTimer=null;(function(){if(authToken=localStorage.getItem("kezza_token")||"",!authToken){promptForToken();return}loadStats(),loadRecords()})();function promptForToken(){const o=window.prompt("Enter the Kezza admin access token:","");if(!o){showTableError("An admin access token is required to view consultations.");return}authToken=o.trim(),localStorage.setItem("kezza_token",authToken),loadStats(),loadRecords()}function signOut(){localStorage.removeItem("kezza_token"),authToken="",window.location.reload()}
+async function loadStats() {
+    try {
+        const response = await apiFetch('/api/admin/stats');
+        if (!response.ok) {
+            renderPilotStats(null, 'Enquiry metrics are unavailable. Check your access and refresh.');
+            return;
+        }
+        const data = await response.json();
+        if (data.status !== 'OK') {
+            renderPilotStats(null, 'Enquiry metrics are unavailable.');
+            return;
+        }
+
+        const stats = data.stats;
+        document.getElementById('statTotal').textContent = stats.total ?? stats.totalPatients ?? 0;
+        document.getElementById('statToday').textContent = stats.today ?? stats.todayCount ?? 0;
+        document.getElementById('statPending').textContent = stats.newCount ?? stats.pendingPayment ?? 0;
+        document.getElementById('statConfirmed').textContent = stats.confirmed ?? stats.paidCount ?? 0;
+        document.getElementById('statJaipur').textContent = stats.jaipur ?? 0;
+        document.getElementById('statSikar').textContent = stats.sikar ?? 0;
+        document.getElementById('statAjmer').textContent = stats.ajmer ?? 0;
+        renderPilotStats(data.jaipurHairPilot, 'Pilot reporting requires the updated admin API.');
+    } catch (error) {
+        renderPilotStats(null, 'Could not load enquiry metrics. Refresh to try again.');
+        console.warn('Stats error:', error);
+    }
+}
+
+function renderPilotStats(pilot, message) {
+    const cards = [
+        ['pilotUnique', null, 'unique'],
+        ['pilotSheet', 'pilotSheetRate', 'sheetConfirmed'],
+        ['pilotReached', 'pilotReachedRate', 'reached'],
+        ['pilotBooked', 'pilotBookedRate', 'booked'],
+        ['pilotCompleted', 'pilotCompletedRate', 'completed']
+    ];
+    const counts = pilot?.totals;
+    const number = new Intl.NumberFormat('en-IN');
+    const percent = new Intl.NumberFormat('en-IN', { style: 'percent', maximumFractionDigits: 1 });
+    for (const [valueId, rateId, key] of cards) {
+        document.getElementById(valueId).textContent = counts ? number.format(counts[key]) : '—';
+        if (rateId) {
+            document.getElementById(rateId).textContent = counts?.unique
+                ? `${percent.format(counts[key] / counts.unique)} of enquiries`
+                : '—';
+        }
+    }
+
+    const comparison = pilot?.comparison;
+    let comparisonText = 'Last 7 days compared with the previous 7 days';
+    if (comparison) {
+        const { recent, previous } = comparison;
+        const volume = `${number.format(recent)} in the last 7 days · ${number.format(previous)} in the previous 7 days`;
+        if (previous) {
+            const change = (recent - previous) / previous;
+            const direction = change > 0 ? '+' : '';
+            const target = number.format(Math.ceil(previous * 190 / 100));
+            comparisonText = `${volume} · ${direction}${percent.format(change)} change · ${target} enquiries for 90% growth`;
+        } else {
+            comparisonText = `${volume} · Growth needs a nonzero baseline`;
+        }
+    }
+    document.getElementById('pilotComparison').textContent = comparisonText;
+    document.getElementById('pilotNote').textContent = counts
+        ? (counts.unique
+            ? 'Rates use unique callback enquiries in this dashboard. Reached means staff marked the patient contacted, confirmed, or completed.'
+            : 'No unique callback enquiries in this period.')
+        : message;
+
+    const channelRows = document.getElementById('pilotChannelRows');
+    channelRows.replaceChildren();
+    for (const channel of pilot?.channels || []) {
+        const row = document.createElement('tr');
+        const title = document.createElement('th');
+        title.scope = 'row';
+        title.textContent = channel.channel;
+        row.append(title);
+        for (const [, , key] of cards) {
+            const cell = document.createElement('td');
+            cell.textContent = number.format(channel[key]);
+            row.append(cell);
+        }
+        channelRows.append(row);
+    }
+    document.getElementById('pilotChannels').hidden = !channelRows.childElementCount;
+}
+
+async function loadRecords(){document.getElementById("tableBody").innerHTML='<div class="loading-state"><i class="fas fa-circle-notch fa-spin"></i> &nbsp;Loading records from SQL…</div>';const a=new URLSearchParams,o=document.getElementById("searchInput").value.trim(),e=document.getElementById("filterClinic").value,t=document.getElementById("filterCategory").value,n=document.getElementById("filterStatus").value,i=document.getElementById("filterDateFrom").value,l=document.getElementById("filterDateTo").value;if(o&&a.set("search",o),e&&a.set("clinic",e),t&&a.set("category",t),n&&a.set("status",n),i&&a.set("startDate",i),l&&a.set("endDate",l),document.getElementById("filterCampaign").value&&a.set("campaign",document.getElementById("filterCampaign").value),currentSection==="today"){const s=new Date().toISOString().split("T")[0];a.set("startDate",s),a.set("endDate",s)}try{const s=await apiFetch(`/api/admin/consultations?${a}`);if(s.status===401){localStorage.removeItem("kezza_token"),showTableError("Access token rejected. Reload the page to enter a valid token.");return}if(s.status===503){showTableError("The admin API is disabled. Set ADMIN_TOKEN in the server .env file and restart the server.");return}const d=await s.json();d.status==="OK"?(renderTable(d.records),document.getElementById("recordCount").textContent=`${d.total} consultation${d.total!==1?"s":""}`):showTableError("Failed to load consultations.")}catch(s){showTableError("Cannot connect to SQL backend. Make sure the server is running on port 3001.")}}function renderTable(a){if(!a||a.length===0){document.getElementById("tableBody").innerHTML=`
                 <div class="empty-state">
                     <i class="fas fa-folder-open"></i>
                     No consultations found. Adjust filters or book a test consultation.
@@ -133,7 +270,7 @@
                     <div style="font-size:0.7rem;color:var(--muted);max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(e.concern||e.detected_concern||"—")} (${esc(e.concern_duration||"—")})</div>
                 </td>
                 <td>
-                    <span class="badge badge-${t}">${esc(e.status||"NEW")}</span>
+                    <span class="badge badge-${safeId(t)}">${esc(e.status||"NEW")}</span>
                     <div style="font-size:0.68rem;color:var(--muted);margin-top:3px">${esc(e.source||"WEBSITE")}</div>
                 </td>
                 <td>
@@ -151,7 +288,7 @@
                 </td>
                 <td>
                     <div style="display:flex;gap:4px">
-                        <button class="btn-sm btn-view" onclick="viewRecord('${e.consultation_id||e.id}')"><i class="fas fa-eye"></i> View</button>
+                        <button class="btn-sm btn-view" onclick="viewRecord('${safeId(e.consultation_id||e.id)}')"><i class="fas fa-eye"></i> View</button>
                         <a  href="https://wa.me/91${(e.mobile_number||"").replace(/\D/g,"")}" target="_blank" class="btn-sm btn-confirm" style="text-decoration:none" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Chat</a>
                     </div>
                 </td>
@@ -177,7 +314,7 @@
                     <div class="modal-field"><label>Consultation ID</label><p style="color:var(--gold);font-weight:700">${esc(t.consultation_id)}</p></div>
                     <div class="modal-field"><label>Full Name</label><p>${esc(t.full_name||t.patient_name||"—")}</p></div>
                     <div class="modal-field"><label>Age</label><p>${esc(t.age||t.age_group||"—")} yrs</p></div>
-                    <div class="modal-field"><label>Mobile Number</label><p><a href="tel:+91${t.mobile_number}" style="color:var(--gold);text-decoration:none">+91 ${esc(t.mobile_number||t.phone)}</a></p></div>
+                    <div class="modal-field"><label>Mobile Number</label><p><a href="tel:+91${String(t.mobile_number||"").replace(/\D/g,"")}" style="color:var(--gold);text-decoration:none">+91 ${esc(t.mobile_number||t.phone)}</a></p></div>
                     <div class="modal-field"><label>Patient City</label><p style="color:#5ba4e0;font-weight:600">${esc(t.patient_city||t.city||"—")}</p></div>
                     <div class="modal-field"><label>Selected Kezza Clinic</label><p style="color:var(--gold);font-weight:600">${esc(t.clinic_location||t.clinic_branch||"Jaipur")}</p></div>
                     <div class="modal-field"><label>Category</label><p>${esc(t.category||"—")}</p></div>
@@ -190,12 +327,12 @@
                     <div class="modal-field"><label>Department</label><p>${esc(t.department||t.department_key||"—")}</p></div>
                     <div class="modal-field"><label>AI Observation</label><p style="font-size:0.75rem">${esc(t.ai_possible_concern||i)}</p></div>
                     <div class="modal-field"><label>AI Confidence</label><p>${t.ai_confidence?Math.round(t.ai_confidence*100)+"%":"—"}</p></div>
-                    <div class="modal-field"><label>Status</label><p><span class="badge badge-${(t.status||"NEW").toLowerCase()}">${t.status||"NEW"}</span></p></div>
+                    <div class="modal-field"><label>Status</label><p><span class="badge badge-${safeId(t.status||"NEW").toLowerCase()}">${esc(t.status||"NEW")}</span></p></div>
                     <div class="modal-field"><label>Submission Date</label><p>${formatDateTime(t.created_at||t.consultation_date)}</p></div>
                 </div>
 
                 <div class="modal-actions" style="margin-top:1.4rem">
-                    <select class="status-select" id="statusSelect_${t.id}">
+                    <select class="status-select" id="statusSelect_${Number(t.id)||0}">
                         <option value="NEW" ${t.status==="NEW"?"selected":""}>NEW</option>
                         <option value="PENDING" ${t.status==="PENDING"?"selected":""}>PENDING</option>
                         <option value="CONFIRMED" ${t.status==="CONFIRMED"?"selected":""}>CONFIRMED</option>
@@ -203,14 +340,14 @@
                         <option value="COMPLETED" ${t.status==="COMPLETED"?"selected":""}>COMPLETED</option>
                         <option value="CANCELLED" ${t.status==="CANCELLED"?"selected":""}>CANCELLED</option>
                     </select>
-                    <button class="btn-sm btn-view" style="padding:0.6rem 1.2rem" onclick="updateConsultationStatus('${t.consultation_id||t.id}', ${t.id})">
+                    <button class="btn-sm btn-view" style="padding:0.6rem 1.2rem" onclick="updateConsultationStatus('${safeId(t.consultation_id||t.id)}', ${Number(t.id)||0})">
                         <i class="fas fa-save"></i> Save Status
                     </button>
                     <a  href="https://wa.me/91${(t.mobile_number||"").replace(/\D/g,"")}" target="_blank" class="btn-sm btn-confirm" style="padding:0.6rem 1.2rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem" rel="noopener noreferrer">
                         <i class="fab fa-whatsapp"></i> WhatsApp Patient
                     </a>
                 </div>
-            `}catch(o){document.getElementById("modalBody").innerHTML='<p style="color:var(--red)">Error loading consultation details.</p>'}}async function updateConsultationStatus(a,o){var t;const e=(t=document.getElementById(`statusSelect_${o}`))==null?void 0:t.value;if(!e){alert("Please select a status.");return}try{const i=await(await apiFetch(`/api/consultations/${a}`,"PATCH",{status:e})).json();i.status==="OK"?(alert("✅ Consultation status updated in SQL database!"),closeModalDirect(),loadRecords(),loadStats()):alert(i.message||"Error updating status.")}catch(n){alert("Network error.")}}function showSection(a){currentSection=a;const o={patients:"All Consultations",payments:"Consultations Overview",today:"Today's Appointments"};document.getElementById("sectionTitle").textContent=o[a]||"Consultations",document.querySelectorAll(".nav-item").forEach((e,t)=>{e.classList.toggle("active",["patients","payments","today"].indexOf(a)===t)}),loadRecords()}function apiFetch(a,o="GET",e=null){const t={method:o,headers:{"Content-Type":"application/json",Authorization:"Bearer "+authToken}};return e&&(t.body=JSON.stringify(e)),fetch(API_BASE+a,t)}function esc(a){return a?String(a).replace(/</g,"&lt;").replace(/>/g,"&gt;"):"—"}function formatDate(a){if(!a)return"Flexible";try{return new Date(a+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}catch(o){return a}}function formatDateTime(a){if(!a)return"—";try{const o=new Date(a.includes("T")?a:a.replace(" ","T")+"Z");return o.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+" "+o.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}catch(o){return a}}function showTableError(a){document.getElementById("tableBody").innerHTML=`<div class="empty-state"><i class="fas fa-exclamation-triangle"></i>${a}</div>`}function debounceFilter(){clearTimeout(debounceTimer),debounceTimer=setTimeout(loadRecords,350)}function closeModal(a){a.target===document.getElementById("modalOverlay")&&closeModalDirect()}function closeModalDirect(){document.getElementById("modalOverlay").classList.remove("open")}function logout(){localStorage.removeItem("kezza_token"),localStorage.removeItem("kezza_user"),window.location.href="/"}</script>
+            `}catch(o){document.getElementById("modalBody").innerHTML='<p style="color:var(--red)">Error loading consultation details.</p>'}}async function updateConsultationStatus(a,o){var t;const e=(t=document.getElementById(`statusSelect_${o}`))==null?void 0:t.value;if(!e){alert("Please select a status.");return}try{const i=await(await apiFetch(`/api/consultations/${a}`,"PATCH",{status:e})).json();i.status==="OK"?(alert("✅ Consultation status updated."),closeModalDirect(),loadRecords(),loadStats()):alert(i.message||"Error updating status.")}catch(n){alert("Network error.")}}function showSection(a){currentSection=a;const o={patients:"All Consultations",payments:"Consultations Overview",today:"Today's Appointments"};document.getElementById("sectionTitle").textContent=o[a]||"Consultations",document.querySelectorAll(".nav-item").forEach((e,t)=>{e.classList.toggle("active",["patients","payments","today"].indexOf(a)===t)}),loadRecords()}function apiFetch(a,o="GET",e=null){const t={method:o,headers:{"Content-Type":"application/json",Authorization:"Bearer "+authToken}};return e&&(t.body=JSON.stringify(e)),fetch(API_BASE+a,t).then(r=>(r.status===401&&localStorage.removeItem("kezza_token"),r))}function esc(a){return a?String(a).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])):"—"}function safeId(a){return String(a||"").replace(/[^A-Za-z0-9-]/g,"")}function formatDate(a){if(!a)return"Flexible";try{return new Date(a+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}catch(o){return a}}function formatDateTime(a){if(!a)return"—";try{const o=new Date(a.includes("T")?a:a.replace(" ","T")+"Z");return o.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+" "+o.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}catch(o){return a}}function showTableError(a){document.getElementById("tableBody").innerHTML=`<div class="empty-state"><i class="fas fa-exclamation-triangle"></i>${a}</div>`}function debounceFilter(){clearTimeout(debounceTimer),debounceTimer=setTimeout(loadRecords,350)}function closeModal(a){a.target===document.getElementById("modalOverlay")&&closeModalDirect()}function closeModalDirect(){document.getElementById("modalOverlay").classList.remove("open")}function logout(){localStorage.removeItem("kezza_token"),localStorage.removeItem("kezza_user"),window.location.href="/"}</script>
 <script src="js/pro-animations.min.js?v=97970ce8" defer></script>
 </body>
 </html>

@@ -107,15 +107,16 @@ class KezzaHandler(http.server.SimpleHTTPRequestHandler):
 
             # 1. Save lead to local audit file
             try:
-                leads_file = os.path.join(PRIMARY_DIR, 'leads.jsonl')
+                leads_file = os.path.join(CURRENT_DIR, 'data', 'leads.jsonl')
+                os.makedirs(os.path.dirname(leads_file), exist_ok=True)
                 with open(leads_file, 'a', encoding='utf-8') as f:
                     f.write(json.dumps(data, ensure_ascii=False) + '\n')
             except Exception as e:
                 print(f"[Lead Storage Error]: {e}")
 
             # 2. Forward to TeleCRM Async API
-            telecrm_eid = 'f4aec56d-3d53-4f3a-96fc-2071ac72d054'
-            telecrm_token = 'f4aec56d-3d53-4f3a-96fc-2071ac72d0541791960668171:af31a753-03a9-413d-be0b-d37c9544a1b6'
+            telecrm_eid = os.environ.get('TELECRM_ENTERPRISE_ID', '')
+            telecrm_token = os.environ.get('TELECRM_TOKEN', '')
             telecrm_url = f'https://next-api.telecrm.in/enterprise/{telecrm_eid}/autoupdatelead'
 
             # Clean and format phone for TeleCRM (91XXXXXXXXXX)
@@ -158,6 +159,8 @@ class KezzaHandler(http.server.SimpleHTTPRequestHandler):
             telecrm_resp = None
             telecrm_status = 0
             try:
+                if not (telecrm_eid and telecrm_token):
+                    raise RuntimeError('TELECRM_ENTERPRISE_ID / TELECRM_TOKEN not set')
                 req = urllib.request.Request(
                     telecrm_url,
                     data=json.dumps(telecrm_payload).encode('utf-8'),

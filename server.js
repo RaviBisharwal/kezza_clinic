@@ -37,6 +37,7 @@ app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 
 // ── High-Performance Brotli & Gzip Compression with In-Memory Cache ──
 const zlib = require('zlib');
+const crypto = require('crypto');
 const compressionCache = new Map(); // key -> { buffer, encoding }
 const MAX_COMPRESSED_CACHE_ENTRIES = 250;
 
@@ -80,7 +81,7 @@ app.use((req, res, next) => {
         }
 
         // Cache key based on path, body length and encoding
-        const cacheKey = `${req.path}:${body.length}:${encoding}`;
+        const cacheKey = `${crypto.createHash('sha1').update(body).digest('base64')}:${encoding}`;
         const cached = compressionCache.get(cacheKey);
         if (cached) {
             res.setHeader('Content-Encoding', cached.encoding);
@@ -214,6 +215,14 @@ app.use('/botox', (req, res) => {
 
 app.use('/glutathione-treatment', (req, res) => {
     res.redirect(301, '/skin-brightening/');
+});
+
+// ── Never serve source, reports or lead files (mirrors .htaccess) ───
+app.use((req, res, next) => {
+    let p = req.path;
+    try { p = decodeURIComponent(p); } catch (e) { return res.sendStatus(400); }
+    if (/\.(env|log|bak|sql|db|md|py|sh|php|csv|jsonl)\/*$/i.test(p)) return res.sendStatus(404);
+    next();
 });
 
 // ── Serve all frontend assets from ./frontend/ ─────────────────────
@@ -361,7 +370,7 @@ app.get('/api/reviews', async (req, res) => {
         if (cached) {
             return res.json({ status: 'OK', clinic, cached: true, stale: true, ...cached.data });
         }
-        res.status(502).json({ status: 'ERROR', message: err.message });
+        res.status(502).json({ status: 'ERROR', message: 'Reviews are temporarily unavailable.' });
     }
 });
 
@@ -397,8 +406,10 @@ app.post('/api/chat', async (req, res) => {
 
         const cleanMsg = message.trim().toLowerCase();
         
-        // 1. Instant Cache Check (<1ms)
-        if (chatCache.has(cleanMsg)) {
+        // 1. Instant Cache Check — only for opening questions. A reply that depends
+        // on one visitor's history must not be replayed to another.
+        const cacheable = !(Array.isArray(history) && history.length > 0);
+        if (cacheable && chatCache.has(cleanMsg)) {
             return res.json({ status: 'OK', reply: chatCache.get(cleanMsg), cached: true });
         }
 
@@ -433,7 +444,7 @@ app.post('/api/chat', async (req, res) => {
         });
         const responseText = response.text || '';
 
-        if (responseText) {
+        if (cacheable && responseText) {
             // Cache response (up to 200 items)
             if (chatCache.size > 200) {
                 const firstKey = chatCache.keys().next().value;
@@ -445,7 +456,7 @@ app.post('/api/chat', async (req, res) => {
         return res.json({ status: 'OK', reply: responseText });
     } catch (err) {
         console.error('[Gemini Chat API Error]:', err.message);
-        return res.status(500).json({ status: 'ERROR', message: err.message });
+        return res.status(500).json({ status: 'ERROR', message: 'The AI service is temporarily unavailable.' });
     }
 });
 
@@ -565,7 +576,7 @@ Return a strict JSON object with this exact schema:
         }
     } catch (err) {
         console.error('[Gemini Vision API Error]:', err.message);
-        return res.status(500).json({ status: 'ERROR', message: err.message });
+        return res.status(500).json({ status: 'ERROR', message: 'The AI service is temporarily unavailable.' });
     }
 });
 
@@ -661,6 +672,12 @@ setInterval(() => {
 app.post(['/api/lead', '/api/send-consultation'], async (req, res) => {
     try {
         const body = req.body || {};
+        if (String(body.kz_hp || body.honeypot || '').trim()) {
+            return res.json({ status: 'SENT', sheetSynced: true, leadId: 'KEZZA-SPAM' });
+        }
+        if (Object.hasOwn(body, 'consent') && ![true, 'true', 1, '1'].includes(body.consent)) {
+            return res.status(400).json({ status: 'ERROR', message: 'Contact consent is required.' });
+        }
         const {
             name,
             full_name,
@@ -690,18 +707,17 @@ app.post(['/api/lead', '/api/send-consultation'], async (req, res) => {
             notes,
             aiSummary,
             source,
-            timestamp,
             consultationId
         } = body;
 
         // 1. Validation
         const trimmedName = typeof (name || full_name) === 'string' ? (name || full_name).trim() : '';
-        if (!trimmedName) {
+        if (trimmedName.length < 2 || trimmedName.length > 200) {
             return res.status(400).json({ status: 'ERROR', message: 'Full name is required.' });
         }
 
         // Clean phone/whatsapp string (remove spaces, hyphens, leading +91 or 91 if 12 digits)
-        let cleanPhone = String(whatsapp || phone || mobile_number || '').replace(/[\s\-\+\(\)]/g, '');
+        let cleanPhone = String(whatsapp || phone || mobile_number || '').replace(/\D/g, '');
         if (cleanPhone.startsWith('91') && cleanPhone.length === 12) {
             cleanPhone = cleanPhone.slice(2);
         } else if (cleanPhone.startsWith('0') && cleanPhone.length === 11) {
@@ -733,7 +749,12 @@ app.post(['/api/lead', '/api/send-consultation'], async (req, res) => {
         leadRateLimitMap.set(cleanPhone, pastTimestamps);
 
         // 3. Prepare sanitized payload for Google Sheets & logs
-        const finalLeadId = consultationId || body.leadId || body.consultation_id || body.lead_id || `KEZZA-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+        // The ID is shown in the admin page, so only a plain token is accepted. An ID
+        // already used by a different phone number is replaced, never overwritten.
+        const newLeadId = () => `KEZZA-${new Date().getFullYear()}-${crypto.randomInt(100000, 1000000)}`;
+        let finalLeadId = String(consultationId || body.leadId || body.consultation_id || body.lead_id || '');
+        const idTakenByOther = readStore().some(r => r.leadId === finalLeadId && r.whatsapp !== cleanPhone);
+        if (!/^[A-Za-z0-9-]{1,40}$/.test(finalLeadId) || idTakenByOther) finalLeadId = newLeadId();
 
         let resolvedClinic = 'Jaipur';
         const rawClinic = String(clinic || selectedClinic || body.preferred_clinic || body.preferredClinic || '').trim();
@@ -766,7 +787,7 @@ app.post(['/api/lead', '/api/send-consultation'], async (req, res) => {
                 resolvedDepartment = 'PMU';
             } else if (catLower.includes('weight') || treatLower.includes('weight') || treatLower.includes('slimming') || treatLower.includes('fat reduction')) {
                 resolvedDepartment = 'Weight Management';
-            } else if (catLower.includes('rhino') || treatLower.includes('rhino') || treatLower.includes('ent') || treatLower.includes('nose')) {
+            } else if (catLower.includes('rhino') || treatLower.includes('rhino') || /\b(ent|nose)\b/.test(treatLower)) {
                 resolvedDepartment = 'Rhinoplasty / ENT';
             } else if (catLower.includes('skin') || treatLower.includes('facial') || treatLower.includes('botox') || treatLower.includes('derma') || treatLower.includes('acne') || treatLower.includes('brightening')) {
                 resolvedDepartment = 'Skin';
@@ -778,12 +799,13 @@ app.post(['/api/lead', '/api/send-consultation'], async (req, res) => {
         }
 
         const dateVal = date || preferredDate || body.preferred_date || '';
-        const timeVal = time || preferredTime || body.preferred_time || '';
+        const slotVal = body.preferredSlot || body['Preferred Slot'] || '';
+        const timeVal = time || preferredTime || body.preferred_time || slotVal;
         const sourceVal = source || 'Kezza Website';
-        const statusVal = body.status || 'Pending';
+        const statusVal = body.status === 'New' ? 'New' : 'Pending'; // only staff can change status
 
         const leadRecord = {
-            timestamp: timestamp || new Date().toISOString(),
+            timestamp: new Date().toISOString(),
             leadId: finalLeadId,
             consultationId: finalLeadId,
             name: trimmedName,
@@ -828,6 +850,7 @@ app.post(['/api/lead', '/api/send-consultation'], async (req, res) => {
             preferredTime: timeVal,
             preferred_time: timeVal,
             'Preferred Time': timeVal,
+            preferredSlot: slotVal,
             department: resolvedDepartment,
             Department: resolvedDepartment,
             'Department': resolvedDepartment,
@@ -847,56 +870,81 @@ app.post(['/api/lead', '/api/send-consultation'], async (req, res) => {
             'Source': sourceVal,
             consent: true
         };
+        const isPilot = isJaipurHairPilotLead(leadRecord);
+        if (isPilot && ![true, 'true', 1, '1'].includes(body.consent)) {
+            return res.status(400).json({ status: 'ERROR', message: 'Contact consent is required.' });
+        }
 
-        console.log(`[Lead Received] ${leadRecord.name} (${leadRecord.whatsapp}) | ${leadRecord.treatment || leadRecord.concern} | ${leadRecord.clinic} | Source: ${leadRecord.source}`);
+        console.log(`[Lead Received] ${finalLeadId}`);
 
         // 3b. Persist locally so the admin dashboard has something to read.
         // De-duplicated on leadId, since a retried submission reuses the same ID.
+        let leadStored = false;
         try {
             const store = readStore();
             const existingIdx = store.findIndex(r => r.leadId === finalLeadId);
             if (existingIdx >= 0) {
-                leadRecord.id = store[existingIdx].id;
+                const existing = store[existingIdx];
+                leadRecord.id = existing.id;
+                // a retry must not undo the status staff have set
+                leadRecord.status = leadRecord.Status = existing.status;
+                if (isPilot) {
+                    leadRecord.timestamp = existing.timestamp || leadRecord.timestamp;
+                    leadRecord.pilotStage = existing.pilotStage;
+                    leadRecord.sheetSyncedAt = existing.sheetSyncedAt;
+                    leadRecord.sheetLeadId = existing.sheetLeadId;
+                }
                 store[existingIdx] = leadRecord;
             } else {
                 leadRecord.id = store.length ? Math.max(...store.map(r => r.id || 0)) + 1 : 1;
                 store.push(leadRecord);
             }
-            writeStore(store);
+            leadStored = writeStore(store);
         } catch (storeErr) {
             console.error('[Lead Store Error]:', storeErr.message);
         }
 
         // 4. Forward to Google Sheets Webhook
         const sheetWebhookUrl = process.env.SHEET_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbwsWmFO6lLgh_UAAZkQpBstzRQ8335TQ_XP3jGnq3cBsfkFNE6eDewuQDRqho1o1CqiuA/exec';
-        if (sheetWebhookUrl && sheetWebhookUrl.trim()) {
+        let sheetLeadId = isPilot && leadRecord.sheetSyncedAt ? (leadRecord.sheetLeadId || finalLeadId) : '';
+        if (!sheetLeadId && sheetWebhookUrl && sheetWebhookUrl.trim()) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 12000);
             try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 8000);
-
-                fetch(sheetWebhookUrl.trim(), {
+                const sheetRes = await fetch(sheetWebhookUrl.trim(), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(leadRecord),
                     signal: controller.signal
-                })
-                .then(async (sheetRes) => {
-                    clearTimeout(timeoutId);
-                    if (!sheetRes.ok) {
-                        const errText = await sheetRes.text().catch(() => '');
-                        console.warn('[Google Sheets Webhook Response Not OK]:', sheetRes.status, errText);
-                    } else {
-                        console.log(`[Google Sheets Webhook Success] Synced lead ${finalLeadId} for ${leadRecord.whatsapp}`);
-                    }
-                })
-                .catch((sheetErr) => {
-                    clearTimeout(timeoutId);
-                    console.error('[Google Sheets Webhook Forward Error]:', sheetErr.message);
                 });
-            } catch (postErr) {
-                console.error('[Google Sheets Webhook Dispatch Error]:', postErr.message);
+                const receipt = sheetRes.ok ? await sheetRes.json().catch(() => null) : null;
+                const acknowledged = receipt?.ok === true || (receipt?.ok === undefined && receipt?.status === 'OK');
+                if (acknowledged && typeof receipt.leadId === 'string' && /^[A-Za-z0-9_-]{1,60}$/.test(receipt.leadId)) {
+                    sheetLeadId = receipt.leadId;
+                    console.log(`[Google Sheets Webhook] Confirmed lead ${finalLeadId}`);
+                } else {
+                    console.warn('[Google Sheets Webhook] Capture unconfirmed, HTTP', sheetRes.status);
+                }
+            } catch (sheetErr) {
+                console.error('[Google Sheets Webhook] Capture unconfirmed,', sheetErr.name);
+            } finally {
+                clearTimeout(timeout);
             }
         }
+        if (!leadStored && !sheetLeadId) {
+            return res.status(502).json({ status: 'ERROR', sheetSynced: false, message: 'Lead capture could not be confirmed.' });
+        }
+        if (isPilot && sheetLeadId && !leadRecord.sheetSyncedAt) {
+            // Re-read after the network request so receipt tracking preserves staff updates.
+            const store = readStore();
+            const saved = store.find(record => record.leadId === finalLeadId && record.whatsapp === cleanPhone);
+            if (saved && !saved.sheetSyncedAt) {
+                saved.sheetSyncedAt = new Date().toISOString();
+                saved.sheetLeadId = sheetLeadId;
+                writeStore(store);
+            }
+        }
+        const responseLeadId = sheetLeadId || finalLeadId;
 
         const clinicPhoneMap = {
             'Jaipur': '919284517427',
@@ -911,7 +959,7 @@ app.post(['/api/lead', '/api/send-consultation'], async (req, res) => {
             `📍 Clinic: Kezza ${resolvedClinic}\n` +
             (leadRecord.preferredDate ? `📅 Date: ${leadRecord.preferredDate}\n` : '') +
             (leadRecord.preferredTime ? `⏰ Slot: ${leadRecord.preferredTime}\n` : '') +
-            `🆔 Reference: ${finalLeadId}\n\n` +
+            `🆔 Reference: ${responseLeadId}\n\n` +
             `Please confirm my appointment and share the clinic directions.`
         );
         const whatsappDirectUrl = `https://wa.me/${targetWaPhone}?text=${waText}`;
@@ -919,7 +967,8 @@ app.post(['/api/lead', '/api/send-consultation'], async (req, res) => {
         return res.json({
             status: 'SENT',
             message: 'Lead captured successfully.',
-            leadId: finalLeadId,
+            leadId: responseLeadId,
+            sheetSynced: Boolean(sheetLeadId),
             clinic: resolvedClinic,
             whatsappUrl: whatsappDirectUrl,
             lead: leadRecord
@@ -928,6 +977,41 @@ app.post(['/api/lead', '/api/send-consultation'], async (req, res) => {
     } catch (err) {
         console.error('[Lead Capture Error]:', err.message);
         return res.status(500).json({ status: 'ERROR', message: 'Internal server error processing lead.' });
+    }
+});
+
+// ── 4b. TeleCRM proxy: keeps the CRM token off the browser ──────────
+// Production Apache hosting uses frontend/api/telecrm-lead.php instead.
+const TELECRM_FIELDS = ['name', 'phone', 'email', 'city', 'clinic', 'treatment', 'category', 'source', 'preferred_slot', 'lead_id', 'notes'];
+const telecrmHits = new Map(); // phone -> [timestamps]
+
+app.post('/api/telecrm-lead', async (req, res) => {
+    const eid = (process.env.TELECRM_ENTERPRISE_ID || '').trim();
+    const token = (process.env.TELECRM_TOKEN || '').trim();
+    if (!eid || !token) return res.status(503).json({ error: 'CRM_NOT_CONFIGURED' });
+
+    const input = (req.body && req.body.fields) || {};
+    const fields = {};
+    for (const key of TELECRM_FIELDS) {
+        if (typeof input[key] === 'string' && input[key].trim()) fields[key] = input[key].trim().slice(0, key === 'notes' ? 1500 : 200);
+    }
+    if (!fields.name || !/^91[6-9]\d{9}$/.test(fields.phone || '')) return res.status(400).json({ error: 'INVALID_LEAD' });
+
+    const recent = (telecrmHits.get(fields.phone) || []).filter(t => Date.now() - t < 10 * 60 * 1000);
+    if (recent.length >= 10) return res.status(429).json({ error: 'TOO_MANY_REQUESTS' });
+    telecrmHits.set(fields.phone, [...recent, Date.now()]);
+
+    try {
+        const upstream = await fetch(`https://next-api.telecrm.in/enterprise/${encodeURIComponent(eid)}/autoupdatelead`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ fields, actions: [{ type: 'SYSTEM_NOTE', fields: { note: fields.notes || 'Website lead' } }] }),
+            signal: AbortSignal.timeout(8000)
+        });
+        res.status(upstream.status).type('application/json').send(await upstream.text());
+    } catch (err) {
+        console.error('[TeleCRM Forward Error]:', err.message);
+        res.status(502).json({ error: 'CRM_UNREACHABLE' });
     }
 });
 
@@ -989,7 +1073,7 @@ app.get('/api/booking-slots', (req, res) => {
 // over HTTPS only. Without ADMIN_TOKEN set, the routes are refused rather
 // than left wide open.
 function requireAdmin(req, res, next) {
-    const expected = (process.env.ADMIN_TOKEN || (process.env.NODE_ENV === 'production' ? '' : 'kezza-admin-secret-2026')).trim();
+    const expected = (process.env.ADMIN_TOKEN || '').trim();
     if (!expected) {
         return res.status(503).json({
             status: 'ERROR',
@@ -997,34 +1081,126 @@ function requireAdmin(req, res, next) {
         });
     }
     const supplied = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
-    if (supplied !== expected) {
+    const digest = v => crypto.createHash('sha256').update(v).digest();
+    if (!crypto.timingSafeEqual(digest(supplied), digest(expected))) {
         return res.status(401).json({ status: 'ERROR', message: 'Unauthorized.' });
     }
     next();
 }
 
+const PILOT_SOURCE = /^Jaipur Hair Transplant Callback(?: \((Direct|Google Search|Google Organic|Google Business Profile|Social|Referral)\))?$/;
+const PILOT_STAGES = ['', 'CONTACTED', 'CONFIRMED', 'COMPLETED'];
+
+function isJaipurLead(lead) {
+    return String(lead.clinic || '').trim().toLowerCase() === 'jaipur';
+}
+
+function getPilotChannel(lead) {
+    if (!isJaipurLead(lead)) return null;
+    const match = PILOT_SOURCE.exec(String(lead.source || '').trim());
+    return match ? match[1] || 'Direct' : null;
+}
+
+function isJaipurHairPilotLead(lead) {
+    return getPilotChannel(lead) !== null;
+}
+
+function getPilotStage(status) {
+    return Math.max(0, PILOT_STAGES.indexOf(String(status || '').trim().toUpperCase()));
+}
+
+function getPilotStats(store, now = Date.now()) {
+    const days = 7;
+    const windowMs = days * 24 * 60 * 60 * 1000;
+    const startsAt = now - windowMs;
+    const baselineStartsAt = startsAt - windowMs;
+    const enquiries = new Map();
+    const recentScalpEnquiries = new Set();
+    const previousScalpEnquiries = new Set();
+
+    for (const lead of store) {
+        if (!isJaipurLead(lead)) continue;
+        const submitted = Date.parse(lead.timestamp);
+        if (!Number.isFinite(submitted) || submitted < baselineStartsAt || submitted > now) continue;
+
+        const phone = String(lead.whatsapp || lead.phone || lead.mobile_number || '').replace(/\D/g, '')
+            .replace(/^(?:91|0)(?=[6-9]\d{9}$)/, '');
+        if (!/^[6-9]\d{9}$/.test(phone)) continue;
+
+        const channel = getPilotChannel(lead);
+        const treatment = String(lead.treatment || '').trim();
+        const scalpTransplant = /\b(?:hair transplant|sapphire fue|dhi micro-graft)\b/i.test(treatment) &&
+            !/\b(?:beard|eyebrows?|moustache|mustache)\b/i.test(treatment);
+        if (channel || scalpTransplant) {
+            (submitted >= startsAt ? recentScalpEnquiries : previousScalpEnquiries).add(phone);
+        }
+        if (!channel || submitted < startsAt) continue;
+
+        const stage = Math.max(getPilotStage(lead.status), getPilotStage(lead.pilotStage));
+        const received = lead.sheetSynced === true || Number.isFinite(Date.parse(lead.sheetSyncedAt));
+        const existing = enquiries.get(phone);
+        if (!existing) {
+            enquiries.set(phone, { channel, submitted, stage, received });
+            continue;
+        }
+
+        // Credit the first enquiry to its source and keep progress made on any repeat record.
+        if (submitted < existing.submitted) {
+            existing.channel = channel;
+            existing.submitted = submitted;
+        }
+        existing.stage = Math.max(existing.stage, stage);
+        existing.received ||= received;
+    }
+
+    const emptyCounts = () => ({ unique: 0, sheetConfirmed: 0, reached: 0, booked: 0, completed: 0 });
+    const totals = emptyCounts();
+    const byChannel = new Map();
+    for (const enquiry of enquiries.values()) {
+        if (!byChannel.has(enquiry.channel)) byChannel.set(enquiry.channel, emptyCounts());
+        for (const counts of [totals, byChannel.get(enquiry.channel)]) {
+            counts.unique += 1;
+            counts.sheetConfirmed += Number(enquiry.received);
+            counts.reached += Number(enquiry.stage >= 1);
+            counts.booked += Number(enquiry.stage >= 2);
+            counts.completed += Number(enquiry.stage >= 3);
+        }
+    }
+
+    const channels = [...byChannel].map(([channel, counts]) => ({ channel, ...counts }))
+        .sort((left, right) => right.unique - left.unique || left.channel.localeCompare(right.channel));
+    return {
+        days,
+        totals,
+        channels,
+        comparison: { recent: recentScalpEnquiries.size, previous: previousScalpEnquiries.size }
+    };
+}
+
 app.get('/api/admin/stats', requireAdmin, (req, res) => {
     const store = readStore();
-    const today = new Date().toISOString().split('T')[0];
+    const istDay = d => new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    const today = istDay(Date.now());
     const countStatus = s => store.filter(r => String(r.status || '').toUpperCase() === s).length;
     const countClinic = c => store.filter(r => String(r.clinic || '').toLowerCase() === c).length;
 
-    res.json({
+    res.set('Cache-Control', 'no-store').json({
         status: 'OK',
         stats: {
             total:     store.length,
-            today:     store.filter(r => String(r.timestamp || '').startsWith(today)).length,
+            today:     store.filter(r => r.timestamp && istDay(r.timestamp) === today).length,
             newCount:  countStatus('PENDING') + countStatus('NEW'),
             confirmed: countStatus('CONFIRMED'),
             jaipur:    countClinic('jaipur'),
             sikar:     countClinic('sikar'),
             ajmer:     countClinic('ajmer')
-        }
+        },
+        jaipurHairPilot: getPilotStats(store)
     });
 });
 
 app.get('/api/admin/consultations', requireAdmin, (req, res) => {
-    const { search, clinic, category, status, startDate, endDate } = req.query;
+    const { search, clinic, category, status, startDate, endDate, campaign } = req.query;
     let records = readStore();
 
     if (search) {
@@ -1040,6 +1216,7 @@ app.get('/api/admin/consultations', requireAdmin, (req, res) => {
     if (status)   records = records.filter(r => String(r.status || '').toUpperCase()   === String(status).toUpperCase());
     if (startDate) records = records.filter(r => String(r.timestamp || '').split('T')[0] >= startDate);
     if (endDate)   records = records.filter(r => String(r.timestamp || '').split('T')[0] <= endDate);
+    if (campaign === 'jaipur-hair-pilot') records = records.filter(isJaipurHairPilotLead);
 
     // Newest first
     records.sort((a, b) => String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
@@ -1075,12 +1252,17 @@ app.patch('/api/consultations/:idOrCode', requireAdmin, (req, res) => {
         return res.status(404).json({ status: 'ERROR', message: 'Consultation not found.' });
     }
 
-    store[idx].status = status;
-    store[idx].Status = status;
+    const record = store[idx];
+    if (isJaipurHairPilotLead(record)) {
+        const stage = Math.max(getPilotStage(record.pilotStage), getPilotStage(record.status), getPilotStage(status));
+        if (stage) record.pilotStage = PILOT_STAGES[stage];
+    }
+    record.status = status;
+    record.Status = status;
     if (!writeStore(store)) {
         return res.status(500).json({ status: 'ERROR', message: 'Could not save the updated status.' });
     }
-    res.json({ status: 'OK', consultation: toAdminRecord(store[idx]) });
+    res.json({ status: 'OK', consultation: toAdminRecord(record) });
 });
 
 // ── Fallback: root → frontend/index.html ──────────────────────────

@@ -22,7 +22,8 @@
     <link rel="icon" type="image/png" href="/images/logo.png">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="/css/bundle-hi-hair-transplant.min.css?v=74545ae2"><!-- built by tools/build-css.js from: styles.css, services-navigation.css, quick-actions.css, service-page.css, responsive.css, content-pages.css, site-footer.css, kezza-ai.css, header-pro.css, mobile-perf.css -->
+    <link rel="stylesheet" href="/css/bundle-hi-hair-transplant.min.css?v=98fdc54a"><!-- built by tools/build-css.js from: styles.css, services-navigation.css, quick-actions.css, service-page.css, responsive.css, content-pages.css, site-footer.css, kezza-ai.css, header-pro.css, mobile-perf.css -->
+    <link href="/css/jaipur-hair-callback.css?v=7e624e4c" rel="stylesheet">
     <link rel="preload" as="image" href="/images/hair-services/hair-transplant/hair-transplant-hero-clinical-procedure-kezza-jaipur.jpg">
 
     <!-- ═══ SEO: canonical URL ═══ -->
@@ -191,7 +192,7 @@
             </div>
         </nav>
 
-        <header class="service-hero-section">
+        <header class="service-hero-section jaipur-callback-hero">
             <div class="sp-container">
                 <div class="service-hero-grid">
                     <div class="service-hero-content">
@@ -200,15 +201,37 @@
                             <span class="chip chip-network"><i class="fas fa-map-marker-alt"></i> जयपुर • सीकर • अजमेर</span>
                         </div>
                         <h1>जयपुर में हेयर ट्रांसप्लांट <span>| FUE और DHI</span></h1>
-                        <p class="service-hero-lead">हेयर ट्रांसप्लांट में सिर के पीछे और साइड के स्थायी (DHT-प्रतिरोधी) बालों की जड़ें निकालकर उन जगहों पर लगाई जाती हैं जहाँ बाल पतले हो गए हैं या गंजापन आ गया है। यह लोकल एनेस्थीसिया में होने वाला डे-केयर प्रोसीजर है, जिसे केज़ा क्लिनिक में हमारे डॉक्टर जयपुर, सीकर और अजमेर में प्लान और परफॉर्म करते हैं।</p>
+                        <form action="/api/lead" aria-describedby="jaipur-callback-description" aria-labelledby="jaipur-callback-title" class="jaipur-callback" data-clinic="Jaipur" data-kezza-callback data-locale="hi" data-treatment="Hair Transplant" id="jaipur-hair-callback" method="post">
+                            <div>
+                                <h2 class="jaipur-callback__heading" id="jaipur-callback-title">जयपुर क्लिनिक से बात करें</h2>
+                                <p class="jaipur-callback__description" id="jaipur-callback-description">हमारी टीम क्लिनिक के समय में फ़ोन करके परामर्श और उपलब्ध समय की जानकारी देगी।</p>
+                            </div>
+                            <div class="jaipur-callback__fields">
+                                <label class="jaipur-callback__field">पूरा नाम
+                                    <input autocomplete="name" maxlength="100" minlength="2" name="name" required type="text">
+                                </label>
+                                <label class="jaipur-callback__field">WhatsApp नंबर
+                                    <input autocomplete="tel" inputmode="tel" maxlength="18" name="phone" required type="tel">
+                                </label>
+                            </div>
+                            <label class="jaipur-callback__consent">
+                                <input name="consent" required type="checkbox" value="true">
+                                <span>मैं इस अनुरोध के बारे में केज़ा क्लिनिक से फ़ोन या WhatsApp पर संपर्क के लिए सहमत हूँ।</span>
+                            </label>
+                            <input aria-hidden="true" autocomplete="off" hidden name="kz_hp" tabindex="-1" type="text">
+                            <button class="jaipur-callback__submit" type="submit">कॉल का अनुरोध भेजें</button>
+                            <p aria-atomic="true" aria-live="polite" class="jaipur-callback__status" data-callback-status role="status"></p>
+                            <a class="jaipur-callback__fallback" data-callback-fallback hidden href="https://wa.me/919284517427" rel="noopener noreferrer" target="_blank">क्लिनिक को WhatsApp करें</a>
+                        </form>
                         <div class="service-hero-ctas">
-                            <a href="https://wa.me/919284517427?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%95%E0%A5%87%E0%A4%9C%E0%A4%BC%E0%A4%BE%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%95%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%B9%E0%A5%87%E0%A4%AF%E0%A4%B0%20%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%82%E0%A4%B8%E0%A4%AA%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%82%E0%A4%9F%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%AA%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%B0%E0%A5%8D%E0%A4%B6%20%E0%A4%AC%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="btn-wa-action">
-                                <i class="fab fa-whatsapp"></i> WhatsApp पर परामर्श बुक करें
+                            <a href="https://wa.me/919284517427?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%95%E0%A5%87%E0%A4%9C%E0%A4%BC%E0%A4%BE%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%95%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%B9%E0%A5%87%E0%A4%AF%E0%A4%B0%20%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%82%E0%A4%B8%E0%A4%AA%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%82%E0%A4%9F%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%AA%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%B0%E0%A5%8D%E0%A4%B6%20%E0%A4%AC%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer">
+                                <i aria-hidden="true" class="fab fa-whatsapp"></i> WhatsApp पर संदेश भेजें
                             </a>
-                            <a href="tel:+919284517427" class="btn-call-action">
-                                <i class="fas fa-phone-alt"></i> कॉल करें: 9284517427
+                            <a href="tel:+919284517427">
+                                <i aria-hidden="true" class="fas fa-phone-alt"></i> 9284517427 पर कॉल करें
                             </a>
                         </div>
+                        <p class="service-hero-lead">हेयर ट्रांसप्लांट में सिर के पीछे और साइड के स्थायी (DHT-प्रतिरोधी) बालों की जड़ें निकालकर उन जगहों पर लगाई जाती हैं जहाँ बाल पतले हो गए हैं या गंजापन आ गया है। यह लोकल एनेस्थीसिया में होने वाला डे-केयर प्रोसीजर है, जिसे केज़ा क्लिनिक में हमारे डॉक्टर जयपुर, सीकर और अजमेर में प्लान और परफॉर्म करते हैं।</p>
                         <p class="kz-note"><a href="/hair-transplant/" hreflang="en-IN" lang="en-IN">Read this page in English</a></p>
                     </div>
                     <div class="service-hero-image-wrap">
@@ -501,7 +524,7 @@
 <li>क्या ग्राफ्ट की संख्या, तकनीक और खर्च लिखित में मिलेगा?</li>
 <li>सर्जरी के बाद फॉलो-अप कब-कब होगा?</li>
 </ul>
-<p>केज़ा क्लिनिक में योग्य डॉक्टर हेयरलाइन प्लान करते हैं और जड़ें निकालने व चीरे बनाने का काम खुद करते हैं। हमारे डॉक्टरों के बारे में <a href="/about.html#doctors" hreflang="en-IN">डॉक्टर्स पेज</a> पर पढ़ें।</p>
+<p>केज़ा क्लिनिक में योग्य डॉक्टर हेयरलाइन प्लान करते हैं और जड़ें निकालने व चीरे बनाने का काम खुद करते हैं। हमारे डॉक्टरों के बारे में <a href="/about/#doctors" hreflang="en-IN">डॉक्टर्स पेज</a> पर पढ़ें।</p>
 
 <h2 id="aftercare">आफ्टरकेयर के ज़रूरी नियम</h2>
 <ul>
@@ -721,7 +744,7 @@
                     <ul>
                         <li><a href="/hair-transplant/">Hair Transplant</a></li>
                         <li><a href="/prp-therapy/">PRP Therapy</a></li>
-                        <li><a href="/prp-therapy/#gfc-therapy" data-pseo="gfc-treatment" data-pseo-fallback="/prp-therapy/#gfc-therapy">GFC Therapy</a></li>
+                        <li><a href="/gfc/">GFC Therapy</a></li>
                         <li><a href="/white-hair-removal/">White Hair Removal</a></li>
                         <li><a href="/electrolysis/">Electrolysis</a></li>
                         <li><a href="/hair-wig/">Hair Wig &amp; Replacement</a></li>
@@ -732,11 +755,11 @@
                     <p class="footer-nav-title"><a href="/skin-services.html">Skin Services</a></p>
                     <ul>
                         <li><a href="/skin-services.html#hydra-facial" data-pseo="hydra-facial" data-pseo-fallback="/skin-services.html#hydra-facial">Hydra Facial</a></li>
-                        <li><a href="/skin-services.html#acne" data-pseo="acne-treatment" data-pseo-fallback="/skin-services.html#acne">Acne &amp; Acne Scars</a></li>
-                        <li><a href="/skin-services.html#pigmentation" data-pseo="pigmentation-treatment" data-pseo-fallback="/skin-services.html#pigmentation">Pigmentation &amp; Melasma</a></li>
-                        <li><a href="/skin-services.html#botox" data-pseo="botox" data-pseo-fallback="/skin-services.html#botox">Botox &amp; Fillers</a></li>
-                        <li><a href="/skin-services.html#dark-circles" data-pseo="dark-circles-treatment" data-pseo-fallback="/skin-services.html#dark-circles">Dark Circle Treatment</a></li>
-                        <li><a href="/skin-services.html#stretch-marks" data-pseo="stretch-marks" data-pseo-fallback="/skin-services.html#stretch-marks">Stretch Marks</a></li>
+                        <li><a href="/acne/">Acne &amp; Acne Scars</a></li>
+                        <li><a href="/pigmentation/">Pigmentation &amp; Melasma</a></li>
+                        <li><a href="/dermal-fillers/">Botox &amp; Fillers</a></li>
+                        <li><a href="/dark-circles/">Dark Circle Treatment</a></li>
+                        <li><a href="/stretch-marks/">Stretch Marks</a></li>
                         <li><a href="/skin-services.html#medical-derma" data-pseo="medical-dermatology" data-pseo-fallback="/skin-services.html#medical-derma">Medical Dermatology</a></li>
                         <li><a href="/laser-hair-removal/" data-pseo="laser-hair-removal" data-pseo-fallback="/skin-services.html#laser">Laser Hair Removal</a></li>
                         <li><a href="/skin-services.html#consultation" data-pseo="skin-consultation" data-pseo-fallback="/skin-services.html#consultation">Skin Consultation</a></li>
@@ -806,15 +829,16 @@
 <i class="fas fa-calendar-alt"></i> <span>Book Visit</span>
 </a>
 </div>
-<script defer="" src="/js/script.min.js?v=34062363"></script>
+<script defer="" src="/js/script.min.js?v=a2eca91e"></script>
 <script defer="" src="/js/mobile-menu.min.js?v=eebe86c8"></script>
-<script defer="" src="/js/telecrm.min.js?v=61919537"></script>
-<script defer="" src="/js/services-navigation.min.js?v=39b863da"></script>
-<script defer="" src="/js/quick-actions.min.js?v=232eb1d5"></script>
-<script defer="" src="/js/scanner-launch.min.js?v=6aa890cb"></script>
+<script defer="" src="/js/telecrm.min.js?v=735d68b5"></script>
+<script defer src="/js/jaipur-hair-callback.min.js?v=91ae36dd"></script>
+<script defer="" src="/js/services-navigation.min.js?v=2ef23824"></script>
+<script defer="" src="/js/quick-actions.min.js?v=6fa0b445"></script>
+<script defer="" src="/js/scanner-launch.min.js?v=bc141d1d"></script>
 <script defer="" src="/js/smooth-scroll.min.js?v=9002ff5f"></script>
 <script defer="" src="/js/pro-animations.min.js?v=97970ce8"></script>
-<script defer="" src="/js/translate.min.js?v=70bbb3cd"></script>
+<script defer="" src="/js/translate.min.js?v=3b52c48c"></script>
 </body>
 
 </html>
