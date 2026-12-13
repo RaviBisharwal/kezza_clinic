@@ -150,13 +150,7 @@ cp .env.example .env
 
 The Google Sheet's `Leads` tab is the intake record. On Apache, deploy `frontend/api/lead.php` with `frontend/.htaccess` and the generated form scripts. The booking and estimator forms check the Apps Script receipt and offer WhatsApp when the Sheet write could not be confirmed.
 
-`google-apps-script/LeadCalendar.gs` runs independently of the versioned intake webhook. Add it to the existing **kezza Lead Capture** project and enable the Google Calendar API service with the identifier `Calendar`. For a first-time setup, run `installLeadCalendarSync` once from the Kezza Manager 1 account; it validates the Sheet and Calendar and creates a five-minute trigger. For an existing worker, save the updated source in the project; its trigger uses the saved code and does not require a new `/exec` deployment.
-
-- The worker starts at activation and picks up fresh rows marked `New` or `Pending`. Repeat WhatsApp numbers within 24 hours get one callback reminder.
-- Booking requests and appointment requests within three days with a selected time get a 15-minute callback target. Other new leads get a two-hour target. Reminders are scheduled during the clinic's 09:00–20:00 IST hours.
-- The worker creates a private event on Kezza Manager 1 with a five-minute popup reminder. It does not invite `kezzaclinic@gmail.com` or send calendar email notifications.
-- After replacing the source in the existing Apps Script project, run `removeLeadCalendarGuestFromExistingEvents` once from the Kezza Manager 1 account. It sends a final calendar update to remove the old guest from upcoming callback events, which stops later event reminders. The change in this repository does not update the separate Apps Script project by itself.
-- Check Apps Script **Triggers** for one `syncLeadCalendar` time-driven trigger and **Executions** for its first completed run. Delivery failures are retried while the lead is fresh. The Calendar event ID is deterministic so retries do not send duplicate invitations.
+`google-apps-script/LeadCalendar.gs` is separate from the versioned intake webhook. The automated Calendar reminder worker is disabled; lead capture to the Google Sheet continues. After replacing the source in the existing **kezza Lead Capture** Apps Script project and enabling the Advanced Calendar service (`Calendar`), run `disableLeadCalendarSync` once from the Kezza Manager 1 account. It removes the old five-minute trigger and guest from upcoming callback events created by the worker. Google Calendar sends a final event update to the removed guest; events remain on the manager calendar. This repository change does not update the separate Apps Script project by itself.
 
 ### Jaipur hair transplant enquiry pilot
 

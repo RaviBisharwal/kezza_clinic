@@ -35,7 +35,7 @@ The existing [search and growth research](search-growth-research.md) and [editor
 ## Verification results
 
 - `npm test` — passed. The reference-page check found valid JSON-LD and all 17 referenced images with required attributes/assets; SEO checked 120 pages (84 indexable) and 84 sitemap URLs; strict pSEO audit reported 0 critical issues, 0 warnings, 0 claim-wording issues, and 2 existing notes.
-- JavaScript syntax checks — passed for the edited server, chatbot, quick-actions, and scanner-launch sources and bundles. A mocked Apps Script check confirmed new events have no guest attendee and the cleanup only removes the legacy guest from worker-created events.
+- JavaScript syntax checks — passed for the edited server, chatbot, quick-actions, and scanner-launch sources and bundles. A mocked Apps Script check confirmed the calendar worker is disabled, its trigger cleanup is scoped to `syncLeadCalendar`, and only worker-created upcoming events are updated.
 - `npm audit --omit=dev --offline` — 0 vulnerabilities reported in the locally available audit data.
 - Keyword map and sitemap — 84 URLs each, with no duplicate map URLs; the paused scanner page is absent from both.
 
@@ -48,5 +48,5 @@ The reference-page checker also reports 1,554 body words against its 800–1,200
 3. **Search and analytics evidence:** Search Console, GA4, and an authorized keyword dataset were not connected. Actual positions, conversions, query volumes, and post-change outcomes cannot be reported.
 4. **Profiles and outreach:** Google/Apple/Bing Business Profile credentials were not connected. Profile edits, directory submissions, backlink publication, and contact with third parties remain undone.
 5. **Performance and hosting:** Lighthouse/PageSpeed measurements, mobile/desktop visual QA, image byte budgets, CDN behavior, and production security headers require an accessible staging/live environment. No such measurements were fabricated.
-6. **Calendar sync:** the repository worker no longer invites `kezzaclinic@gmail.com`. The separate Apps Script project has not been updated or run; after applying the pushed source, run `removeLeadCalendarGuestFromExistingEvents` once to remove the address from upcoming worker-created events.
+6. **Calendar sync:** the repository worker is disabled. The separate Apps Script project has not been updated or run; after applying the pushed source, run `disableLeadCalendarSync` once to remove its trigger and the old guest from upcoming worker-created events.
 7. **Release:** production is unchanged. The production site should only be updated after the claim register, privacy disclosure, provider workflow, Apps Script sync, and release checklist have been reviewed.
