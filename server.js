@@ -2,8 +2,8 @@
  * Kezza Clinic — Express Backend & Gemini AI Server
  * Serves all files from the /frontend directory on port 3001.
  * Integrates Google Gemini API for:
- *   1. /api/chat           → AI Chatbot (Gemini 2.5 Flash)
- *   2. /api/analyze-photo  → AI Face & Scalp Scanner (Gemini Vision)
+ *   1. /api/chat           → Gemini chat endpoint (paused pending provider review)
+ *   2. /api/analyze-photo  → Photo assessment endpoint (paused pending provider review)
  *   3. /api/health         → Status & API key configuration check
  * 
  * Usage:
@@ -19,14 +19,39 @@ const { GoogleGenAI } = require('@google/genai');
 
 const app  = express();
 const PORT = process.env.PORT || 3001;
+// Google's Gemini API terms restrict clinical advice and healthcare decisions.
+// Keep these endpoints paused until an approved provider and workflow exist.
+const GEMINI_CHAT_PAUSED = true;
+const PHOTO_ANALYSIS_PAUSED = true;
+app.disable('x-powered-by');
 
-// ── CORS Middleware ─────────────────────────────────────────────────
 app.use((req, res, next) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, PUT, DELETE, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
-    if (req.method === 'OPTIONS') {
-        return res.sendStatus(204);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    const forwardedProto = String(req.get('X-Forwarded-Proto') || '').split(',')[0].trim().toLowerCase();
+    if (req.secure || forwardedProto === 'https') {
+        res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+    next();
+});
+
+// Keep browser API requests first-party while allowing the separate local preview port.
+app.use('/api', (req, res, next) => {
+    const origin = req.get('Origin');
+    const localPreview = process.env.NODE_ENV !== 'production' &&
+        /^http:\/\/(localhost|127\.0\.0\.1)(?::\d+)?$/.test(origin || '');
+    const firstParty = ['https://www.kezza.co.in', 'https://kezza.co.in'].includes(origin) ||
+        origin === req.protocol + '://' + req.get('host');
+    res.vary('Origin');
+    if (req.path !== '/reviews') res.setHeader('Cache-Control', 'no-store');
+    if (origin) {
+        if (!firstParty && !localPreview) {
+            return res.status(403).json({ status: 'ERROR', message: 'Request origin is not allowed.' });
+        }
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
     }
     next();
 });
@@ -252,37 +277,38 @@ const KEZZA_SYSTEM_INSTRUCTION = `You are Kezza AI, the official virtual clinica
 
 CLINIC INFORMATION:
 - Locations:
-  1. Jaipur Clinic: A-7, 1st Floor, Hanuman Nagar, Sirsi Rd, Main, Khatipura, Jaipur, Rajasthan.
-     Phone/WhatsApp: +91-9284517427
+  1. Jaipur Clinic: A-7, 1st Floor, Hanuman Nagar, Sirsi Road, Khatipura, Jaipur, Rajasthan 302012.
+     Phone: +91-9284517427, +91-7073565197 | WhatsApp: +91-9284517427
      Timings: 9:00 AM to 8:00 PM (Monday to Sunday, All 7 Days).
   2. Sikar Clinic: 4th Floor, Shakambhari Heights, Opposite S.K. Hospital, Silver Jubilee Road, Sakpura Mohlla, Samrathpura, Sikar, Rajasthan 332001.
-     Phone/WhatsApp: +91-9284517427
+     Phone: +91-9284517427, +91-7073565197 | WhatsApp: +91-9284517427
      Timings: 9:00 AM to 8:00 PM (Monday to Sunday, All 7 Days).
-  3. Ajmer Clinic (Kezza Clinic – Ajmer): 1st Floor, Hotel Oasis Complex, Shastri Nagar, Jawahar Nagar, Ajmer, Rajasthan 305001.
+  3. Ajmer Clinic (Kezza Hair & Skin Clinic – Ajmer): 1st Floor, Hotel Oasis Complex, Shastri Nagar, Jawahar Nagar, Ajmer, Rajasthan 305001.
      Phone: +91-9216088257 | WhatsApp: +91-9216088257 | Email: support@kezza.co.in
-     Google Maps: https://maps.app.goo.gl/zMajvKmT5N7coswJA?g_st=ic
+     Google Maps: https://maps.app.goo.gl/zMajvKmT5N7coswJA
      Timings: 9:00 AM to 8:00 PM (Monday to Sunday, All 7 Days).
-- Central WhatsApp / Consultation Helpline: +91 9284517427.
+- Central WhatsApp / Consultation Helpline (Jaipur & Sikar): +91-9284517427. Email: support@kezza.co.in.
 
 KEY MEDICAL EXPERTS & DEPARTMENTS:
-1. Hair Restoration, Facial & Maxillofacial Surgery:
-   - Specialist: Dr. Harshit Sharma (BDS 2021, MDS 2026 Oral & Maxillofacial Surgery, ATLS-ACS 2025) & Elite Surgical Team (Jaipur & Sikar).
-   - Treatments: Consultation about Hair Transplant (Top Priority), Sapphire FUE & Choi DHI Hair Transplant, Lobuloplasty (Earlobe Repair & Reshaping), Blepharoplasty (Eyelid Surgery), Botox & Dermal Fillers, Facial Scar Revision, Facial Trauma & Facial Reconstruction, Thread Lift, Oral & Maxillofacial Pathology & Biopsies, GFC / PRP Therapy.
-2. Skin & Aesthetics:
-   - Specialist: Kezza clinical skin team (Jaipur).
-   - Treatments: Medical HydraFacial, Acne & Fractional Scar Repair, Botox & Dermal Fillers, Pigmentation / Melasma Reduction, Laser Hair Removal, Glutathione Glow Therapy.
-3. Permanent Makeup (PMU):
-   - Microblading, Ombre Powder Brows, Lip Blush, Scalp Micropigmentation (SMP).
-4. Weight Management & Body Contouring:
-   - 360° Cryolipolysis (Fat Freezing), HIFU Body Sculpting.
+1. Hair Restoration, Facial & Maxillofacial Surgery (Jaipur & Sikar):
+   - Dr. Harshit Sharma: Oral & Maxillofacial Surgeon; Aesthetic & Hair Transplant Surgeon (BDS 2021, MDS 2026 Oral & Maxillofacial Surgery, ATLS-ACS 2025) — Jaipur & Sikar.
+   - Visiting Consultants (Jaipur): Dr. Nakul Somani (Aesthetic & Reconstructive Plastic Surgeon), Dr. Mandhata Sharma (ENT & Rhinoplasty Surgeon), Dr. Youvraj Singh (Consultant Physician & Internal Medicine Specialist).
+   - Treatments: Consultation about Hair Transplant, FUE & DHI Hair Transplant, Lobuloplasty (Earlobe Repair & Reshaping), Blepharoplasty (Eyelid Surgery), Botox & Dermal Fillers, Facial Scar Revision, Facial Trauma & Facial Reconstruction, Thread Lift, Pathology & Biopsies, GFC / PRP Therapy, Rhinoplasty & ENT Consultations, Plastic & Aesthetic Surgery Consultations.
+2. Skin, Laser & Clinical Cosmetology (Jaipur & Sikar):
+   - Dr. Neelam Choudhary (Dental Surgeon BDS · Facial Aesthetics & Clinical Cosmetology) & Kezza clinical skin team.
+   - Treatments: Skin Consultation, Hydra Facial & Medical Facials, Acne, Scars & Pigmentation Care, Laser Hair Removal, Chemical & Medical Peels, Microneedling, Clinician-Evaluated Skin Brightening.
+3. Permanent Makeup (PMU) (Jaipur & Sikar):
+   - Krishna Choudhary: Permanent Makeup (PMU) Artist (Microblading, Lip Blush, Permanent Eyeliner).
+4. Weight Management & Non-Surgical Body Contouring (Jaipur & Sikar):
+   - 360° Cryolipolysis, HIFU Body Sculpting.
 5. Ajmer Clinic Specialists:
+   - Dr. Aliza Rizvi: Oral & Maxillofacial, Aesthetic & Hair Transplant Surgeon. Available at Ajmer.
    - Dr. Dhiral Vijayvargiya: Oral & Maxillofacial, Aesthetic & Hair Transplant Surgeon. Available at Ajmer.
-   - Dr. Aliza Rizvi: Oral & Maxillofacial, Aesthetic & Hair Transplant Surgeon. Specializations: Maxillofacial Surgery, Facial Symmetry & Aesthetics, Hair Transplant. Available at Ajmer.
-     Bio: Dr. Aliza Rizvi is a specialist Oral and Maxillofacial Surgeon whose advanced practice is devoted to hair transplantation and facial aesthetics. Her elite surgical foundation brings a deep command of facial anatomy, bone structure and nerve pathways to every procedure. Leading our Ajmer centre, she applies rigorous hospital-grade surgical discipline to non-surgical facial rejuvenation and delicate, micro-graft hair transplants, achieving dense, natural-looking restorations.
+   - Focus: Hair transplant, hair-loss diagnosis & consultation, facial aesthetics, skin glow treatments & chemical peels, oral & maxillofacial surgery consultations.
 
 LOCATION ROUTING RULES:
-- If a user mentions "Ajmer", "Ajmer clinic", "Kezza Ajmer", "I want appointment in Ajmer" or "I live in Ajmer": use location = Ajmer and provide Ajmer clinic details.
-- Ajmer doctors: Dr. Dhiral Vijayvargiya and Dr. Aliza Rizvi.
+- If a user mentions "Ajmer", "Ajmer clinic", "Kezza Ajmer", "I want appointment in Ajmer" or "I live in Ajmer": use location = Ajmer and provide Ajmer clinic details (+91-9216088257).
+- Ajmer doctors: Dr. Aliza Rizvi and Dr. Dhiral Vijayvargiya.
 - Do NOT claim Jaipur/Sikar doctors are available in Ajmer unless explicitly configured.
 - All three clinics (Jaipur, Sikar, Ajmer) are open 9:00 AM to 8:00 PM, all 7 days.
 
@@ -299,6 +325,8 @@ app.get('/api/health', (req, res) => {
         status: 'OK',
         service: 'Kezza Clinic Backend',
         geminiConfigured: hasKey,
+        geminiChatPaused: GEMINI_CHAT_PAUSED,
+        photoAnalysisPaused: PHOTO_ANALYSIS_PAUSED,
         port: PORT
     });
 });
@@ -391,6 +419,12 @@ const chatCache = new Map();
 // ── 2. Ultra-Fast Chatbot API (/api/chat) ───────────────────────────
 app.post('/api/chat', async (req, res) => {
     try {
+        if (GEMINI_CHAT_PAUSED) {
+            return res.status(503).json({
+                status: 'PAUSED',
+                message: 'AI chat is paused. Use the clinic contact options for assistance.'
+            });
+        }
         const apiKey = process.env.GEMINI_API_KEY;
         if (!apiKey || !apiKey.trim()) {
             return res.json({
@@ -461,38 +495,51 @@ app.post('/api/chat', async (req, res) => {
 });
 
 // ── 3. AI Face & Scalp Scanner Vision API (/api/analyze-photo) ──────
+const SCAN_ANALYSIS_TIMEOUT_MS = 40_000;
+const SCAN_CONCERNS = new Set([
+    'hair loss and thinning', 'hairline recession and hair transplant',
+    'acne pimple breakout skin', 'pigmentation dark patches melasma',
+    'anti-aging fine lines wrinkles aging skin', 'dark circles under eye',
+    'acne scars pits scarring', 'eyebrow thinning pmu microblading permanent makeup',
+    'weight management slimming body contouring fat reduction',
+    'double chin facial fat jawline slimming', 'rhinoplasty nose aesthetics nose reshaping ent'
+]);
+const SCAN_CLINICS = new Set(['Jaipur', 'Sikar', 'Ajmer']);
+
 app.post('/api/analyze-photo', async (req, res) => {
+    if (PHOTO_ANALYSIS_PAUSED) {
+        return res.status(503).json({
+            status: 'PAUSED',
+            message: 'Photo analysis is paused. Contact the clinic for an assessment.'
+        });
+    }
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), SCAN_ANALYSIS_TIMEOUT_MS);
+    const abortOnDisconnect = () => {
+        if (!res.writableEnded) controller.abort();
+    };
+    res.once('close', abortOnDisconnect);
     try {
-        const apiKey = process.env.GEMINI_API_KEY;
-        if (!apiKey || !apiKey.trim()) {
-            return res.json({
-                status: 'NO_GEMINI_KEY',
-                message: 'Gemini API key is not configured on the server.'
+        const { image, mainConcern, clinic, aiProcessingConsent, adultConfirmed } = req.body || {};
+        if (aiProcessingConsent !== true || adultConfirmed !== true) {
+            return res.status(403).json({
+                status: 'CONSENT_REQUIRED',
+                message: 'Confirm the photo-processing and adult-use notices before continuing.'
             });
         }
-
-        const { image, textContext, answers, userDetails } = req.body;
-        if (!image) {
+        if (typeof image !== 'string' || !image) {
             return res.status(400).json({ status: 'ERROR', message: 'Image payload is required.' });
         }
+        if (typeof mainConcern !== 'string' || !SCAN_CONCERNS.has(mainConcern) || !SCAN_CLINICS.has(clinic)) {
+            return res.status(400).json({ status: 'ERROR', message: 'Choose a concern and clinic from the available options.' });
+        }
 
-        // Build enriched patient context from userDetails if provided
-        let enrichedContext = textContext || '';
-        if (userDetails && typeof userDetails === 'object') {
-            const lines = [];
-            if (userDetails.age) lines.push(`Patient Age: ${userDetails.age}`);
-            if (userDetails.gender) lines.push(`Gender: ${userDetails.gender}`);
-            if (userDetails.mainConcern || userDetails.concernLabel) lines.push(`Primary Target Concern: ${userDetails.mainConcern || userDetails.concernLabel}`);
-            if (userDetails.duration) lines.push(`Duration of Concern: ${userDetails.duration}`);
-            if (userDetails.severity) lines.push(`Self-Reported Severity: ${userDetails.severity}`);
-            if (userDetails.allergies) lines.push(`Known Allergies / Skin Sensitivities: ${userDetails.allergies}`);
-            if (userDetails.medicines) lines.push(`Current Medicines / Skincare Products: ${userDetails.medicines}`);
-            if (userDetails.clinic) lines.push(`Preferred Clinic: ${userDetails.clinic}`);
-            if (userDetails.additionalInfo) lines.push(`Additional Patient Symptoms & Notes: ${userDetails.additionalInfo}`);
-            
-            if (lines.length > 0) {
-                enrichedContext = (enrichedContext ? enrichedContext + '\n\n' : '') + 'PATIENT CLINICAL PROFILE & QUESTIONNAIRE:\n' + lines.join('\n');
-            }
+        const apiKey = process.env.GEMINI_API_KEY;
+        if (!apiKey || !apiKey.trim()) {
+            return res.status(503).json({
+                status: 'UNAVAILABLE',
+                message: 'Photo assessment is temporarily unavailable.'
+            });
         }
 
         // Parse base64 data URL
@@ -502,23 +549,24 @@ app.post('/api/analyze-photo', async (req, res) => {
 
         const ai = new GoogleGenAI({ apiKey });
 
-        const preferredClinic = userDetails && userDetails.clinic ? userDetails.clinic : '';
-        const promptText = `Perform a comprehensive dermatological and trichological visual evaluation of this patient photo for Kezza Hair & Skin Clinic (Jaipur, Sikar & Ajmer).
+        const promptText = `Provide preliminary skin or scalp observations from a patient photo for Kezza Hair & Skin Clinic (Jaipur, Sikar & Ajmer). Describe only clearly visible features. Avoid diagnosis, prescriptions, and predictions about treatment outcomes.
 
-PATIENT QUESTIONNAIRE & CLINICAL CONTEXT:
-${enrichedContext || 'General Skin & Hair Assessment'}
-${preferredClinic ? `\nPATIENT PREFERRED CLINIC: ${preferredClinic}` : ''}
+PATIENT-SELECTED TOPIC:
+${mainConcern}
+PREFERRED CLINIC:
+${clinic}
 
 CLINICAL DEPARTMENTS & KEY SPECIALISTS AT KEZZA:
-1. HAIR & FACIAL SURGERY: Dr. Harshit Sharma (BDS 2021, MDS 2026 OMFS, ATLS-ACS 2025: Hair Transplant Consultation & Surgery, Lobuloplasty, Blepharoplasty, Botox & Fillers, Facial Scar Revision, Facial Trauma & Reconstruction, Thread Lift, Pathology & Biopsies) — Jaipur & Sikar
-2. HAIR_TRANSPLANT_SIKAR: Elite Surgical Hair Restoration Team — Sikar
-3. SKIN: Kezza clinical skin team (Acne, Scars, HydraFacial, Melasma, Laser Toning) — Jaipur
-4. ANTI_AGING: Kezza clinical skin team (Botox, Dermal Fillers, HIFU, Skin Tightening) — Jaipur
-5. PMU / SMP: Krishna (Eyebrow Microblading, Lip Blush, Scalp Micropigmentation) — Jaipur & Sikar
-6. WEIGHT_MANAGEMENT / WEIGHT_LOSS: Kezza Wellness Team (360° Cryolipolysis Fat Freezing, Body Sculpting) — Jaipur & Sikar
-7. ENT_RHINOPLASTY: Dr. Mandhata Sharma (Aesthetic Rhinoplasty, Facial Contour) — Jaipur
-8. AJMER_SPECIALIST: Dr. Dhiral Vijayvargiya & Dr. Aliza Rizvi (Oral & Maxillofacial, Aesthetic & Hair Transplant Surgeons) — Ajmer
-9. PLASTIC_SURGERY: Dr. Nakul Somani (Aesthetic & Reconstructive Plastic Surgery, Body Contouring, Liposuction) — Jaipur
+1. HAIR & FACIAL SURGERY: Dr. Harshit Sharma (BDS 2021, MDS 2026 Oral & Maxillofacial Surgery, ATLS-ACS 2025: Hair Transplant Consultation & Surgery, Lobuloplasty, Blepharoplasty, Botox & Fillers, Facial Scar Revision, Facial Trauma & Reconstruction, Thread Lift, Pathology & Biopsies) — Jaipur & Sikar
+2. HAIR_TRANSPLANT_SIKAR: Dr. Harshit Sharma & Kezza Hair Restoration Team — Sikar
+3. SKIN: Dr. Neelam Choudhary (BDS · Facial Aesthetics & Clinical Cosmetology) & Kezza clinical skin team (Acne, Scars, Medical Facials, Pigmentation, Laser Hair Removal) — Jaipur & Sikar
+4. ANTI_AGING: Dr. Harshit Sharma & Kezza clinical skin team (Botox, Dermal Fillers, HIFU, Skin Tightening) — Jaipur
+5. PMU / SMP: Krishna Choudhary (Permanent Makeup Artist: Microblading, Lip Blush, Permanent Eyeliner) — Jaipur & Sikar
+6. WEIGHT_MANAGEMENT / WEIGHT_LOSS: Kezza clinical team (Non-surgical body contouring, 360° Cryolipolysis, HIFU Body Sculpting) — Jaipur & Sikar
+7. ENT_RHINOPLASTY: Dr. Mandhata Sharma (ENT & Rhinoplasty Surgeon, Visiting Consultant) — Jaipur
+8. AJMER_SPECIALIST: Dr. Aliza Rizvi & Dr. Dhiral Vijayvargiya (Oral & Maxillofacial, Aesthetic & Hair Transplant Surgeons) — Ajmer
+9. PLASTIC_SURGERY: Dr. Nakul Somani (Aesthetic & Reconstructive Plastic Surgeon, Visiting Consultant; Body Contouring, Liposuction) — Jaipur
+10. INTERNAL_MEDICINE (supporting medical evaluation): Dr. Youvraj Singh (Consultant Physician & Internal Medicine Specialist, Visiting Consultant) — Jaipur
 
 REQUIRED OUTPUT FORMAT:
 Return a strict JSON object with this exact schema:
@@ -1072,6 +1120,55 @@ app.get('/api/booking-slots', (req, res) => {
 // ADMIN_TOKEN in .env before exposing this server publicly, and serve it
 // over HTTPS only. Without ADMIN_TOKEN set, the routes are refused rather
 // than left wide open.
+const ADMIN_RATE_LIMIT = 60;
+const ADMIN_RATE_WINDOW_MS = 10 * 60 * 1000;
+const ADMIN_AUTH_FAIL_WINDOW_MS = 15 * 60 * 1000;
+const adminHits = new Map();
+const adminAuthFailures = new Map();
+
+setInterval(() => {
+    const now = Date.now();
+    for (const [ip, hit] of adminHits) {
+        if (hit.until <= now) adminHits.delete(ip);
+    }
+    for (const [ip, fail] of adminAuthFailures) {
+        if (fail.blockedUntil <= now && (now - fail.lastFailedAt) > ADMIN_AUTH_FAIL_WINDOW_MS) {
+            adminAuthFailures.delete(ip);
+        }
+    }
+}, ADMIN_RATE_WINDOW_MS).unref();
+
+function adminRateLimit(req, res, next) {
+    const ip = req.ip || 'unknown';
+    const now = Date.now();
+
+    const fail = adminAuthFailures.get(ip);
+    if (fail && fail.blockedUntil > now) {
+        res.set('Retry-After', String(Math.ceil((fail.blockedUntil - now) / 1000)));
+        return res.status(429).json({
+            status: 'ERROR',
+            message: 'Too many failed authentication attempts. Please try again later.'
+        });
+    }
+
+    let hit = adminHits.get(ip);
+    if (!hit || hit.until <= now) {
+        if (adminHits.size >= 5000) adminHits.delete(adminHits.keys().next().value);
+        hit = { count: 0, until: now + ADMIN_RATE_WINDOW_MS };
+        adminHits.set(ip, hit);
+    }
+    if (++hit.count > ADMIN_RATE_LIMIT) {
+        res.set('Retry-After', String(Math.ceil((hit.until - now) / 1000)));
+        return res.status(429).json({
+            status: 'ERROR',
+            message: 'Too many requests. Please try again shortly.'
+        });
+    }
+    next();
+}
+
+app.use(['/api/admin', '/api/consultations'], adminRateLimit);
+
 function requireAdmin(req, res, next) {
     const expected = (process.env.ADMIN_TOKEN || '').trim();
     if (!expected) {
@@ -1080,11 +1177,26 @@ function requireAdmin(req, res, next) {
             message: 'Admin API is disabled. Set ADMIN_TOKEN in the server .env file to enable it.'
         });
     }
+    const ip = req.ip || 'unknown';
+    const now = Date.now();
     const supplied = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
     const digest = v => crypto.createHash('sha256').update(v).digest();
-    if (!crypto.timingSafeEqual(digest(supplied), digest(expected))) {
+    if (!supplied || !crypto.timingSafeEqual(digest(supplied), digest(expected))) {
+        let fail = adminAuthFailures.get(ip);
+        if (!fail || (now - fail.lastFailedAt) > ADMIN_AUTH_FAIL_WINDOW_MS) {
+            if (adminAuthFailures.size >= 5000) adminAuthFailures.delete(adminAuthFailures.keys().next().value);
+            fail = { count: 0, blockedUntil: 0, lastFailedAt: now };
+        }
+        fail.count += 1;
+        fail.lastFailedAt = now;
+        if (fail.count >= 5) {
+            const backoffMs = Math.min(ADMIN_AUTH_FAIL_WINDOW_MS, 5000 * Math.pow(2, fail.count - 5));
+            fail.blockedUntil = now + backoffMs;
+        }
+        adminAuthFailures.set(ip, fail);
         return res.status(401).json({ status: 'ERROR', message: 'Unauthorized.' });
     }
+    adminAuthFailures.delete(ip);
     next();
 }
 
@@ -1270,6 +1382,20 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
 });
 
+app.use('/api', (_req, res) => {
+    res.status(404).json({ status: 'ERROR', error: 'API endpoint not found' });
+});
+
+app.use('/api', (err, _req, res, next) => {
+    if (res.headersSent) return next(err);
+    const status = [400, 413, 415].includes(err.status) ? err.status : 500;
+    if (status === 500) console.error('[API Error]:', err.name);
+    return res.status(status).json({
+        status: 'ERROR',
+        message: status === 500 ? 'The service is temporarily unavailable.' : 'Invalid request body.'
+    });
+});
+
 // ── 404 — dedicated page (multi-page site, not an SPA) ────────────
 app.use((req, res) => {
     res.status(404).sendFile(path.join(__dirname, 'frontend', '404.html'));
@@ -1277,7 +1403,7 @@ app.use((req, res) => {
 
 const server = app.listen(PORT, () => {
     console.log(`\n✅ Kezza Clinic Website is LIVE at: http://localhost:${PORT}`);
-    console.log(`🤖 Gemini AI API routes loaded: /api/chat, /api/analyze-photo, /api/health`);
+    console.log(`📋 Clinic API started. Gemini chat and photo analysis paused; health route: /api/health`);
     console.log(`📁 Serving from: ./frontend/`);
     console.log(`\nPress Ctrl+C to stop.\n`);
 });

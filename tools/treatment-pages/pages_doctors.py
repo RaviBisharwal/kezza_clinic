@@ -1268,9 +1268,9 @@ DOCTORS = {   'dr-aliza-rizvi': {   'about_ps': [   "<p>Dr. Aliza Rizvi's surgic
                                                'href="/medical-peel/">medical peels</a>, <a '
                                                'href="/microneedling/">microneedling</a>, <a '
                                                'href="/laser-hair-removal/full-body/">full body laser hair '
-                                               'removal</a>, <a href="/hydra-facial/">hydra facials</a> and <a '
+                                               'removal</a>, <a href="/skin-services.html#hydra-facial" data-pseo="hydra-facial" data-pseo-fallback="/skin-services.html#hydra-facial">hydra facials</a> and <a '
                                                'href="/glutathione-treatment/">glutathione</a>, and shares the <a '
-                                               'href="/weight-management/">medical weight-loss programme</a> with the Kezza clinical team.</p>'],
+                                               'href="/weight-loss/#medical-weight-management" data-pseo="weight-management" data-pseo-fallback="/weight-loss/#medical-weight-management">medical weight-loss programme</a> with the Kezza clinical team.</p>'],
                                'alumni_of': [   {   '@type': 'CollegeOrUniversity',
                                                     'name': 'Surendera Dental College and Research Institute, Sri '
                                                             'Ganganagar'},
@@ -1919,7 +1919,7 @@ DOCTORS = {   'dr-aliza-rizvi': {   'about_ps': [   "<p>Dr. Aliza Rizvi's surgic
                                              'procedures.</p>',
                                              '<p>She specialises in natural-looking results tailored to each '
                                              "individual's features — from hair-stroke <a "
-                                             'href="/microblading/">microblading</a> to <a '
+                                             'href="/permanent-makeup.html#microblading" data-pseo="microblading" data-pseo-fallback="/permanent-makeup.html#microblading">microblading</a> to <a '
                                              'href="/lip-neutralization/">lip neutralization</a> for dark lips and '
                                              'soft lip tints.</p>',
                                              '<p>Known for meticulous attention to detail and a patient-centred '

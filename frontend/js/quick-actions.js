@@ -12,26 +12,35 @@
         });
     }
 
-    var CHATBOT_SRC = '/js/kezza-ai.min.js?v=17ca0556';
-    var SCANNER_CSS = '/css/bundle-scanner-modal.min.css?v=d9a3dc0c';
-    var SCANNER_JS = '/js/scanner-modal.min.js?v=e7fbbc22';
+    var CHATBOT_SRC = '/js/kezza-ai.min.js?v=2e78147b';
 
-    // ── Chatbot: promptly load the chat script so the assistant FAB is always ready
-    var chatbotRequested = false;
-    function loadChatbot(onReady) {
-        if (window.KezzaAI || document.querySelector('script[src*="kezza-ai."]')) {
-            if (onReady) {
-                var s0 = document.querySelector('script[src*="kezza-ai."]');
-                if (window.KezzaAI || !s0) onReady(); else s0.addEventListener('load', function () { onReady(); }, { once: true });
-            }
-            return;
-        }
-        chatbotRequested = true;
-        var sc = document.createElement('script');
-        sc.src = CHATBOT_SRC;
-        sc.defer = true;
-        if (onReady) sc.onload = function () { onReady(); };
-        (document.body || document.head || document.documentElement).appendChild(sc);
+    var chatbotLoad;
+    function loadChatbot() {
+        if (window.KezzaAI) return Promise.resolve();
+        if (chatbotLoad) return chatbotLoad;
+
+        chatbotLoad = new Promise(function (resolve, reject) {
+            var script = document.createElement('script');
+            script.src = CHATBOT_SRC;
+            script.onload = function () {
+                if (!window.KezzaAI) {
+                    reject(new Error('Chat assistant did not start'));
+                    return;
+                }
+                var launcher = document.getElementById('kezzaChatLauncher');
+                if (launcher) launcher.remove();
+                resolve();
+            };
+            script.onerror = function () {
+                script.remove();
+                reject(new Error('Chat assistant could not load'));
+            };
+            document.body.appendChild(script);
+        }).catch(function (error) {
+            chatbotLoad = null;
+            throw error;
+        });
+        return chatbotLoad;
     }
     window.kezzaLoadChatbot = loadChatbot;
 
@@ -160,6 +169,7 @@
 
             var link = event.target.closest('a[href]');
             if (!link || link.target && link.target.toLowerCase() !== '_self' || link.hasAttribute('download')) return;
+            if (link.hasAttribute('data-book-slot') || link.classList.contains('ba-book-btn') || event.target.closest('[data-book-slot], .ba-book-btn')) return;
 
             var targetUrl;
             try {
@@ -277,10 +287,7 @@
     };
 
     function initQuickActions() {
-        // 1. Auto-Play / Pause Videos when Scrolled into View
-        observeVideos(document);
-
-        // 2. Floating Quick Dock — stays out of the way while people read or book
+        // 1. Floating Quick Dock — stays out of the way while people read or book
         (function initDock() {
             var dock = document.querySelector('.floating-quick-dock');
             if (!dock) return;
@@ -342,46 +349,7 @@
             });
         })();
 
-        // 3. AI Scanner entry points. scanner-launch.js binds the nav link, hero
-        //    button and dock button itself; this catches the remaining links to
-        //    face-scanner.html and opens the popup instead of leaving the page.
-        var scannerLoading = false;
-        function openScannerModal() {
-            if (typeof window.openKezzaScanner === 'function') { window.openKezzaScanner(); return; }
-            if (window.KezzaScannerModal && typeof window.KezzaScannerModal.open === 'function') { window.KezzaScannerModal.open(); return; }
-            if (scannerLoading) return;
-            scannerLoading = true;
-            if (!document.querySelector('link[href*="scanner-modal."]')) {
-                var cssLink = document.createElement('link');
-                cssLink.rel = 'stylesheet';
-                cssLink.href = SCANNER_CSS;
-                document.head.appendChild(cssLink);
-            }
-            var script = document.createElement('script');
-            script.src = SCANNER_JS;
-            script.defer = true;
-            script.onload = function () {
-                scannerLoading = false;
-                if (window.KezzaScannerModal && typeof window.KezzaScannerModal.open === 'function') window.KezzaScannerModal.open();
-            };
-            script.onerror = function () { scannerLoading = false; window.location.href = '/face-scanner.html'; };
-            document.body.appendChild(script);
-        }
-
-        document.addEventListener('click', function (e) {
-            var trigger = e.target.closest('.nav-scanner-link, .btn-scanner-hero, .dock-scan, [data-open-scanner-modal], a[href*="face-scanner.html"]');
-            if (!trigger) return;
-            if (trigger.dataset.ksBound) return; // already handled by scanner-launch.js
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-            var path = (window.location.pathname || '').toLowerCase();
-            if (path.indexOf('face-scanner') !== -1) return; // already on the scanner page
-            e.preventDefault();
-            openScannerModal();
-        });
-
-        // (The automatic scanner popup lives only in scanner-launch.js: once per
-        //  visit, about 6 seconds after the page opens. This file used to open it
-        //  a second time after 2.5 seconds.)
+        // Photo-based assessment links now lead to the status page.
 
         // 4. Header / Drawer "Book Consultation" opens the AI chat consultant
         function openChatbotConsultant() {
@@ -550,10 +518,24 @@
             }
         });
 
-        scheduleChatbot();
         bindBookingNavigation();
-        loadSoftNavigation();
-        playBookingArrival(window.location.hash, true);
+
+        function scheduleNonCritical(fn, timeoutMs) {
+            if ('requestIdleCallback' in window) {
+                window.requestIdleCallback(fn, { timeout: timeoutMs || 800 });
+            } else {
+                setTimeout(fn, 0);
+            }
+        }
+
+        addChatLauncher(showShareToast);
+        scheduleNonCritical(function () {
+            observeVideos(document);
+        }, 600);
+        scheduleNonCritical(function () {
+            loadSoftNavigation();
+            playBookingArrival(window.location.hash, true);
+        }, 1200);
     }
 
     if (document.readyState === 'loading') {

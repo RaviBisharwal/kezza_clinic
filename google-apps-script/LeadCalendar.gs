@@ -1,5 +1,5 @@
 const LEAD_CALENDAR_ID = 'kezzamanager1@gmail.com';
-const LEAD_CALENDAR_GUEST = 'kezzaclinic@gmail.com';
+const LEAD_CALENDAR_LEGACY_GUEST = 'kezzaclinic@gmail.com';
 const LEAD_CALENDAR_BOOK_ID = '1irDNf3n2se1R-lQEw3EFCYY2zaL5xD9mhDEgf0VV1gI';
 const LEAD_CALENDAR_TAB_ID = 0;
 const LEAD_CALENDAR_TIME_ZONE = 'Asia/Kolkata';
@@ -255,13 +255,12 @@ function saveLeadCalendarEvent_(lead, eventId, now) {
     visibility: 'private',
     transparency: 'transparent',
     guestsCanInviteOthers: false,
-    attendees: [{ email: LEAD_CALENDAR_GUEST }],
     reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 5 }] },
     extendedProperties: { private: { kezzaLeadReference: lead.id } }
   };
 
   try {
-    Calendar.Events.insert(event, LEAD_CALENDAR_ID, { sendUpdates: 'all' });
+    Calendar.Events.insert(event, LEAD_CALENDAR_ID, { sendUpdates: 'none' });
   } catch (insertError) {
     // The insert may already have succeeded before its response was lost.
     let existing;
@@ -272,7 +271,52 @@ function saveLeadCalendarEvent_(lead, eventId, now) {
     }
     if (!existing || !existing.extendedProperties || !existing.extendedProperties.private ||
         existing.extendedProperties.private.kezzaLeadReference !== lead.id) throw insertError;
+    removeLegacyLeadCalendarGuest_(existing);
   }
+}
+
+function removeLegacyLeadCalendarGuest_(event) {
+  const attendees = Array.isArray(event.attendees) ? event.attendees : [];
+  const remaining = attendees.filter(function (attendee) {
+    return String(attendee.email || '').toLowerCase() !== LEAD_CALENDAR_LEGACY_GUEST;
+  });
+  if (remaining.length === attendees.length) return false;
+
+  Calendar.Events.patch(
+    { attendees: remaining },
+    LEAD_CALENDAR_ID,
+    event.id,
+    { sendUpdates: 'all' }
+  );
+  return true;
+}
+
+// Run once in Apps Script to remove the old guest from upcoming Kezza callback events.
+function removeLeadCalendarGuestFromExistingEvents() {
+  let pageToken;
+  let removed = 0;
+
+  do {
+    const options = {
+      q: 'Kezza callback',
+      timeMin: new Date().toISOString(),
+      singleEvents: true,
+      orderBy: 'startTime',
+      maxResults: 250
+    };
+    if (pageToken) options.pageToken = pageToken;
+    const page = Calendar.Events.list(LEAD_CALENDAR_ID, options);
+
+    (page.items || []).forEach(function (event) {
+      const privateProperties = event.extendedProperties && event.extendedProperties.private;
+      if (!privateProperties || !privateProperties.kezzaLeadReference) return;
+      if (removeLegacyLeadCalendarGuest_(event)) removed++;
+    });
+    pageToken = page.nextPageToken;
+  } while (pageToken);
+
+  console.log('Removed the legacy clinic guest from ' + removed + ' upcoming callback event(s).');
+  return removed;
 }
 
 // Run manually from the Apps Script editor to log a read-only, aggregate baseline.

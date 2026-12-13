@@ -375,13 +375,13 @@ def fix_012_pmu_links():
         c1 = replace_in_file(
             filepath,
             'href="/permanent-makeup.html#lip-blush"',
-            'href="/lip-blush/"',
+            'href="/permanent-makeup.html#lip-blush" data-pseo="lip-blush" data-pseo-fallback="/permanent-makeup.html#lip-blush"',
             "ISS-012 lip-blush link"
         )
         c2 = replace_in_file(
             filepath,
             'href="/permanent-makeup.html#eyeliner"',
-            'href="/permanent-eyeliner/"',
+            'href="/permanent-makeup.html#eyeliner" data-pseo="permanent-eyeliner" data-pseo-fallback="/permanent-makeup.html#eyeliner"',
             "ISS-012 eyeliner link"
         )
         if c1: total_lip += 1

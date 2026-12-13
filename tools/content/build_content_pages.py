@@ -1745,7 +1745,7 @@ def static_sitemap_entries():
         out.append(reg[hub])
         out += [t for t in pseo.TAX["treatments"]
                 if t.get("category") == cat and t.get("type") == "static" and t.get("status") == "published"]
-    out += [reg[k] for k in ("face-scanner", "contact", "franchise", "terms")]
+    out += [reg[k] for k in ("contact", "franchise", "terms")]
     return [(e["url"], e["file"], e.get("og")) for e in out]
 
 

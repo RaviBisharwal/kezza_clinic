@@ -26,7 +26,7 @@ FOOTER_RE = re.compile(r'<footer class="footer[^"]*">.*?</footer>', re.S)
 
 QUICK = [
     ("Home", "/"), ("About Us", "/about/"), ("Our Clinics", "/locations/"),
-    ("Hair &amp; Skin Blog", "/blog/"), ("AI Face Scanner", "/face-scanner.html"),
+    ("Hair &amp; Skin Blog", "/blog/"), ("Book a consultation", "/contact/"),
     ("Permanent Makeup", "/permanent-makeup.html"), ("Weight Loss", "/weight-loss/"),
     ("Franchise", "/branches/"), ("Contact Us", "/contact/"), ("Privacy &amp; Terms", "/terms.html"),
 ]

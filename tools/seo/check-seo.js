@@ -130,7 +130,7 @@ for (const file of pages) {
   if (h1 !== 1) warn(rel, `${h1} <h1> tags (expected 1)`);
 
   // Structured data
-  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  const blocks = [...html.matchAll(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   if (!blocks.length) warn(rel, 'no JSON-LD');
   const visible = norm(textOf(html));
   for (const b of blocks) {

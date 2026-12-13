@@ -99,7 +99,7 @@ def build_navbar():
 <a class="mega-col-title" href="/skin-services.html">Skin Services</a>
 </div>
 <ul class="mega-link-list">
-<li><a class="mega-link" href="/hydra-facial/">Hydra Facial</a></li>
+<li><a class="mega-link" href="/skin-services.html#hydra-facial" data-pseo="hydra-facial" data-pseo-fallback="/skin-services.html#hydra-facial">Hydra Facial</a></li>
 <li><a class="mega-link" href="/chemical-peel/">Chemical Peel</a></li>
 <li><a class="mega-link" href="/medical-peel/">Medical Peel</a></li>
 <li><a class="mega-link" href="/microneedling/">Microneedling</a></li>
@@ -110,8 +110,8 @@ def build_navbar():
 <li><a class="mega-link" href="/dermal-fillers/">Dermal Fillers</a></li>
 <li><a class="mega-link" href="/dark-circles/">Dark Circles</a></li>
 <li><a class="mega-link" href="/stretch-marks/">Stretch Marks</a></li>
-<li><a class="mega-link" href="/medical-dermatology/">Medical Dermatology</a></li>
-<li><a class="mega-link" href="/skin-consultation/">Skin Consultation</a></li>
+<li><a class="mega-link" href="/skin-services.html#medical-derma" data-pseo="medical-dermatology" data-pseo-fallback="/skin-services.html#medical-derma">Medical Dermatology</a></li>
+<li><a class="mega-link" href="/skin-services.html#consultation" data-pseo="skin-consultation" data-pseo-fallback="/skin-services.html#consultation">Skin Consultation</a></li>
 </ul>
 </div>
 <div class="mega-col">
@@ -129,7 +129,7 @@ def build_navbar():
 <a class="mega-col-title" href="/weight-loss/">Weight Management</a>
 </div>
 <ul class="mega-link-list">
-<li><a class="mega-link" href="/weight-management/">Medical Weight Loss</a></li>
+<li><a class="mega-link" href="/weight-loss/#medical-weight-management" data-pseo="weight-management" data-pseo-fallback="/weight-loss/#medical-weight-management">Medical Weight Loss</a></li>
 <li><a class="mega-link" href="/weight-loss/#body-sculpting">Body Sculpting</a></li>
 </ul>
 <div class="mega-col-header" style="margin-top:18px;">
@@ -137,16 +137,16 @@ def build_navbar():
 <a class="mega-col-title" href="/permanent-makeup.html">Permanent Makeup</a>
 </div>
 <ul class="mega-link-list">
-<li><a class="mega-link" href="/microblading/">Microblading</a></li>
+<li><a class="mega-link" href="/permanent-makeup.html#microblading" data-pseo="microblading" data-pseo-fallback="/permanent-makeup.html#microblading">Microblading</a></li>
 <li><a class="mega-link" href="/lip-neutralization/">Lip Neutralization</a></li>
-<li><a class="mega-link" href="/lip-blush/">Lip Blush PMU</a></li>
-<li><a class="mega-link" href="/permanent-eyeliner/">Permanent Eyeliner</a></li>
+<li><a class="mega-link" href="/permanent-makeup.html#lip-blush" data-pseo="lip-blush" data-pseo-fallback="/permanent-makeup.html#lip-blush">Lip Blush PMU</a></li>
+<li><a class="mega-link" href="/permanent-makeup.html#eyeliner" data-pseo="permanent-eyeliner" data-pseo-fallback="/permanent-makeup.html#eyeliner">Permanent Eyeliner</a></li>
 </ul>
 </div>
 </div>
 </div>
 </li>
-<li><a class="nav-scanner-link" href="/face-scanner.html">✦ AI Scanner</a></li>
+<li><a class="nav-scanner-link" href="/contact/">Book a consultation</a></li>
 <li><a href="/locations/">Clinics</a></li>
 <li><a href="/blog/">Blog</a></li>
 <li><a href="/branches/">Franchise</a></li>
@@ -198,7 +198,7 @@ def build_footer():
 <li><a href="/cosmetic-surgery/">Cosmetic Surgery</a></li>
 <li><a href="/locations/">Our Clinics</a></li>
 <li><a href="/blog/">Hair &amp; Skin Blog</a></li>
-<li><a href="/face-scanner.html">AI Face Scanner</a></li>
+<li><a href="/contact/">Book a consultation</a></li>
 <li><a href="/permanent-makeup.html">Permanent Makeup</a></li>
 <li><a href="/weight-loss/">Weight Management</a></li>
 <li><a href="/branches/">Franchise</a></li>
@@ -221,7 +221,7 @@ def build_footer():
 <div class="footer-column">
 <p class="footer-nav-title"><a href="/skin-services.html">Skin Services</a></p>
 <ul>
-<li><a href="/hydra-facial/">Hydra Facial</a></li>
+<li><a href="/skin-services.html#hydra-facial" data-pseo="hydra-facial" data-pseo-fallback="/skin-services.html#hydra-facial">Hydra Facial</a></li>
 <li><a href="/chemical-peel/">Chemical Peel</a></li>
 <li><a href="/acne/">Acne &amp; Acne Scars</a></li>
 <li><a href="/pigmentation/">Pigmentation &amp; Melasma</a></li>
@@ -229,9 +229,9 @@ def build_footer():
 <li><a href="/dermal-fillers/">Botox &amp; Fillers</a></li>
 <li><a href="/dark-circles/">Dark Circle Treatment</a></li>
 <li><a href="/stretch-marks/">Stretch Marks</a></li>
-<li><a href="/medical-dermatology/">Medical Dermatology</a></li>
+<li><a href="/skin-services.html#medical-derma" data-pseo="medical-dermatology" data-pseo-fallback="/skin-services.html#medical-derma">Medical Dermatology</a></li>
 <li><a href="/laser-hair-removal/">Laser Hair Removal</a></li>
-<li><a href="/skin-consultation/">Skin Consultation</a></li>
+<li><a href="/skin-services.html#consultation" data-pseo="skin-consultation" data-pseo-fallback="/skin-services.html#consultation">Skin Consultation</a></li>
 </ul>
 </div>
 <div class="footer-column kz-footer-contact">
@@ -275,8 +275,8 @@ def build_footer():
 <a class="dock-item dock-wa" href="https://wa.me/919284517427" rel="noopener noreferrer" target="_blank" title="WhatsApp Doctor Team">
 <i class="fab fa-whatsapp"></i> <span>WhatsApp Us</span>
 </a>
-<a class="dock-item dock-scan" href="/face-scanner.html" title="AI Face &amp; Scalp Scanner">
-<i class="fas fa-camera"></i> <span>✦ AI Scanner</span>
+<a class="dock-item dock-scan" href="/contact/" title="Book a consultation">
+<i class="fas fa-calendar-alt"></i> <span>Book a consultation</span>
 </a>
 <a class="dock-item dock-book" href="#schedule-assessment" title="Book Consultation">
 <i class="fas fa-calendar-alt"></i> <span>Book Visit</span>
@@ -285,8 +285,8 @@ def build_footer():
 <script defer="" src="/js/script.min.js?v=34062363"></script>
 <script defer="" src="/js/mobile-menu.min.js?v=bc5a0c11"></script>
 <script defer="" src="/js/services-navigation.min.js?v=c26e2b84"></script>
-<script defer="" src="/js/quick-actions.min.js?v=c91cc37d"></script>
-<script defer="" src="/js/scanner-launch.min.js?v=7c3c889c"></script>
+<script defer="" src="/js/quick-actions.min.js?v=0130274c"></script>
+<script defer="" src="/js/scanner-launch.min.js?v=23555786"></script>
 <script defer="" src="/js/smooth-scroll.min.js?v=c3bde406"></script>
 <script defer="" src="/js/translate.min.js?v=70bbb3cd"></script>
 <script defer="" src="/js/pro-animations.min.js?v=09f33aab"></script>

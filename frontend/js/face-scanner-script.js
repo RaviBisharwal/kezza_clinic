@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  const de = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1", _e = de ? "http://localhost:8000/api" : `${window.location.origin}/api`, ue = de && window.location.port !== "3001" ? "http://localhost:3001" : window.location.origin, Pe = `${ue}/api/analyze-photo`, M = "919284517427", xe = "https://script.google.com/macros/s/AKfycbwsWmFO6lLgh_UAAZkQpBstzRQ8335TQ_XP3jGnq3cBsfkFNE6eDewuQDRqho1o1CqiuA/exec", Me = { city: "Ajmer", address: "1st Floor, Hotel Oasis Complex, Shastri Nagar, Jawahar Nagar, Ajmer, Rajasthan 305001", phone: "919216088257", whatsapp: "919216088257", email: "support@kezza.co.in", mapsUrl: "https://maps.app.goo.gl/zMajvKmT5N7coswJA?g_st=ic" }, R = { HAIR: { name: "Dr. Harshit Sharma", spec: "Hair Transplant, Oral & Maxillofacial Surgeon (BDS, MDS, ATLS)", img: "/images/doctors/dr-harshit-sharma.webp?v=7a5523e4", contact: "919216063681", location: "Jaipur & Sikar" }, HAIR_TRANSPLANT_SIKAR: { name: "Elite Surgical Hair Team", spec: "Hair Transplant Team", img: "images/Doctor4.webp", contact: "918130888129", location: "Sikar" }, HAIR_TRANSPLANT_AJMER: { name: "Dr. Dhiral Vijayvargiya", spec: "Oral & Maxillofacial, Aesthetic & Hair Transplant Surgeon", img: "images/Doctor4.webp", contact: "919216088257", location: "Ajmer" }, SKIN: { name: "Kezza clinical skin team", spec: "Skin & Laser Care", img: "images/fallbacks/clinical-team.webp", contact: "919216063686", location: "Jaipur" }, ANTI_AGING: { name: "Kezza clinical skin team", spec: "Skin & Laser Care", img: "images/fallbacks/clinical-team.webp", contact: "919216063686", location: "Jaipur" }, PMU: { name: "Krishna", spec: "Permanent Makeup (PMU) Artist", img: "images/Doctor5.webp", contact: "919079161300", location: "Jaipur & Sikar" }, SMP: { name: "Krishna", spec: "PMU & Scalp Micropigmentation Artist", img: "images/Doctor5.webp", contact: "919079161300", location: "Jaipur & Sikar" }, SKIN_AND_HAIR: { name: "Kezza clinical skin team & Dr. Harshit Sharma", spec: "Skin Specialist & Hair Transplant Surgeon", img: "images/fallbacks/clinical-team.webp", contact: M, location: "Jaipur & Sikar" }, WEIGHT_LOSS: { name: "Kezza Wellness & Slimming Team", spec: "Clinical Nutrition & Body Contouring Specialist", img: "images/Doctor3.webp", contact: "919284517427", location: "Jaipur & Sikar" }, ENT_RHINOPLASTY: { name: "Dr. Mandhata Sharma", spec: "ENT & Rhinoplasty Surgeon", img: "images/Doctor6.webp", contact: "919284517427", location: "Jaipur" }, AJMER_SPECIALIST: { name: "Dr. Aliza Rizvi", spec: "Oral & Maxillofacial, Aesthetic & Hair Transplant Surgeon", img: "images/dr-aliza-rizvi.webp", contact: "919216088257", location: "Ajmer" }, PLASTIC_SURGERY: { name: "Dr. Nakul Somani", spec: "Consultant Aesthetic & Reconstructive Plastic Surgeon", img: "images/dr-nakul-somani.webp", contact: "919284517427", location: "Jaipur" }, INTERNAL_MEDICINE: { name: "Dr. Youvraj Singh", spec: "Consultant Physician & Internal Medicine Specialist", img: "images/dr-youvraj-singh.webp", contact: "919284517427", location: "Jaipur" } };
+  const de = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1", _e = de ? "http://localhost:8000/api" : `${window.location.origin}/api`, ue = de && window.location.port !== "3001" ? "http://localhost:3001" : window.location.origin, Pe = `${ue}/api/analyze-photo`, M = "919284517427", Me = { city: "Ajmer", address: "1st Floor, Hotel Oasis Complex, Shastri Nagar, Jawahar Nagar, Ajmer, Rajasthan 305001", phone: "919216088257", whatsapp: "919216088257", email: "support@kezza.co.in", mapsUrl: "https://maps.app.goo.gl/zMajvKmT5N7coswJA?g_st=ic" }, R = { HAIR: { name: "Dr. Harshit Sharma", spec: "Hair Transplant, Oral & Maxillofacial Surgeon (BDS, MDS, ATLS)", img: "/images/doctors/dr-harshit-sharma.webp?v=7a5523e4", contact: "919216063681", location: "Jaipur & Sikar" }, HAIR_TRANSPLANT_SIKAR: { name: "Elite Surgical Hair Team", spec: "Hair Transplant Team", img: "images/Doctor4.webp", contact: "918130888129", location: "Sikar" }, HAIR_TRANSPLANT_AJMER: { name: "Dr. Dhiral Vijayvargiya", spec: "Oral & Maxillofacial, Aesthetic & Hair Transplant Surgeon", img: "images/Doctor4.webp", contact: "919216088257", location: "Ajmer" }, SKIN: { name: "Kezza clinical skin team", spec: "Skin & Laser Care", img: "images/fallbacks/clinical-team.webp", contact: "919216063686", location: "Jaipur" }, ANTI_AGING: { name: "Kezza clinical skin team", spec: "Skin & Laser Care", img: "images/fallbacks/clinical-team.webp", contact: "919216063686", location: "Jaipur" }, PMU: { name: "Krishna Choudhary", spec: "Permanent Makeup (PMU) Artist", img: "images/Doctor5.webp", contact: "919079161300", location: "Jaipur & Sikar" }, SMP: { name: "Krishna Choudhary", spec: "PMU & Scalp Micropigmentation Artist", img: "images/Doctor5.webp", contact: "919079161300", location: "Jaipur & Sikar" }, SKIN_AND_HAIR: { name: "Kezza clinical skin team & Dr. Harshit Sharma", spec: "Skin Specialist & Hair Transplant Surgeon", img: "images/fallbacks/clinical-team.webp", contact: M, location: "Jaipur & Sikar" }, WEIGHT_LOSS: { name: "Kezza Wellness & Slimming Team", spec: "Clinical Nutrition & Body Contouring Specialist", img: "images/Doctor3.webp", contact: "919284517427", location: "Jaipur & Sikar" }, ENT_RHINOPLASTY: { name: "Dr. Mandhata Sharma", spec: "ENT & Rhinoplasty Surgeon", img: "images/Doctor6.webp", contact: "919284517427", location: "Jaipur" }, AJMER_SPECIALIST: { name: "Dr. Aliza Rizvi", spec: "Oral & Maxillofacial, Aesthetic & Hair Transplant Surgeon", img: "images/dr-aliza-rizvi.webp", contact: "919216088257", location: "Ajmer" }, PLASTIC_SURGERY: { name: "Dr. Nakul Somani", spec: "Consultant Aesthetic & Reconstructive Plastic Surgeon", img: "images/dr-nakul-somani.webp", contact: "919284517427", location: "Jaipur" }, INTERNAL_MEDICINE: { name: "Dr. Youvraj Singh", spec: "Consultant Physician & Internal Medicine Specialist", img: "images/dr-youvraj-singh.webp", contact: "919284517427", location: "Jaipur" } };
   function me(e, n) {
     return n && n.toLowerCase() === "ajmer" ? (e === "HAIR" || e === "HAIR_TRANSPLANT_SIKAR" ? R.HAIR_TRANSPLANT_AJMER : R.AJMER_SPECIALIST) : R[e] || R.SKIN;
   }
@@ -8,7 +8,19 @@
   let L = null, T = null, H = null, k = false;
   const t = { q1: null, q2: null, q3: null, q4: null, q5: null, q6: null, q7: null, q8: null, q8Date: null, q9: null, clinicContact: M }, w = 9;
   let m = 1;
-  const s = (e) => document.getElementById(e), G = s("btnStartCamera"), F = s("btnSwitchCamera"), Y = s("btnCapture"), K = s("btnProceed"), Re = s("photoUpload"), p = s("cameraFeed"), N = s("meshCanvas"), E = s("captureCanvas"), I = s("cameraIdle"), V = s("capturedPreview"), $e = s("capturedImg"), fe = s("faceGuide"), se = s("scanLine"), Be = s("step1"), Oe = s("step2"), He = s("step3"), Fe = s("qProgressBar"), ze = s("qCounter"), Z = s("btnQBack"), J = s("btnAnalyse"), y = s("inputName"), A = s("btnNameNext"), S = s("inputLocation"), b = s("btnLocationNext"), q = s("inputPhone"), _ = s("btnBookWA"), pe = s("resultsLoading"), he = s("resultsQualityIssue"), ge = s("resultsMain"), ye = s("resultsError");
+  const ANALYSIS_TIMEOUT_MS = 40_000;
+  const ANALYSIS_TIMEOUT_MESSAGE = "The scan took longer than 40 seconds. Try again with the same photo.";
+  let analysisController = null;
+  function cancelAnalysis() {
+    analysisController?.abort();
+    analysisController = null;
+  }
+  window.addEventListener("pagehide", () => {
+    if (!analysisController) return;
+    cancelAnalysis();
+    B("error", "The scan was interrupted. Try again with the same photo.");
+  });
+  const s = (e) => document.getElementById(e), G = s("btnStartCamera"), F = s("btnSwitchCamera"), Y = s("btnCapture"), K = s("btnProceed"), Re = s("photoUpload"), p = s("cameraFeed"), N = s("meshCanvas"), E = s("captureCanvas"), I = s("cameraIdle"), V = s("capturedPreview"), $e = s("capturedImg"), fe = s("faceGuide"), se = s("scanLine"), Be = s("step1"), Oe = s("step2"), He = s("step3"), Fe = s("qProgressBar"), ze = s("qCounter"), Z = s("btnQBack"), J = s("btnAnalyse"), y = s("inputName"), A = s("btnNameNext"), S = s("inputLocation"), b = s("btnLocationNext"), q = s("inputPhone"), aiDataConsent = s("aiDataConsent"), appointmentDataConsent = s("appointmentDataConsent"), _ = s("btnBookWA"), pe = s("resultsLoading"), he = s("resultsQualityIssue"), ge = s("resultsMain"), ye = s("resultsError");
   function C(e) {
     [Be, Oe, He].forEach((a, i) => {
       a.classList.toggle("hidden", i + 1 !== e);
@@ -143,7 +155,7 @@
     ee(Math.min(e, w));
   });
   function we() {
-    return m === 4 ? !!(t.q4 && t.q4.length >= 2) : m === 6 ? !!(t.q6 && t.q6.length >= 2) : m === 8 ? !!(t.q8Date && t.q8) : m === 9 ? /^[6-9]\d{9}$/.test(t.q9 || "") : !!t[`q${m}`];
+    return m === 4 ? !!(t.q4 && t.q4.length >= 2) : m === 6 ? !!(t.q6 && t.q6.length >= 2) : m === 8 ? !!(t.q8Date && t.q8) : m === 9 ? /^[6-9]\d{9}$/.test(t.q9 || "") && !!aiDataConsent?.checked && /^(18|26|36|46|55)/.test(t.q5 || "") : !!t[`q${m}`];
   }
   function ee(e) {
     m = e, document.querySelectorAll(".question-card").forEach((i) => {
@@ -277,22 +289,58 @@
   }), J.addEventListener("click", () => {
     we() && (m < w ? $(m) : (C(3), ne()));
   });
-  function Ge() {
-    const e = [];
-    return t.q1 && e.push(`Patient concern: ${t.q1}`), t.q2 && e.push(`Duration: ${t.q2}`), t.q3 && e.push(`Family history: ${t.q3}`), t.q4 && e.push(`Patient name: ${t.q4}`), t.q5 && e.push(`Age group: ${t.q5}`), t.q6 && e.push(`City: ${t.q6}`), t.q7 && e.push(`Clinic branch: ${t.q7}`), t.q8Date && e.push(`Preferred date: ${t.q8Date}`), t.q8 && e.push(`Preferred time: ${t.q8}`), t.q9 && e.push(`Phone: +91 ${t.q9}`), e.join(". ");
-  }
+  aiDataConsent && aiDataConsent.addEventListener("change", () => {
+    if (m === 9) J.disabled = !we();
+  });
+  const updateAppointmentConsent = () => {
+    const allowed = appointmentDataConsent?.checked === true;
+    _ && (_.setAttribute("aria-disabled", String(!allowed)), _.style.opacity = allowed ? "" : ".55", _.style.pointerEvents = allowed ? "" : "none");
+  };
+  appointmentDataConsent && appointmentDataConsent.addEventListener("change", updateAppointmentConsent);
+  updateAppointmentConsent();
   async function ne() {
-    B("loading"), be();
-    const e = Ge();
-    let n = L || null;
-    n && n.includes(";base64,") && (n = n.split(";base64,")[1]);
-    const a = { image: n, mimeType: "image/jpeg", lang: "english", textContext: e, isBlurry: false, isPoorQuality: false }, i = [Pe, `${_e}/analyze-photo`].filter((o, c, r) => r.indexOf(o) === c);
-    for (const o of i) try {
-      const c = new AbortController(), r = setTimeout(() => c.abort(), 8e3), l = await fetch(o, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(a), signal: c.signal });
-      if (clearTimeout(r), l.ok) {
-        const d = await l.json();
-        if (d && d.status) {
-          Ce(d);
+    if (analysisController) return;
+    if (!L) {
+      B("error", "Choose a photo before starting the scan.");
+      return;
+    }
+    B("loading");
+    const controller = new AbortController();
+    analysisController = controller;
+    const timeout = setTimeout(() => controller.abort(), ANALYSIS_TIMEOUT_MS);
+    const endpoints = [Pe];
+    const payload = JSON.stringify({
+      image: L,
+      mainConcern: t.q1,
+      clinic: t.q7,
+      aiProcessingConsent: aiDataConsent?.checked === true,
+      adultConfirmed: !!aiDataConsent?.checked && /^(18|26|36|46|55)/.test(t.q5 || "")
+    });
+    try {
+      for (const endpoint of endpoints) {
+        if (controller.signal.aborted) break;
+        let response;
+        try {
+          response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: payload,
+            signal: controller.signal
+          });
+        } catch {
+          continue;
+        }
+        if (analysisController !== controller) return;
+        if (response.status === 504) {
+          B("error", ANALYSIS_TIMEOUT_MESSAGE);
+          return;
+        }
+        if (response.status === 404) continue;
+        if (!response.ok) break;
+        const assessment = await response.json();
+        if (analysisController !== controller) return;
+        if (controller.signal.aborted) {
+          B("error", ANALYSIS_TIMEOUT_MESSAGE);
           return;
         }
       }
@@ -383,21 +431,20 @@
       U.textContent = h, l.appendChild(U);
     }), s("observationsBlock").style.display = r.length ? "" : "none", s("resultTreatment").textContent = e.treatment_name || n;
     const d = e.department_key || "SKIN", u = me(d, t.q7);
+    currentAssessment = e, currentDoctor = u;
     s("resultDoctorImg").src = u.img, s("resultDoctorName").textContent = u.name, s("resultDoctorSpec").textContent = u.spec, s("resultDoctorLocation").textContent = t.q7 ? `${t.q7} Clinic (${u.location})` : u.location, s("summaryPatientName") && (s("summaryPatientName").textContent = t.q4 || "Patient"), s("summaryPatientAge") && (s("summaryPatientAge").textContent = t.q5 || "Not specified"), s("summaryPatientLocation") && (s("summaryPatientLocation").textContent = t.q6 || "Not specified"), s("summaryPatientClinic") && (s("summaryPatientClinic").textContent = t.q7 ? `${t.q7} Clinic` : "Jaipur (Main)");
     const g = t.q8Date ? j(t.q8Date, "short") : "";
     s("summaryPatientTime") && (s("summaryPatientTime").textContent = g ? `${g} \u2014 ${t.q8 || "Any time"}` : t.q8 || "Any time (flexible)"), s("summaryPatientPhone") && (s("summaryPatientPhone").textContent = t.q9 ? `+91 ${t.q9}` : "Not provided");
     const f = e.why_this_consultation || "";
     s("whyText").textContent = f, s("whyBlock").style.display = f ? "" : "none";
     const v = Ee(e, u), x = t.clinicContact || u.contact || M;
-    _.href = `https://wa.me/${x}?text=${encodeURIComponent(v)}`, Xe(e), Promise.resolve(Ze(e, u)).finally(() => {
-      at();
-    });
+    _.href = `https://wa.me/${x}?text=${encodeURIComponent(v)}`, Xe(e);
     try {
-      localStorage.removeItem("kezzaScanSession");
+      sessionStorage.removeItem("kezzaScanSession");
     } catch (h) {
     }
   }
-  let Le = false;
+  let Le = false, currentAssessment = null, currentDoctor = null;
   async function Ze(e, n) {
     if (!Le) {
       Le = true;
@@ -406,19 +453,26 @@
         let o = "Jaipur";
         const c = (t.q7 || "").trim().toLowerCase();
         c.includes("ajmer") ? o = "Ajmer" : c.includes("sikar") ? o = "Sikar" : c.includes("jaipur") && (o = "Jaipur");
-        const r = o === "Ajmer", l = `KEZZA-${(/* @__PURE__ */ new Date()).getFullYear()}-${Math.floor(1e3 + Math.random() * 9e3)}`, d = { recommended_consultation: e.recommended_consultation || "", treatment_name: e.treatment_name || "", department_key: e.department_key || "", confidence_score: e.confidence_score || "", severity: e.severity || "", visible_observations: e.visible_observations || [] }, u = JSON.stringify(d).slice(0, 1500), g = { timestamp: (/* @__PURE__ */ new Date()).toISOString(), consultationId: l, leadId: l, source: "AI Scanner", status: "Pending", name: t.q4 || "Patient", full_name: t.q4 || "Patient", phone: t.q9 || "", whatsapp: t.q9 || "", mobile_number: t.q9 || "", age: i, gender: "", email: "", city: t.q6 || o, patient_city: t.q6 || o, patientLocation: t.q6 || "", clinic: o, preferred_clinic: o, selectedClinic: o, Clinic: o, "Patient Location": t.q6 || "", WhatsApp: t.q9 || "", category: e.department_key || "Skin", treatment_category: e.department_key || "Skin", Category: e.department_key || "Skin", categoryTitle: e.recommended_consultation || "Consultation", service: e.treatment_name || e.recommended_consultation || "Consultation", treatment: e.treatment_name || e.recommended_consultation || "Consultation", Treatment: e.treatment_name || e.recommended_consultation || "Consultation", concern: e.recommended_consultation || e.possible_concern || t.q1 || "Clinical Assessment", Concern: e.recommended_consultation || e.possible_concern || t.q1 || "Clinical Assessment", concernDetails: t.q1 || "", duration: t.q2 || "Not specified", Duration: t.q2 || "Not specified", concern_duration: t.q2 || "Not specified", concernDuration: t.q2 || t.q1 || "Not specified", "Concern / Duration": t.q2 || t.q1 || "Not specified", "concern / duration": t.q2 || t.q1 || "Not specified", "Concern/Duration": t.q2 || t.q1 || "Not specified", severity: e.severity || "", doctor: n.name || "", specialist: n.name || "", Specialist: n.name || "", preferredDate: t.q8Date || "", preferred_date: t.q8Date || "", date: t.q8Date || "", "Preferred Date": t.q8Date || "", preferredTime: t.q8 || "", preferred_time: t.q8 || "", time: t.q8 || "", "Preferred Time": t.q8 || "", message: `[AI Scanner Assessment] Concern: ${t.q1 || "N/A"} | Duration: ${t.q2 || "N/A"}${t.q3 ? " | Family History: " + t.q3 : ""}`, notes: t.q3 ? `Family History: ${t.q3}` : "", symptoms: t.q1 || "", aiSummary: u, department: e.department_key || "Skin", Department: e.department_key || "Skin", Department: e.department_key || "Skin", department_name: e.department_key || "Skin", ai_category: e.department_key || "SKIN", ai_possible_concern: e.recommended_consultation || e.possible_concern || null, ai_confidence: e.confidence_score ? e.confidence_score / 100 : 0.8, Source: "AI Scanner", Source: "AI Scanner", Status: "Pending", Status: "Pending", consent: true };
-        let f = false;
+        const r = o === "Ajmer", l = `KEZZA-${(/* @__PURE__ */ new Date()).getFullYear()}-${Math.floor(1e3 + Math.random() * 9e3)}`, d = { recommended_consultation: e.recommended_consultation || "", treatment_name: e.treatment_name || "", department_key: e.department_key || "", confidence_score: e.confidence_score || "", severity: e.severity || "", visible_observations: e.visible_observations || [] }, u = JSON.stringify(d).slice(0, 1500), g = { timestamp: (/* @__PURE__ */ new Date()).toISOString(), consultationId: l, leadId: l, source: "AI Scanner", status: "Pending", name: t.q4 || "Patient", full_name: t.q4 || "Patient", phone: t.q9 || "", whatsapp: t.q9 || "", mobile_number: t.q9 || "", age: i, gender: "", email: "", city: t.q6 || o, patient_city: t.q6 || o, patientLocation: t.q6 || "", clinic: o, preferred_clinic: o, selectedClinic: o, Clinic: o, "Patient Location": t.q6 || "", WhatsApp: t.q9 || "", category: e.department_key || "Skin", treatment_category: e.department_key || "Skin", Category: e.department_key || "Skin", categoryTitle: e.recommended_consultation || "Consultation", service: e.treatment_name || e.recommended_consultation || "Consultation", treatment: e.treatment_name || e.recommended_consultation || "Consultation", Treatment: e.treatment_name || e.recommended_consultation || "Consultation", concern: e.recommended_consultation || e.possible_concern || t.q1 || "Clinical Assessment", Concern: e.recommended_consultation || e.possible_concern || t.q1 || "Clinical Assessment", concernDetails: t.q1 || "", duration: t.q2 || "Not specified", Duration: t.q2 || "Not specified", concern_duration: t.q2 || "Not specified", concernDuration: t.q2 || t.q1 || "Not specified", "Concern / Duration": t.q2 || t.q1 || "Not specified", "concern / duration": t.q2 || t.q1 || "Not specified", "Concern/Duration": t.q2 || t.q1 || "Not specified", severity: e.severity || "", doctor: n.name || "", specialist: n.name || "", Specialist: n.name || "", preferredDate: t.q8Date || "", preferred_date: t.q8Date || "", date: t.q8Date || "", "Preferred Date": t.q8Date || "", preferredTime: t.q8 || "", preferred_time: t.q8 || "", time: t.q8 || "", "Preferred Time": t.q8 || "", message: `[AI Scanner Assessment] Concern: ${t.q1 || "N/A"} | Duration: ${t.q2 || "N/A"}${t.q3 ? " | Family History: " + t.q3 : ""}`, notes: t.q3 ? `Family History: ${t.q3}` : "", symptoms: t.q1 || "", aiSummary: u, department: e.department_key || "Skin", Department: e.department_key || "Skin", Department: e.department_key || "Skin", department_name: e.department_key || "Skin", ai_category: e.department_key || "SKIN", ai_possible_concern: e.recommended_consultation || e.possible_concern || null, ai_confidence: e.confidence_score ? e.confidence_score / 100 : 0.8, Source: "AI Scanner", Source: "AI Scanner", Status: "Pending", Status: "Pending", consent: appointmentDataConsent?.checked === true };
+        let f = null;
         try {
-          (await fetch(`${ue}/api/lead`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(g) })).ok && (f = true);
+          if (window.KezzaTeleCRM && typeof window.KezzaTeleCRM.submitWebsiteLead === "function") {
+            f = await window.KezzaTeleCRM.submitWebsiteLead(He || document.body, g);
+          } else {
+            const resp = await fetch(`${ue}/api/lead`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(g) });
+            if (resp.ok) {
+              const json = await resp.json();
+              if (json && json.sheetSynced === true && json.leadId) f = json;
+            }
+          }
         } catch (h) {
-          f = false;
+          f = null;
         }
-        if (!f) try {
-          fetch(xe, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(g), keepalive: true }).catch((h) => console.warn("[AI Scanner Sheet Sync Warn]:", h));
-        } catch (h) {
-          console.warn("[AI Scanner Sheet Sync Error]:", h);
+        if (f) {
+          window.KezzaQuickActions?.trackConversion?.("generate_lead", o);
         }
-        const v = Ee(e, n, l), x = r ? Me.whatsapp : t.clinicContact || n.contact || M;
+        const leadRef = (f && f.leadId) || null;
+        const v = Ee(e, n, leadRef), x = r ? Me.whatsapp : t.clinicContact || n.contact || M;
         _.href = `https://wa.me/${x.replace(/\D/g, "")}?text=${encodeURIComponent(v)}`;
       } catch (a) {
         console.warn("[saveAssessmentToDB error]:", a);
@@ -478,22 +532,23 @@ _Please confirm my consultation booking at Kezza Clinic._
     });
   }
   const ae = "kezzaScanSession", le = document.getElementById("sessionSaveBanner");
+  try { localStorage.removeItem(ae); } catch (e) {}
   let Ie = null;
   function et() {
     le && (le.classList.add("show"), clearTimeout(Ie), Ie = setTimeout(() => le.classList.remove("show"), 1800));
   }
   function ie() {
     try {
-      localStorage.setItem(ae, JSON.stringify({ answers: Object.assign({}, t), currentQuestion: m, ts: Date.now() })), et();
+      sessionStorage.setItem(ae, JSON.stringify({ answers: Object.assign({}, t), currentQuestion: m, ts: Date.now() })), et();
     } catch (e) {
     }
   }
   function tt() {
     try {
-      const e = localStorage.getItem(ae);
+      const e = sessionStorage.getItem(ae);
       if (!e) return false;
       const n = JSON.parse(e);
-      if (!n.ts || Date.now() - n.ts > 1800 * 1e3) return localStorage.removeItem(ae), false;
+      if (!n.ts || Date.now() - n.ts > 1800 * 1e3) return sessionStorage.removeItem(ae), false;
       if (Object.assign(t, n.answers), y && t.q4 && (y.value = t.q4), S && t.q6 && (S.value = t.q6), q && t.q9 && (q.value = t.q9), A && (A.disabled = !(t.q4 && t.q4.length >= 2)), b && (b.disabled = !(t.q6 && t.q6.length >= 2)), t.q8Date) {
         const a = document.getElementById("consultDate");
         a && (a.value = t.q8Date);
@@ -574,7 +629,7 @@ Book your consultation:
   function De() {
     W(), L = null, Object.keys(t).forEach((i) => {
       t[i] = null;
-    }), t.clinicContact = M, Le = false, m = 1, localStorage.removeItem(ae), y && (y.value = ""), S && (S.value = ""), q && (q.value = ""), A && (A.disabled = true), b && (b.disabled = true);
+    }), t.clinicContact = M, Le = false, m = 1, sessionStorage.removeItem(ae), y && (y.value = ""), S && (S.value = ""), q && (q.value = ""), A && (A.disabled = true), b && (b.disabled = true);
     const e = document.getElementById("consultDate");
     e && (e.value = "");
     const n = document.getElementById("dateDisplay");
@@ -588,11 +643,23 @@ Book your consultation:
     W(), B("loading"), be(), setTimeout(ne, 500);
   }), s("btnStartOver").addEventListener("click", () => {
     De(), O('<i class="fas fa-redo"></i> Consultation restarted.', 2e3);
-  }), _ && _.addEventListener("click", function() {
-    const e = this.getAttribute("href");
-    !e || e === "#" || (W(), O('<i class="fab fa-whatsapp"></i> Appointment details sent! Starting a new consultation...', 2600), setTimeout(() => {
-      De();
-    }, 2e3));
+  }), _ && _.addEventListener("click", async function(event) {
+    event.preventDefault();
+    if (!appointmentDataConsent?.checked) {
+      O("Please confirm the appointment-data notice before continuing.", 3000);
+      appointmentDataConsent?.focus();
+      return;
+    }
+    if (!currentAssessment || !currentDoctor) return;
+    W();
+    const waWindow = window.open("about:blank", "_blank");
+    if (waWindow) waWindow.opener = null;
+    await Ze(currentAssessment, currentDoctor);
+    const waUrl = this.href;
+    if (waWindow && waUrl) waWindow.location.replace(waUrl);
+    else if (waUrl) window.location.assign(waUrl);
+    O("Your request is ready in WhatsApp. Review it before sending.", 3000);
+    setTimeout(() => De(), 2200);
   });
   const Te = document.querySelector(".navbar");
   if (Te) {

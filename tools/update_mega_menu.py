@@ -74,8 +74,8 @@ NEW_BLOCK = '''\
                                 </div>
                                 <ul class="mega-link-list">
                                     <li><a href="/weight-loss/#treatments" class="mega-link">Non-Surgical Weight Loss</a></li>
-                                    <li><a href="cryolipolysis/" data-pseo="cryolipolysis" data-pseo-fallback="/weight-loss/#treatments" class="mega-link">Body Sculpting (Cryolipolysis)</a></li>
-                                    <li><a href="hifu-body-sculpting/" data-pseo="hifu-body-sculpting" data-pseo-fallback="/weight-loss/#treatments" class="mega-link">HIFU Body Sculpting</a></li>
+                                    <li><a href="/weight-loss/#treatments" data-pseo="cryolipolysis" data-pseo-fallback="/weight-loss/#treatments" data-pseo="cryolipolysis" data-pseo-fallback="/weight-loss/#treatments" class="mega-link">Body Sculpting (Cryolipolysis)</a></li>
+                                    <li><a href="/weight-loss/#body-sculpting" data-pseo="hifu-body-sculpting" data-pseo-fallback="/weight-loss/#body-sculpting" data-pseo="hifu-body-sculpting" data-pseo-fallback="/weight-loss/#treatments" class="mega-link">HIFU Body Sculpting</a></li>
                                     <li><a href="/weight-loss/#consultation" data-pseo="weight-management" data-pseo-fallback="/weight-loss/#consultation" class="mega-link">Weight Management Consultation</a></li>
                                 </ul>
 
