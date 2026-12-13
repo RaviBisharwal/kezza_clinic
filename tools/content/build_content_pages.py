@@ -51,7 +51,8 @@ E = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 # Stylesheets for the generated pages. build-css.js swaps these for one bundle.
 CSS = ["/css/styles.css?v=2.2", "/css/services-navigation.css?v=3.6", "/css/quick-actions.css?v=2.0",
        "/css/service-page.css?v=2.0", "/css/responsive.css?v=3.8", "/css/kezza-ai.css?v=5.5",
-       "/css/content-pages.css?v=2.0"]
+       "/css/content-pages.css?v=2.0", "/css/header-pro.css?v=5.0",
+       "/css/mobile-perf.css?v=2026-10"]
 
 
 # ───────────────────────────── template parts ─────────────────────────────
