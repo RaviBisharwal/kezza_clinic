@@ -49,6 +49,7 @@ ErrorDocument 404 /404.html
     # Retired specialist profile and portrait URLs
     RewriteRule ^doctors/dr-ankit-bhalothia(?:/index\.html|/?)$ https://www.kezza.co.in/about/#doctors [R=301,L,NE,QSD,NC]
     RewriteRule ^images/(?:doctors/dr-ankit-bhalothia(?:-sm\.webp|\.(?:jpg|webp))|og/doctor-dr-ankit-bhalothia\.jpg|Doctor1\.jpeg)$ - [G,L,NC]
+    RewriteRule ^images/treatments/cosmetic-surgery/cosmetic-surgery-team-jaipur-kezza(?:-640)?\.(?:jpg|webp)$ - [G,L,NC]
 
     # 301: /index.html -> / (clean URL)
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /.*index\.html\ HTTP/ [NC]
