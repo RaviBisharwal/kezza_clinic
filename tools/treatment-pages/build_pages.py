@@ -29,7 +29,7 @@ TODAY = "2026-10-17"
 
 
 sys.path.insert(0, os.path.join(ROOT, "tools", "content"))
-from sync_headers import header_for  # noqa: E402
+from sync_headers import header_for, sync_dock  # noqa: E402
 
 
 CLINIC_CARDS = {
@@ -55,7 +55,7 @@ CLINIC_CARDS = {
 
 
 def build_footer():
-    return """<footer class="footer kz-site-footer">
+    return sync_dock("""<footer class="footer kz-site-footer">
 <div class="container">
 <div class="footer-grid kz-footer-grid">
 <div class="footer-column kz-footer-brand">
@@ -167,7 +167,7 @@ def build_footer():
 <script defer="" src="/js/translate.min.js?v=70bbb3cd"></script>
 <script defer="" src="/js/pro-animations.min.js?v=09f33aab"></script>
 <script defer="" src="/js/telecrm.min.js?v=61919537"></script>
-<script defer="" src="/js/treatment-page.min.js?v=61ca6b8c"></script>"""
+<script defer="" src="/js/treatment-page.min.js?v=61ca6b8c"></script>""")
 
 
 def build_schema(doc):

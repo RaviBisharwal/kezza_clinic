@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  const de = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1", _e = de ? "http://localhost:8000/api" : `${window.location.origin}/api`, ue = de && window.location.port !== "3001" ? "http://localhost:3001" : window.location.origin, Pe = `${ue}/api/analyze-photo`, M = "919284517427", Me = { city: "Ajmer", address: "1st Floor, Hotel Oasis Complex, Shastri Nagar, Jawahar Nagar, Ajmer, Rajasthan 305001", phone: "919216088257", whatsapp: "919216088257", email: "support@kezza.co.in", mapsUrl: "https://maps.app.goo.gl/zMajvKmT5N7coswJA?g_st=ic" }, R = { HAIR: { name: "Dr. Harshit Sharma", spec: "Hair Transplant, Oral & Maxillofacial Surgeon (BDS, MDS, ATLS)", img: "/images/doctors/dr-harshit-sharma.webp?v=7a5523e4", contact: "919216063681", location: "Jaipur & Sikar" }, HAIR_TRANSPLANT_SIKAR: { name: "Elite Surgical Hair Team", spec: "Hair Transplant Team", img: "images/Doctor4.webp", contact: "918130888129", location: "Sikar" }, HAIR_TRANSPLANT_AJMER: { name: "Dr. Dhiral Vijayvargiya", spec: "Oral & Maxillofacial, Aesthetic & Hair Transplant Surgeon", img: "images/Doctor4.webp", contact: "919216088257", location: "Ajmer" }, SKIN: { name: "Kezza clinical skin team", spec: "Skin & Laser Care", img: "images/fallbacks/clinical-team.webp", contact: "919216063686", location: "Jaipur" }, ANTI_AGING: { name: "Kezza clinical skin team", spec: "Skin & Laser Care", img: "images/fallbacks/clinical-team.webp", contact: "919216063686", location: "Jaipur" }, PMU: { name: "Krishna Choudhary", spec: "Permanent Makeup (PMU) Artist", img: "images/Doctor5.webp", contact: "919079161300", location: "Jaipur & Sikar" }, SMP: { name: "Krishna Choudhary", spec: "PMU & Scalp Micropigmentation Artist", img: "images/Doctor5.webp", contact: "919079161300", location: "Jaipur & Sikar" }, SKIN_AND_HAIR: { name: "Kezza clinical skin team & Dr. Harshit Sharma", spec: "Skin Specialist & Hair Transplant Surgeon", img: "images/fallbacks/clinical-team.webp", contact: M, location: "Jaipur & Sikar" }, WEIGHT_LOSS: { name: "Kezza Wellness & Slimming Team", spec: "Clinical Nutrition & Body Contouring Specialist", img: "images/Doctor3.webp", contact: "919284517427", location: "Jaipur & Sikar" }, ENT_RHINOPLASTY: { name: "Dr. Mandhata Sharma", spec: "ENT & Rhinoplasty Surgeon", img: "images/Doctor6.webp", contact: "919284517427", location: "Jaipur" }, AJMER_SPECIALIST: { name: "Dr. Aliza Rizvi", spec: "Oral & Maxillofacial, Aesthetic & Hair Transplant Surgeon", img: "images/dr-aliza-rizvi.webp", contact: "919216088257", location: "Ajmer" }, PLASTIC_SURGERY: { name: "Dr. Nakul Somani", spec: "Consultant Aesthetic & Reconstructive Plastic Surgeon", img: "images/dr-nakul-somani.webp", contact: "919284517427", location: "Jaipur" }, INTERNAL_MEDICINE: { name: "Dr. Youvraj Singh", spec: "Consultant Physician & Internal Medicine Specialist", img: "images/dr-youvraj-singh.webp", contact: "919284517427", location: "Jaipur" } };
+  const de = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1", _e = de ? "http://localhost:8000/api" : `${window.location.origin}/api`, ue = de && window.location.port !== "3001" ? "http://localhost:3001" : window.location.origin, Pe = `${ue}/api/analyze-photo`, SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwsWmFO6lLgh_UAAZkQpBstzRQ8335TQ_XP3jGnq3cBsfkFNE6eDewuQDRqho1o1CqiuA/exec", M = "919284517427", Me = { city: "Ajmer", address: "1st Floor, Hotel Oasis Complex, Shastri Nagar, Jawahar Nagar, Ajmer, Rajasthan 305001", phone: "919216088257", whatsapp: "919216088257", email: "support@kezza.co.in", mapsUrl: "https://maps.app.goo.gl/zMajvKmT5N7coswJA?g_st=ic" }, R = { HAIR: { name: "Dr. Harshit Sharma", spec: "Hair Transplant, Oral & Maxillofacial Surgeon (BDS, MDS, ATLS)", img: "/images/doctors/dr-harshit-sharma.webp?v=7a5523e4", contact: "919216063681", location: "Jaipur & Sikar" }, HAIR_TRANSPLANT_SIKAR: { name: "Elite Surgical Hair Team", spec: "Hair Transplant Team", img: "/images/Doctor4.webp", contact: "918130888129", location: "Sikar" }, HAIR_TRANSPLANT_AJMER: { name: "Dr. Dhiral Vijayvargiya", spec: "Oral & Maxillofacial, Aesthetic & Hair Transplant Surgeon", img: "/images/Doctor4.webp", contact: "919216088257", location: "Ajmer" }, SKIN: { name: "Kezza clinical skin team", spec: "Skin & Laser Care", img: "/images/fallbacks/clinical-team.webp", contact: "919216063686", location: "Jaipur" }, ANTI_AGING: { name: "Kezza clinical skin team", spec: "Skin & Laser Care", img: "/images/fallbacks/clinical-team.webp", contact: "919216063686", location: "Jaipur" }, PMU: { name: "Krishna Choudhary", spec: "Permanent Makeup (PMU) Artist", img: "/images/Doctor5.webp", contact: "919079161300", location: "Jaipur & Sikar" }, SMP: { name: "Krishna Choudhary", spec: "PMU & Scalp Micropigmentation Artist", img: "/images/Doctor5.webp", contact: "919079161300", location: "Jaipur & Sikar" }, SKIN_AND_HAIR: { name: "Kezza clinical skin team & Dr. Harshit Sharma", spec: "Skin Specialist & Hair Transplant Surgeon", img: "/images/fallbacks/clinical-team.webp", contact: M, location: "Jaipur & Sikar" }, WEIGHT_LOSS: { name: "Kezza Wellness & Slimming Team", spec: "Clinical Nutrition & Body Contouring Specialist", img: "/images/Doctor3.webp", contact: "919284517427", location: "Jaipur & Sikar" }, ENT_RHINOPLASTY: { name: "Dr. Mandhata Sharma", spec: "ENT & Rhinoplasty Surgeon", img: "/images/Doctor6.webp", contact: "919284517427", location: "Jaipur" }, AJMER_SPECIALIST: { name: "Dr. Aliza Rizvi", spec: "Oral & Maxillofacial, Aesthetic & Hair Transplant Surgeon", img: "/images/dr-aliza-rizvi.webp", contact: "919216088257", location: "Ajmer" }, PLASTIC_SURGERY: { name: "Dr. Nakul Somani", spec: "Consultant Aesthetic & Reconstructive Plastic Surgeon", img: "/images/dr-nakul-somani.webp", contact: "919284517427", location: "Jaipur" }, INTERNAL_MEDICINE: { name: "Dr. Youvraj Singh", spec: "Consultant Physician & Internal Medicine Specialist", img: "/images/dr-youvraj-singh.webp", contact: "919284517427", location: "Jaipur" } };
   function me(e, n) {
     return n && n.toLowerCase() === "ajmer" ? (e === "HAIR" || e === "HAIR_TRANSPLANT_SIKAR" ? R.HAIR_TRANSPLANT_AJMER : R.AJMER_SPECIALIST) : R[e] || R.SKIN;
   }
@@ -305,6 +305,7 @@
       return;
     }
     B("loading");
+    be();
     const controller = new AbortController();
     analysisController = controller;
     const timeout = setTimeout(() => controller.abort(), ANALYSIS_TIMEOUT_MS);
@@ -343,12 +344,19 @@
           B("error", ANALYSIS_TIMEOUT_MESSAGE);
           return;
         }
+        if (assessment && (assessment.status === "OK" || assessment.status === "QUALITY_ISSUE" || assessment.status === "UNSUPPORTED" || assessment.status === "UNCLEAR")) {
+          Ce(assessment);
+          return;
+        }
       }
     } catch (c) {
+    } finally {
+      clearTimeout(timeout);
+      if (analysisController === controller) analysisController = null;
     }
-    Ce(Ye(e));
+    Ce(Ye());
   }
-  function Ye(e) {
+  function Ye() {
     var l, d, u;
     const n = (t.q1 || "").toLowerCase();
     let a = "Hair Loss Consultation", i = "HAIR", o = "Hair Loss & Thinning Treatment", c = ["Reduced hair density may be visible in the photo.", "Scalp visibility appears increased in the assessment zone."], r = "Based on your answers, a hair specialist assessment is recommended. Dr. Harshit Sharma can perform a full trichoscopy and determine the best treatment plan.";
@@ -438,7 +446,7 @@
     const f = e.why_this_consultation || "";
     s("whyText").textContent = f, s("whyBlock").style.display = f ? "" : "none";
     const v = Ee(e, u), x = t.clinicContact || u.contact || M;
-    _.href = `https://wa.me/${x}?text=${encodeURIComponent(v)}`, Xe(e);
+    _.href = `https://wa.me/${x}?text=${encodeURIComponent(v)}`, Xe(e), Ze(e, u);
     try {
       sessionStorage.removeItem("kezzaScanSession");
     } catch (h) {
@@ -467,6 +475,12 @@
           }
         } catch (h) {
           f = null;
+        }
+        if (!f) {
+          try {
+            await fetch(SHEET_WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(g), keepalive: true });
+            f = { leadId: l };
+          } catch (h) {}
         }
         if (f) {
           window.KezzaQuickActions?.trackConversion?.("generate_lead", o);

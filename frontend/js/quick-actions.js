@@ -12,7 +12,7 @@
         });
     }
 
-    var CHATBOT_SRC = '/js/kezza-ai.min.js?v=2e78147b';
+    var CHATBOT_SRC = '/js/kezza-ai.min.js?v=f105d529';
 
     var chatbotLoad;
     function loadChatbot() {
@@ -71,7 +71,7 @@
     function loadSoftNavigation() {
         if (document.querySelector('script[data-kezza-soft-navigation]')) return;
         var script = document.createElement('script');
-        script.src = '/js/soft-navigation.min.js?v=4af49ae6';
+        script.src = '/js/soft-navigation.min.js?v=c8af3c05';
         script.async = false;
         script.defer = true;
         script.dataset.kezzaSoftNavigation = 'true';
@@ -277,6 +277,27 @@
             observeVideos(document.getElementById('kz-route-outlet') || document);
             // false: see loadRouteImages() in soft-navigation.js. A ring still waiting is left to wait.
             if (takenToSection !== false) playBookingArrival(window.location.hash);
+        },
+        trackConversion: function (eventName, clinic) {
+            try {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    event: eventName || 'generate_lead',
+                    clinic_location: clinic || 'Jaipur',
+                    lead_source: 'AI Scanner',
+                    page_path: window.location.pathname
+                });
+                if (typeof window.gtag === 'function') {
+                    window.gtag('event', eventName || 'generate_lead', {
+                        event_category: 'lead_capture',
+                        event_label: clinic || 'Jaipur',
+                        value: 1
+                    });
+                }
+                if (typeof window.fbq === 'function') {
+                    window.fbq('track', 'Lead', { content_name: 'AI Scanner', clinic_location: clinic || 'Jaipur' });
+                }
+            } catch (err) {}
         }
     };
 
@@ -295,7 +316,7 @@
             function syncDock() {
                 var chatOpen = document.body.classList.contains('kezza-chat-open') || !!document.querySelector('#kezzaChatWindow.open');
                 var menuOpen = document.body.classList.contains('services-menu-open') || !!document.querySelector('.services-dropdown-open');
-                var modalOpen = document.body.classList.contains('ks-modal-open') || !!document.querySelector('.ks-modal.ks-active');
+                var modalOpen = document.body.classList.contains('ks-modal-open') || !!document.querySelector('.ks-modal.ks-active, .ks-modal-backdrop.ks-active');
                 var compact = isCompactViewport();
                 var contactSection = document.querySelector('.contact-form-section');
                 var contactRect = contactSection && contactSection.getBoundingClientRect();
@@ -343,7 +364,59 @@
             });
         })();
 
-        // Photo-based assessment links now lead to the status page.
+        // Fallback AI Scanner modal launcher for pages without scanner-launch.js
+        var scannerModalLoad = null;
+        function loadScannerModalFallback() {
+            if (window.KezzaScannerModal && typeof window.KezzaScannerModal.open === 'function') {
+                return Promise.resolve();
+            }
+            if (scannerModalLoad) return scannerModalLoad;
+            scannerModalLoad = new Promise(function (resolve, reject) {
+                if (!document.querySelector('link[href*="/css/bundle-scanner-modal"]')) {
+                    var link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = '/css/bundle-scanner-modal.min.css?v=d9a3dc0c';
+                    document.head.appendChild(link);
+                }
+                var script = document.createElement('script');
+                script.src = '/js/scanner-modal.min.js?v=eabe71ee';
+                script.async = true;
+                script.onload = function () {
+                    if (window.KezzaScannerModal && typeof window.KezzaScannerModal.open === 'function') resolve();
+                    else reject(new Error('AI Scanner failed to start'));
+                };
+                script.onerror = function () {
+                    script.remove();
+                    reject(new Error('AI Scanner could not load'));
+                };
+                document.body.appendChild(script);
+            }).catch(function (err) {
+                scannerModalLoad = null;
+                throw err;
+            });
+            return scannerModalLoad;
+        }
+
+        if (document.documentElement.dataset.kzQuickScannerFallbackBound !== 'true') {
+            document.documentElement.dataset.kzQuickScannerFallbackBound = 'true';
+            document.addEventListener('click', function (e) {
+                if (typeof window.openKezzaScanner === 'function') return;
+                if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e.button !== 0 && e.detail !== 0)) return;
+                var trigger = e.target.closest && e.target.closest('[data-open-scanner-modal], .nav-scanner-link, .dock-scan');
+                if (!trigger) return;
+                e.preventDefault();
+                e.stopPropagation();
+                if (/^\/face-scanner(?:\.html)?\/?$/i.test(window.location.pathname || '')) {
+                    var step1 = document.getElementById('step1');
+                    if (step1) { step1.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+                }
+                loadScannerModalFallback().then(function () {
+                    window.KezzaScannerModal.open();
+                }).catch(function () {
+                    window.location.assign('/face-scanner.html');
+                });
+            }, true);
+        }
 
         // 4. Open the assistant only for explicitly marked chat actions
         function openChatbotConsultant() {

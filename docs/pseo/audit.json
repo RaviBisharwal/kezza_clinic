@@ -24,7 +24,7 @@
    "links_in_contextual": 0,
    "links_in_nav_footer": 0,
    "links_out_contextual": 11,
-   "links_out_nav_footer": 0,
+   "links_out_nav_footer": 40,
    "words_main": 78,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -51,7 +51,7 @@
    "schema": "",
    "breadcrumb_visible": "",
    "breadcrumb_schema": "",
-   "links_in_contextual": 2,
+   "links_in_contextual": 0,
    "links_in_nav_footer": 0,
    "links_out_contextual": 1,
    "links_out_nav_footer": 0,
@@ -71,8 +71,8 @@
    "indexable": "yes",
    "primary_intent": "kezza clinic doctors",
    "secondary_intents": "kezza clinic medical team; dr harshit sharma; kezza clinic founder",
-   "title": "About Kezza Clinic | Our Doctors in Jaipur, Sikar & Ajmer",
-   "title_len": 57,
+   "title": "About Kezza Clinic | Doctors in Jaipur, Sikar & Ajmer",
+   "title_len": 53,
    "h1": "A Legacy of Excellence in Hair & Skin Restoration",
    "meta_description": "Meet the doctors, skin specialists and permanent makeup artist at Kezza Clinic in Jaipur, Sikar and Ajmer. View profiles and book a consultation.",
    "desc_len": 145,
@@ -81,11 +81,11 @@
    "schema": "AboutPage, BreadcrumbList, MedicalClinic, MedicalOrganization, Person, WebSite",
    "breadcrumb_visible": "Home > About Us",
    "breadcrumb_schema": "Home > About Us",
-   "links_in_contextual": 43,
-   "links_in_nav_footer": 75,
-   "links_out_contextual": 12,
-   "links_out_nav_footer": 50,
-   "words_main": 1503,
+   "links_in_contextual": 44,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 13,
+   "links_out_nav_footer": 43,
+   "words_main": 1582,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -113,8 +113,8 @@
    "breadcrumb_schema": "Home > Skin Services > Acne Scar Treatment",
    "links_in_contextual": 0,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 11,
-   "links_out_nav_footer": 51,
+   "links_out_contextual": 10,
+   "links_out_nav_footer": 44,
    "words_main": 2403,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -142,9 +142,9 @@
    "breadcrumb_visible": "Home > Skin Services > Acne Scar Treatment",
    "breadcrumb_schema": "Home > Skin Services > Acne Scar Treatment",
    "links_in_contextual": 1,
-   "links_in_nav_footer": 75,
-   "links_out_contextual": 14,
-   "links_out_nav_footer": 50,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 13,
+   "links_out_nav_footer": 43,
    "words_main": 2437,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -173,8 +173,8 @@
    "breadcrumb_schema": "Home > Skin Services > Acne Treatment",
    "links_in_contextual": 0,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 11,
-   "links_out_nav_footer": 51,
+   "links_out_contextual": 10,
+   "links_out_nav_footer": 44,
    "words_main": 2107,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -191,8 +191,8 @@
    "indexable": "yes",
    "primary_intent": "",
    "secondary_intents": "",
-   "title": "Acne Control & Scar Revision in Jaipur | Kezza Clinic",
-   "title_len": 53,
+   "title": "Acne Treatment in Jaipur: Pimples & Scars | Kezza Clinic",
+   "title_len": 56,
    "h1": "Acne Control & Scar Revision",
    "meta_description": "Doctor-led acne control and scar revision at Kezza Clinic in Jaipur, Sikar & Ajmer. Subcision, MNRF, chemical peels and fractional CO2 laser for clear skin.",
    "desc_len": 156,
@@ -202,10 +202,10 @@
    "breadcrumb_visible": "Home > Skin Services > Acne Control & Scar Revision",
    "breadcrumb_schema": "Home > Skin Services > Acne Control & Scar Revision",
    "links_in_contextual": 9,
-   "links_in_nav_footer": 75,
-   "links_out_contextual": 6,
-   "links_out_nav_footer": 50,
-   "words_main": 1327,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 7,
+   "links_out_nav_footer": 43,
+   "words_main": 1408,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -235,7 +235,7 @@
    "links_in_nav_footer": 0,
    "links_out_contextual": 0,
    "links_out_nav_footer": 0,
-   "words_main": 69,
+   "words_main": 139,
    "in_sitemap": "no",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -264,8 +264,8 @@
    "links_in_contextual": 1,
    "links_in_nav_footer": 4,
    "links_out_contextual": 7,
-   "links_out_nav_footer": 5,
-   "words_main": 446,
+   "links_out_nav_footer": 44,
+   "words_main": 438,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -292,9 +292,9 @@
    "breadcrumb_visible": "Home > Cosmetic Surgery > Blepharoplasty",
    "breadcrumb_schema": "Home > Cosmetic Surgery > Blepharoplasty",
    "links_in_contextual": 4,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 10,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 43,
    "words_main": 2196,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -323,7 +323,7 @@
    "breadcrumb_schema": "Home > Blog > Acne Scar Treatment Options: Types, Lasers & Peels",
    "links_in_contextual": 12,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 13,
+   "links_out_contextual": 14,
    "links_out_nav_footer": 44,
    "words_main": 1290,
    "in_sitemap": "yes",
@@ -353,9 +353,39 @@
    "breadcrumb_schema": "Home > Blog > Body Sculpting vs Fat Loss: Key Differences",
    "links_in_contextual": 3,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 13,
+   "links_out_contextual": 12,
    "links_out_nav_footer": 44,
    "words_main": 1251,
+   "in_sitemap": "yes",
+   "duplication_risk": "none found",
+   "orphan_status": "linked"
+  },
+  {
+   "url": "https://www.kezza.co.in/blog/botox-vs-dermal-fillers/",
+   "file": "blog/botox-vs-dermal-fillers/index.html",
+   "category": "Skin",
+   "treatment": "Botox vs dermal fillers",
+   "parent": "",
+   "location": "",
+   "status": "published",
+   "indexable": "yes",
+   "primary_intent": "botox vs dermal fillers differences",
+   "secondary_intents": "how long botox lasts; hyaluronic acid filler risks",
+   "title": "Botox vs Dermal Fillers – Uses, Duration & Risks | Kezza",
+   "title_len": 56,
+   "h1": "Botox vs dermal fillers: What’s the difference?",
+   "meta_description": "Compare what Botox and dermal fillers can change, when results appear, how long they may last and which risks to discuss with a doctor.",
+   "desc_len": 135,
+   "canonical": "https://www.kezza.co.in/blog/botox-vs-dermal-fillers/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "schema": "BlogPosting, BreadcrumbList, FAQPage, MedicalOrganization, WebPage, WebSite",
+   "breadcrumb_visible": "Home > Blog > Botox vs dermal fillers: What’s the difference?",
+   "breadcrumb_schema": "Home > Blog > Botox vs dermal fillers: What’s the difference?",
+   "links_in_contextual": 2,
+   "links_in_nav_footer": 0,
+   "links_out_contextual": 11,
+   "links_out_nav_footer": 44,
+   "words_main": 1109,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -381,9 +411,9 @@
    "schema": "BlogPosting, BreadcrumbList, FAQPage, MedicalOrganization, WebPage, WebSite",
    "breadcrumb_visible": "Home > Blog > Chemical Peels for Pigmentation: Types, Benefits & Results",
    "breadcrumb_schema": "Home > Blog > Chemical Peels for Pigmentation: Types, Benefits & Results",
-   "links_in_contextual": 9,
+   "links_in_contextual": 10,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 12,
+   "links_out_contextual": 13,
    "links_out_nav_footer": 44,
    "words_main": 2257,
    "in_sitemap": "yes",
@@ -473,9 +503,9 @@
    "breadcrumb_schema": "Home > Blog > Hair Transplant Cost in Jaipur: What Determines the Price",
    "links_in_contextual": 13,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 16,
+   "links_out_contextual": 15,
    "links_out_nav_footer": 44,
-   "words_main": 1441,
+   "words_main": 1425,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -651,7 +681,7 @@
    "schema": "BlogPosting, BreadcrumbList, FAQPage, MedicalOrganization, WebPage, WebSite",
    "breadcrumb_visible": "Home > Blog > Hydra Facial Treatment: Steps, Benefits & Suitability",
    "breadcrumb_schema": "Home > Blog > Hydra Facial Treatment: Steps, Benefits & Suitability",
-   "links_in_contextual": 12,
+   "links_in_contextual": 13,
    "links_in_nav_footer": 0,
    "links_out_contextual": 12,
    "links_out_nav_footer": 44,
@@ -681,11 +711,11 @@
    "schema": "Blog, BreadcrumbList, CollectionPage, FAQPage, MedicalOrganization, WebSite",
    "breadcrumb_visible": "Home > Blog",
    "breadcrumb_schema": "Home > Blog",
-   "links_in_contextual": 20,
-   "links_in_nav_footer": 75,
-   "links_out_contextual": 22,
+   "links_in_contextual": 21,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 24,
    "links_out_nav_footer": 43,
-   "words_main": 1227,
+   "words_main": 1302,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -715,7 +745,7 @@
    "links_in_nav_footer": 0,
    "links_out_contextual": 13,
    "links_out_nav_footer": 44,
-   "words_main": 1132,
+   "words_main": 1137,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -773,7 +803,7 @@
    "breadcrumb_schema": "Home > Blog > Lip Blush Treatment: Procedure, Healing & Results",
    "links_in_contextual": 3,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 15,
+   "links_out_contextual": 14,
    "links_out_nav_footer": 44,
    "words_main": 1280,
    "in_sitemap": "yes",
@@ -801,14 +831,14 @@
    "schema": "BlogPosting, BreadcrumbList, FAQPage, MedicalOrganization, WebPage, WebSite",
    "breadcrumb_visible": "Home > Blog > Meet Dr. Dhiral Vijayvargiya",
    "breadcrumb_schema": "Home > Blog > Meet Dr. Dhiral Vijayvargiya",
-   "links_in_contextual": 0,
+   "links_in_contextual": 2,
    "links_in_nav_footer": 0,
    "links_out_contextual": 12,
-   "links_out_nav_footer": 48,
+   "links_out_nav_footer": 44,
    "words_main": 2029,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
-   "orphan_status": "orphan"
+   "orphan_status": "linked"
   },
   {
    "url": "https://www.kezza.co.in/blog/microblading-vs-powder-brows/",
@@ -833,7 +863,7 @@
    "breadcrumb_schema": "Home > Blog > Microblading vs Powder Brows: Technique & Skin Type",
    "links_in_contextual": 3,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 14,
+   "links_out_contextual": 13,
    "links_out_nav_footer": 44,
    "words_main": 1340,
    "in_sitemap": "yes",
@@ -865,7 +895,7 @@
    "links_in_nav_footer": 0,
    "links_out_contextual": 17,
    "links_out_nav_footer": 44,
-   "words_main": 1552,
+   "words_main": 1538,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -923,8 +953,8 @@
    "breadcrumb_schema": "Home > Blog > Semaglutide for Weight Loss: How It Works, Side Effects and Who It Suits",
    "links_in_contextual": 0,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 11,
-   "links_out_nav_footer": 51,
+   "links_out_contextual": 10,
+   "links_out_nav_footer": 44,
    "words_main": 2932,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -941,8 +971,8 @@
    "indexable": "yes",
    "primary_intent": "can laser remove white hair",
    "secondary_intents": "white hair reduction options",
-   "title": "Why Laser Can't Remove White Hair, and What Does | Kezza",
-   "title_len": 56,
+   "title": "Why Laser Can't Remove White Hair | What Works | Kezza",
+   "title_len": 54,
    "h1": "Why Laser Can't Remove White Hair, and What Does",
    "meta_description": "Laser hair reduction needs pigment to work, so white and grey hairs don't respond. How electrolysis treats them one follicle at a time, and what to expect.",
    "desc_len": 155,
@@ -971,21 +1001,21 @@
    "indexable": "yes",
    "primary_intent": "",
    "secondary_intents": "",
-   "title": "Book Doctor Consultation with Real Slots | Kezza Clinic",
-   "title_len": 55,
+   "title": "Request a Clinic Consultation | Kezza Healthcare",
+   "title_len": 48,
    "h1": "Book Real Consultation Slots",
-   "meta_description": "Select your clinic, pick real date and time slots from our doctors' calendars, and confirm your appointment instantly. Free consultation.",
-   "desc_len": 137,
+   "meta_description": "Request a consultation at Kezza in Jaipur, Sikar or Ajmer. Choose a date and time, then share your contact details for availability confirmation.",
+   "desc_len": 145,
    "canonical": "https://www.kezza.co.in/book-appointment.html",
    "robots": "index, follow (default)",
    "schema": "BreadcrumbList, MedicalOrganization, WebPage, WebSite",
    "breadcrumb_visible": "Home > Book Appointment",
    "breadcrumb_schema": "Home > Book Appointment",
-   "links_in_contextual": 2,
+   "links_in_contextual": 1,
    "links_in_nav_footer": 4,
    "links_out_contextual": 7,
-   "links_out_nav_footer": 5,
-   "words_main": 174,
+   "links_out_nav_footer": 44,
+   "words_main": 181,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -1013,8 +1043,8 @@
    "breadcrumb_schema": "Home > Skin Services > Botox & Dermal Fillers",
    "links_in_contextual": 0,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 11,
-   "links_out_nav_footer": 51,
+   "links_out_contextual": 10,
+   "links_out_nav_footer": 44,
    "words_main": 2454,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -1041,7 +1071,7 @@
    "schema": "",
    "breadcrumb_visible": "",
    "breadcrumb_schema": "",
-   "links_in_contextual": 2,
+   "links_in_contextual": 0,
    "links_in_nav_footer": 0,
    "links_out_contextual": 1,
    "links_out_nav_footer": 0,
@@ -1071,14 +1101,14 @@
    "schema": "BreadcrumbList, MedicalClinic, MedicalOrganization, WebPage, WebSite",
    "breadcrumb_visible": "Home > Clinic Franchise",
    "breadcrumb_schema": "Home > Clinic Franchise",
-   "links_in_contextual": 0,
-   "links_in_nav_footer": 75,
+   "links_in_contextual": 2,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 7,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 43,
    "words_main": 776,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
-   "orphan_status": "weak"
+   "orphan_status": "linked"
   },
   {
    "url": "https://www.kezza.co.in/chemical-peel/",
@@ -1101,10 +1131,10 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, MedicalProcedure, MedicalWebPage, Person, WebSite",
    "breadcrumb_visible": "Home > Skin Services > Chemical Peel",
    "breadcrumb_schema": "Home > Skin Services > Chemical Peel",
-   "links_in_contextual": 9,
-   "links_in_nav_footer": 75,
-   "links_out_contextual": 12,
-   "links_out_nav_footer": 50,
+   "links_in_contextual": 11,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 11,
+   "links_out_nav_footer": 43,
    "words_main": 1900,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -1134,8 +1164,8 @@
    "links_in_contextual": 0,
    "links_in_nav_footer": 0,
    "links_out_contextual": 12,
-   "links_out_nav_footer": 51,
-   "words_main": 430,
+   "links_out_nav_footer": 44,
+   "words_main": 417,
    "in_sitemap": "no",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -1161,7 +1191,7 @@
    "schema": "",
    "breadcrumb_visible": "",
    "breadcrumb_schema": "",
-   "links_in_contextual": 7,
+   "links_in_contextual": 0,
    "links_in_nav_footer": 0,
    "links_out_contextual": 1,
    "links_out_nav_footer": 0,
@@ -1191,10 +1221,10 @@
    "schema": "BreadcrumbList, ContactPage, FAQPage, MedicalClinic, MedicalOrganization, WebSite",
    "breadcrumb_visible": "Home > Contact Us",
    "breadcrumb_schema": "Home > Contact Us",
-   "links_in_contextual": 54,
-   "links_in_nav_footer": 79,
+   "links_in_contextual": 55,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 9,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 43,
    "words_main": 586,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -1222,10 +1252,10 @@
    "breadcrumb_visible": "Home > Cosmetic Surgery",
    "breadcrumb_schema": "Home > Cosmetic Surgery",
    "links_in_contextual": 6,
-   "links_in_nav_footer": 76,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 16,
-   "links_out_nav_footer": 50,
-   "words_main": 1264,
+   "links_out_nav_footer": 43,
+   "words_main": 1282,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -1254,8 +1284,8 @@
    "links_in_contextual": 1,
    "links_in_nav_footer": 8,
    "links_out_contextual": 7,
-   "links_out_nav_footer": 5,
-   "words_main": 276,
+   "links_out_nav_footer": 44,
+   "words_main": 287,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -1281,10 +1311,10 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, MedicalProcedure, MedicalWebPage, WebSite",
    "breadcrumb_visible": "Home > Weight Management > Cryolipolysis (Fat Freezing)",
    "breadcrumb_schema": "Home > Weight Management > Cryolipolysis (Fat Freezing)",
-   "links_in_contextual": 1,
+   "links_in_contextual": 0,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 7,
-   "links_out_nav_footer": 51,
+   "links_out_contextual": 6,
+   "links_out_nav_footer": 44,
    "words_main": 1845,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -1313,8 +1343,8 @@
    "breadcrumb_schema": "Home > Skin Services > Dark Circles Treatment",
    "links_in_contextual": 0,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 10,
-   "links_out_nav_footer": 51,
+   "links_out_contextual": 9,
+   "links_out_nav_footer": 44,
    "words_main": 2004,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -1342,9 +1372,9 @@
    "breadcrumb_visible": "Home > Skin Services > Dark Circles Treatment",
    "breadcrumb_schema": "Home > Skin Services > Dark Circles Treatment",
    "links_in_contextual": 2,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 4,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 43,
    "words_main": 1330,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -1371,11 +1401,11 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, MedicalProcedure, MedicalWebPage, Person, WebSite",
    "breadcrumb_visible": "Home > Skin Services > Botox & Dermal Fillers",
    "breadcrumb_schema": "Home > Skin Services > Botox & Dermal Fillers",
-   "links_in_contextual": 8,
-   "links_in_nav_footer": 75,
-   "links_out_contextual": 16,
-   "links_out_nav_footer": 50,
-   "words_main": 2676,
+   "links_in_contextual": 9,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 15,
+   "links_out_nav_footer": 43,
+   "words_main": 2683,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -1404,8 +1434,8 @@
    "links_in_contextual": 1,
    "links_in_nav_footer": 4,
    "links_out_contextual": 8,
-   "links_out_nav_footer": 5,
-   "words_main": 278,
+   "links_out_nav_footer": 44,
+   "words_main": 298,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -1431,10 +1461,10 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, Person, ProfilePage, WebSite",
    "breadcrumb_visible": "Home > About Us > Dr. Aliza Rizvi",
    "breadcrumb_schema": "Home > About Us > Dr. Aliza Rizvi",
-   "links_in_contextual": 2,
+   "links_in_contextual": 3,
    "links_in_nav_footer": 0,
    "links_out_contextual": 8,
-   "links_out_nav_footer": 51,
+   "links_out_nav_footer": 44,
    "words_main": 489,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -1523,9 +1553,9 @@
    "breadcrumb_schema": "Home > About Us > Dr. Dhiral Vijayvargiya",
    "links_in_contextual": 3,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 8,
-   "links_out_nav_footer": 51,
-   "words_main": 551,
+   "links_out_contextual": 9,
+   "links_out_nav_footer": 44,
+   "words_main": 579,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -1541,8 +1571,8 @@
    "indexable": "yes",
    "primary_intent": "",
    "secondary_intents": "",
-   "title": "Dr. Harshit Sharma – Hair Transplant & Facial Surgeon, Jaipur",
-   "title_len": 61,
+   "title": "Dr. Harshit Sharma – Hair Transplant Surgeon, Jaipur",
+   "title_len": 52,
    "h1": "Dr. Harshit Sharma",
    "meta_description": "Dr. Harshit Sharma (BDS 2021, MDS 2026, ATLS-ACS 2025), OMFS surgeon at Kezza: hair transplant, lobuloplasty, blepharoplasty, Botox, trauma & scar revision.",
    "desc_len": 156,
@@ -1553,8 +1583,8 @@
    "breadcrumb_schema": "Home > About Us > Dr. Harshit Sharma",
    "links_in_contextual": 10,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 15,
-   "links_out_nav_footer": 51,
+   "links_out_contextual": 14,
+   "links_out_nav_footer": 44,
    "words_main": 946,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -1584,7 +1614,7 @@
    "links_in_contextual": 3,
    "links_in_nav_footer": 0,
    "links_out_contextual": 7,
-   "links_out_nav_footer": 51,
+   "links_out_nav_footer": 44,
    "words_main": 638,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -1604,8 +1634,8 @@
    "title": "Dr. Nakul Somani – Plastic Surgeon in Jaipur | Kezza",
    "title_len": 52,
    "h1": "Dr. Nakul Somani",
-   "meta_description": "Dr. Nakul Somani, aesthetic & reconstructive plastic surgeon (Sir Ganga Ram Hospital, Delhi; fellowship Cocoona, Dubai), visiting consultant at Kezza Jaipur.",
-   "desc_len": 157,
+   "meta_description": "Dr. Nakul Somani, aesthetic & reconstructive plastic surgeon (Sir Ganga Ram Hospital; Cocoona Dubai fellowship), visiting consultant at Kezza Jaipur.",
+   "desc_len": 149,
    "canonical": "https://www.kezza.co.in/doctors/dr-nakul-somani/",
    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, Person, ProfilePage, WebSite",
@@ -1614,7 +1644,7 @@
    "links_in_contextual": 3,
    "links_in_nav_footer": 0,
    "links_out_contextual": 7,
-   "links_out_nav_footer": 51,
+   "links_out_nav_footer": 44,
    "words_main": 596,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -1631,8 +1661,8 @@
    "indexable": "yes",
    "primary_intent": "",
    "secondary_intents": "",
-   "title": "Dr. Neelam Choudhary – Facial Aesthetics & Cosmetology, Jaipur & Sikar",
-   "title_len": 70,
+   "title": "Dr. Neelam Choudhary – Facial Aesthetics, Jaipur & Sikar",
+   "title_len": 56,
    "h1": "Dr. Neelam Choudhary",
    "meta_description": "Dr. Neelam Choudhary (BDS, PGD Facial Aesthetics) consults at Kezza Jaipur and Sikar for laser therapies, peels, microneedling and facial aesthetics.",
    "desc_len": 149,
@@ -1644,7 +1674,7 @@
    "links_in_contextual": 9,
    "links_in_nav_footer": 0,
    "links_out_contextual": 14,
-   "links_out_nav_footer": 51,
+   "links_out_nav_footer": 44,
    "words_main": 783,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -1674,7 +1704,7 @@
    "links_in_contextual": 1,
    "links_in_nav_footer": 0,
    "links_out_contextual": 5,
-   "links_out_nav_footer": 51,
+   "links_out_nav_footer": 44,
    "words_main": 539,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -1703,8 +1733,8 @@
    "breadcrumb_schema": "Home > About Us > Krishna Choudhary",
    "links_in_contextual": 3,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 9,
-   "links_out_nav_footer": 51,
+   "links_out_contextual": 8,
+   "links_out_nav_footer": 44,
    "words_main": 624,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -1762,10 +1792,10 @@
    "breadcrumb_visible": "Home > Hair Services > Electrolysis",
    "breadcrumb_schema": "Home > Hair Services > Electrolysis",
    "links_in_contextual": 6,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 5,
-   "links_out_nav_footer": 50,
-   "words_main": 1708,
+   "links_out_nav_footer": 43,
+   "words_main": 1722,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -1774,29 +1804,29 @@
    "url": "https://www.kezza.co.in/face-scanner.html",
    "file": "face-scanner.html",
    "category": "",
-   "treatment": "AI Skin & Hair Scanner",
+   "treatment": "AI Face & Scalp Scanner",
    "parent": "",
    "location": "",
-   "status": "published",
-   "indexable": "yes",
-   "primary_intent": "free ai skin analysis",
-   "secondary_intents": "ai hair analysis; online skin test",
-   "title": "Free AI Skin & Hair Scanner | Kezza Clinic",
-   "title_len": 42,
-   "h1": "AI Skin & Hair Assessment",
-   "meta_description": "Free AI face and scalp check from Kezza Clinic. Answer 9 quick steps, get a preliminary assessment and be matched with the right specialist.",
-   "desc_len": 140,
+   "status": "noindex",
+   "indexable": "no",
+   "primary_intent": "ai face and scalp scanner",
+   "secondary_intents": "",
+   "title": "AI Face & Scalp Scanner | Kezza Clinic",
+   "title_len": 38,
+   "h1": "AI Face & Scalp Scanner",
+   "meta_description": "Free AI face and scalp scanner at Kezza Hair & Skin Clinic. Capture or upload a photo, complete your 9-step assessment, and book with our specialist team.",
+   "desc_len": 154,
    "canonical": "https://www.kezza.co.in/face-scanner.html",
-   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-   "schema": "BreadcrumbList, MedicalOrganization, Service, WebPage, WebSite",
-   "breadcrumb_visible": "Home > AI Scanner",
-   "breadcrumb_schema": "Home > AI Scanner",
-   "links_in_contextual": 84,
-   "links_in_nav_footer": 75,
+   "robots": "noindex, follow",
+   "schema": "BreadcrumbList, MedicalOrganization, WebPage, WebSite",
+   "breadcrumb_visible": "Home > Home > AI Face & Scalp Scanner",
+   "breadcrumb_schema": "Home > AI Face & Scalp Scanner",
+   "links_in_contextual": 85,
+   "links_in_nav_footer": 85,
    "links_out_contextual": 2,
-   "links_out_nav_footer": 50,
-   "words_main": 644,
-   "in_sitemap": "yes",
+   "links_out_nav_footer": 43,
+   "words_main": 656,
+   "in_sitemap": "no",
    "duplication_risk": "none found",
    "orphan_status": "linked"
   },
@@ -1824,7 +1854,7 @@
    "links_in_contextual": 0,
    "links_in_nav_footer": 0,
    "links_out_contextual": 12,
-   "links_out_nav_footer": 51,
+   "links_out_nav_footer": 44,
    "words_main": 1743,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -1852,9 +1882,9 @@
    "breadcrumb_visible": "Home > Hair Services > GFC Hair Treatment",
    "breadcrumb_schema": "Home > Hair Services > GFC Hair Treatment",
    "links_in_contextual": 7,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 14,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 43,
    "words_main": 2009,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -1881,7 +1911,7 @@
    "schema": "",
    "breadcrumb_visible": "",
    "breadcrumb_schema": "",
-   "links_in_contextual": 1,
+   "links_in_contextual": 0,
    "links_in_nav_footer": 0,
    "links_out_contextual": 1,
    "links_out_nav_footer": 0,
@@ -1914,7 +1944,7 @@
    "links_in_contextual": 5,
    "links_in_nav_footer": 0,
    "links_out_contextual": 17,
-   "links_out_nav_footer": 51,
+   "links_out_nav_footer": 44,
    "words_main": 1471,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -1972,9 +2002,9 @@
    "breadcrumb_visible": "Home > Hair Services > Hair Loss Treatment & Restoration",
    "breadcrumb_schema": "Home > Hair Services > Hair Loss Treatment & Restoration",
    "links_in_contextual": 17,
-   "links_in_nav_footer": 75,
-   "links_out_contextual": 8,
-   "links_out_nav_footer": 50,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 9,
+   "links_out_nav_footer": 43,
    "words_main": 1137,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -2002,10 +2032,10 @@
    "breadcrumb_visible": "Home > Hair Services",
    "breadcrumb_schema": "Home > Hair Services",
    "links_in_contextual": 19,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 14,
-   "links_out_nav_footer": 50,
-   "words_main": 2093,
+   "links_out_nav_footer": 43,
+   "words_main": 2099,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -2032,7 +2062,7 @@
    "breadcrumb_visible": "Home > Hair Services > Hair Transplant > Beard Transplant",
    "breadcrumb_schema": "Home > Hair Services > Hair Transplant > Beard Transplant",
    "links_in_contextual": 8,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 14,
    "links_out_nav_footer": 43,
    "words_main": 1888,
@@ -2062,8 +2092,8 @@
    "breadcrumb_visible": "Home > Hair Services > Hair Transplant > DHI Hair Transplant",
    "breadcrumb_schema": "Home > Hair Services > Hair Transplant > DHI Hair Transplant",
    "links_in_contextual": 11,
-   "links_in_nav_footer": 75,
-   "links_out_contextual": 15,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 14,
    "links_out_nav_footer": 43,
    "words_main": 1755,
    "in_sitemap": "yes",
@@ -2092,7 +2122,7 @@
    "breadcrumb_visible": "Home > Hair Services > Hair Transplant > Eyebrow Transplant",
    "breadcrumb_schema": "Home > Hair Services > Hair Transplant > Eyebrow Transplant",
    "links_in_contextual": 8,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 13,
    "links_out_nav_footer": 43,
    "words_main": 1697,
@@ -2122,7 +2152,7 @@
    "breadcrumb_visible": "Home > Hair Services > Hair Transplant > FUE Hair Transplant",
    "breadcrumb_schema": "Home > Hair Services > Hair Transplant > FUE Hair Transplant",
    "links_in_contextual": 18,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 17,
    "links_out_nav_footer": 43,
    "words_main": 2117,
@@ -2141,21 +2171,21 @@
    "indexable": "yes",
    "primary_intent": "hair transplant in jaipur",
    "secondary_intents": "hair transplant clinic jaipur; hair transplant results timeline; fue vs fut vs dhi",
-   "title": "Hair Transplant in Jaipur | Kezza Hair & Skin Clinic",
-   "title_len": 52,
+   "title": "Hair Transplant in Jaipur – FUE, DHI & Cost | Kezza",
+   "title_len": 51,
    "h1": "Hair Transplant in Jaipur | Follicular Restoration",
-   "meta_description": "Doctor-led FUE, FUT and DHI hair transplant in Jaipur, Sikar and Ajmer, with sterile suites and natural hairline design. Book a consultation.",
-   "desc_len": 141,
+   "meta_description": "Explore FUE and DHI hair transplants at Kezza Clinic in Jaipur. Learn how graft count affects cost, compare approaches and book a consultation.",
+   "desc_len": 143,
    "canonical": "https://www.kezza.co.in/hair-transplant/",
    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, MedicalProcedure, MedicalWebPage, WebSite",
    "breadcrumb_visible": "Home > Hair Services > Hair Transplant",
    "breadcrumb_schema": "Home > Hair Services > Hair Transplant",
    "links_in_contextual": 26,
-   "links_in_nav_footer": 76,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 25,
-   "links_out_nav_footer": 50,
-   "words_main": 1469,
+   "links_out_nav_footer": 43,
+   "words_main": 1512,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -2184,8 +2214,8 @@
    "links_in_contextual": 4,
    "links_in_nav_footer": 0,
    "links_out_contextual": 13,
-   "links_out_nav_footer": 51,
-   "words_main": 1385,
+   "links_out_nav_footer": 44,
+   "words_main": 1388,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -2242,10 +2272,10 @@
    "breadcrumb_visible": "Home > Hair Services > Hair Wig & Replacement",
    "breadcrumb_schema": "Home > Hair Services > Hair Wig & Replacement",
    "links_in_contextual": 2,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 5,
-   "links_out_nav_footer": 50,
-   "words_main": 1581,
+   "links_out_nav_footer": 43,
+   "words_main": 1595,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -2273,9 +2303,9 @@
    "breadcrumb_schema": "होम > हेयर सर्विसेज़ > हेयर ट्रांसप्लांट",
    "links_in_contextual": 1,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 18,
+   "links_out_contextual": 17,
    "links_out_nav_footer": 44,
-   "words_main": 1852,
+   "words_main": 1902,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -2331,10 +2361,10 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, MedicalProcedure, MedicalWebPage, WebSite",
    "breadcrumb_visible": "Home > Weight Management > HIFU Body Sculpting",
    "breadcrumb_schema": "Home > Weight Management > HIFU Body Sculpting",
-   "links_in_contextual": 2,
+   "links_in_contextual": 0,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 9,
-   "links_out_nav_footer": 51,
+   "links_out_contextual": 7,
+   "links_out_nav_footer": 44,
    "words_main": 1593,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -2361,10 +2391,10 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, MedicalProcedure, MedicalWebPage, WebSite",
    "breadcrumb_visible": "Home > Skin Services > Hydra Facial",
    "breadcrumb_schema": "Home > Skin Services > Hydra Facial",
-   "links_in_contextual": 8,
-   "links_in_nav_footer": 47,
-   "links_out_contextual": 13,
-   "links_out_nav_footer": 50,
+   "links_in_contextual": 0,
+   "links_in_nav_footer": 0,
+   "links_out_contextual": 12,
+   "links_out_nav_footer": 44,
    "words_main": 1886,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -2393,9 +2423,9 @@
    "breadcrumb_schema": "",
    "links_in_contextual": 84,
    "links_in_nav_footer": 84,
-   "links_out_contextual": 29,
-   "links_out_nav_footer": 50,
-   "words_main": 1704,
+   "links_out_contextual": 24,
+   "links_out_nav_footer": 43,
+   "words_main": 1699,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -2422,9 +2452,9 @@
    "breadcrumb_visible": "Home > Skin Services > Laser Hair Removal > Full Body Laser Hair Removal",
    "breadcrumb_schema": "Home > Skin Services > Laser Hair Removal > Full Body Laser Hair Removal",
    "links_in_contextual": 2,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 13,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 43,
    "words_main": 2008,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -2452,7 +2482,7 @@
    "breadcrumb_visible": "Home > Skin Services > Laser Hair Removal",
    "breadcrumb_schema": "Home > Skin Services > Laser Hair Removal",
    "links_in_contextual": 12,
-   "links_in_nav_footer": 76,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 10,
    "links_out_nav_footer": 43,
    "words_main": 1854,
@@ -2481,10 +2511,10 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, Service, WebPage, WebSite",
    "breadcrumb_visible": "Home > Permanent Makeup > Lip Blush & Lip Neutralization",
    "breadcrumb_schema": "Home > Permanent Makeup > Lip Blush & Lip Neutralization",
-   "links_in_contextual": 2,
-   "links_in_nav_footer": 46,
-   "links_out_contextual": 8,
-   "links_out_nav_footer": 50,
+   "links_in_contextual": 0,
+   "links_in_nav_footer": 0,
+   "links_out_contextual": 7,
+   "links_out_nav_footer": 44,
    "words_main": 1664,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -2512,9 +2542,9 @@
    "breadcrumb_visible": "Home > Permanent Makeup > Lip Neutralization",
    "breadcrumb_schema": "Home > Permanent Makeup > Lip Neutralization",
    "links_in_contextual": 2,
-   "links_in_nav_footer": 74,
-   "links_out_contextual": 11,
-   "links_out_nav_footer": 50,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 9,
+   "links_out_nav_footer": 43,
    "words_main": 1867,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -2541,9 +2571,9 @@
    "schema": "BreadcrumbList, FAQPage, MedicalClinic, MedicalOrganization, Person, WebPage, WebSite",
    "breadcrumb_visible": "Home > Our Clinics > Ajmer",
    "breadcrumb_schema": "Home > Our Clinics > Ajmer",
-   "links_in_contextual": 35,
+   "links_in_contextual": 36,
    "links_in_nav_footer": 75,
-   "links_out_contextual": 14,
+   "links_out_contextual": 13,
    "links_out_nav_footer": 43,
    "words_main": 837,
    "in_sitemap": "yes",
@@ -2572,10 +2602,10 @@
    "breadcrumb_visible": "Home > Our Clinics",
    "breadcrumb_schema": "Home > Our Clinics",
    "links_in_contextual": 7,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 7,
    "links_out_nav_footer": 43,
-   "words_main": 652,
+   "words_main": 658,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -2601,11 +2631,11 @@
    "schema": "BreadcrumbList, FAQPage, MedicalClinic, MedicalOrganization, Person, WebPage, WebSite",
    "breadcrumb_visible": "Home > Our Clinics > Jaipur",
    "breadcrumb_schema": "Home > Our Clinics > Jaipur",
-   "links_in_contextual": 55,
+   "links_in_contextual": 56,
    "links_in_nav_footer": 75,
-   "links_out_contextual": 21,
+   "links_out_contextual": 20,
    "links_out_nav_footer": 43,
-   "words_main": 1022,
+   "words_main": 1028,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -2631,9 +2661,9 @@
    "schema": "BreadcrumbList, FAQPage, MedicalClinic, MedicalOrganization, Person, WebPage, WebSite",
    "breadcrumb_visible": "Home > Our Clinics > Sikar",
    "breadcrumb_schema": "Home > Our Clinics > Sikar",
-   "links_in_contextual": 46,
+   "links_in_contextual": 47,
    "links_in_nav_footer": 75,
-   "links_out_contextual": 18,
+   "links_out_contextual": 17,
    "links_out_nav_footer": 43,
    "words_main": 914,
    "in_sitemap": "yes",
@@ -2661,10 +2691,10 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, MedicalProcedure, MedicalWebPage, WebSite",
    "breadcrumb_visible": "Home > Skin Services > Medical Dermatology",
    "breadcrumb_schema": "Home > Skin Services > Medical Dermatology",
-   "links_in_contextual": 2,
-   "links_in_nav_footer": 46,
-   "links_out_contextual": 9,
-   "links_out_nav_footer": 50,
+   "links_in_contextual": 0,
+   "links_in_nav_footer": 0,
+   "links_out_contextual": 8,
+   "links_out_nav_footer": 44,
    "words_main": 2438,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -2692,9 +2722,9 @@
    "breadcrumb_visible": "Home > Skin Services > Medical Peel",
    "breadcrumb_schema": "Home > Skin Services > Medical Peel",
    "links_in_contextual": 6,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 12,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 43,
    "words_main": 2004,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -2721,10 +2751,10 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, Service, WebPage, WebSite",
    "breadcrumb_visible": "Home > Permanent Makeup > Microblading & Eyebrow PMU",
    "breadcrumb_schema": "Home > Permanent Makeup > Microblading & Eyebrow PMU",
-   "links_in_contextual": 4,
-   "links_in_nav_footer": 45,
+   "links_in_contextual": 0,
+   "links_in_nav_footer": 0,
    "links_out_contextual": 8,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 44,
    "words_main": 1859,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -2752,9 +2782,9 @@
    "breadcrumb_visible": "Home > Skin Services > Microneedling",
    "breadcrumb_schema": "Home > Skin Services > Microneedling",
    "links_in_contextual": 5,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 12,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 43,
    "words_main": 1864,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -2774,8 +2804,8 @@
    "title": "Pre-Bridal Aesthetic Packages from ₹9,999 | Kezza",
    "title_len": 49,
    "h1": "Pre-Bridal & Groom Aesthetic Transformations Packages From ₹9,999",
-   "meta_description": "Customized dermatologist-curated pre-bridal and groom glow packages from ₹9,999 at Kezza Clinic. HydraFacial, laser brightening, chemical peels, and lip blush.",
-   "desc_len": 159,
+   "meta_description": "Customized doctor-curated pre-bridal and groom glow packages from ₹9,999 at Kezza Clinic. HydraFacial, laser brightening, chemical peels, and lip blush.",
+   "desc_len": 152,
    "canonical": "https://www.kezza.co.in/offers/bridal-packages/",
    "robots": "index, follow (default)",
    "schema": "BreadcrumbList, MedicalOrganization, WebPage, WebSite",
@@ -2784,8 +2814,8 @@
    "links_in_contextual": 5,
    "links_in_nav_footer": 0,
    "links_out_contextual": 3,
-   "links_out_nav_footer": 6,
-   "words_main": 339,
+   "links_out_nav_footer": 42,
+   "words_main": 335,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -2814,8 +2844,8 @@
    "links_in_contextual": 6,
    "links_in_nav_footer": 0,
    "links_out_contextual": 4,
-   "links_out_nav_footer": 5,
-   "words_main": 315,
+   "links_out_nav_footer": 42,
+   "words_main": 308,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -2834,8 +2864,8 @@
    "title": "Laser Hair Reduction Offer from ₹4,999 | Kezza Clinic",
    "title_len": 53,
    "h1": "Triple Wavelength Laser Hair Reduction Packages From ₹4,999",
-   "meta_description": "US-FDA triple wavelength laser hair reduction from ₹4,999 at Kezza Clinic Jaipur, Sikar & Ajmer. Advanced cooling tip comfort and doctor care.",
-   "desc_len": 142,
+   "meta_description": "Triple wavelength laser hair reduction from ₹4,999 at Kezza Clinic Jaipur, Sikar & Ajmer. Advanced cooling tip comfort and doctor-led care.",
+   "desc_len": 139,
    "canonical": "https://www.kezza.co.in/offers/laser-hair-reduction/",
    "robots": "index, follow (default)",
    "schema": "BreadcrumbList, MedicalOrganization, WebPage, WebSite",
@@ -2844,8 +2874,8 @@
    "links_in_contextual": 5,
    "links_in_nav_footer": 0,
    "links_out_contextual": 3,
-   "links_out_nav_footer": 5,
-   "words_main": 368,
+   "links_out_nav_footer": 42,
+   "words_main": 371,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -2864,8 +2894,8 @@
    "title": "Ultrasonic Rhinoplasty & Nose Reshaping | Kezza",
    "title_len": 47,
    "h1": "Ultrasonic Piezo Rhinoplasty & Nose Reshaping Natural Facial Harmony",
-   "meta_description": "Board-certified cosmetic and ENT surgeons performing ultrasonic piezo rhinoplasty at Kezza Clinic Jaipur. 3D simulation and natural facial harmony.",
-   "desc_len": 147,
+   "meta_description": "Cosmetic plastic and ENT surgeons performing ultrasonic piezo rhinoplasty at Kezza Clinic Jaipur. 3D simulation and natural facial harmony.",
+   "desc_len": 139,
    "canonical": "https://www.kezza.co.in/offers/rhinoplasty/",
    "robots": "index, follow (default)",
    "schema": "BreadcrumbList, MedicalOrganization, WebPage, WebSite",
@@ -2874,8 +2904,8 @@
    "links_in_contextual": 6,
    "links_in_nav_footer": 0,
    "links_out_contextual": 3,
-   "links_out_nav_footer": 5,
-   "words_main": 318,
+   "links_out_nav_footer": 42,
+   "words_main": 313,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -2901,10 +2931,10 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, Service, WebPage, WebSite",
    "breadcrumb_visible": "Home > Permanent Makeup > Permanent Eyeliner",
    "breadcrumb_schema": "Home > Permanent Makeup > Permanent Eyeliner",
-   "links_in_contextual": 1,
-   "links_in_nav_footer": 46,
+   "links_in_contextual": 0,
+   "links_in_nav_footer": 0,
    "links_out_contextual": 7,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 44,
    "words_main": 1585,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -2932,9 +2962,9 @@
    "breadcrumb_visible": "Home > Permanent Makeup",
    "breadcrumb_schema": "Home > Permanent Makeup",
    "links_in_contextual": 10,
-   "links_in_nav_footer": 75,
-   "links_out_contextual": 8,
-   "links_out_nav_footer": 50,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 7,
+   "links_out_nav_footer": 43,
    "words_main": 1830,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -2963,8 +2993,8 @@
    "breadcrumb_schema": "Home > Skin Services > Pigmentation & Melasma Treatment",
    "links_in_contextual": 0,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 11,
-   "links_out_nav_footer": 51,
+   "links_out_contextual": 10,
+   "links_out_nav_footer": 44,
    "words_main": 2430,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -2981,8 +3011,8 @@
    "indexable": "yes",
    "primary_intent": "",
    "secondary_intents": "",
-   "title": "Pigmentation & Melasma Treatment in Jaipur | Kezza Clinic",
-   "title_len": 57,
+   "title": "Pigmentation & Melasma Treatment in Jaipur | Kezza",
+   "title_len": 50,
    "h1": "Pigmentation, Melasma & Skin Tone Brightening",
    "meta_description": "Advanced pigmentation and melasma treatment at Kezza Clinic in Jaipur, Sikar & Ajmer. Q-switched laser toning, chemical peels and doctor-led care.",
    "desc_len": 146,
@@ -2992,10 +3022,10 @@
    "breadcrumb_visible": "Home > Skin Services > Pigmentation & Melasma Treatment",
    "breadcrumb_schema": "Home > Skin Services > Pigmentation & Melasma Treatment",
    "links_in_contextual": 8,
-   "links_in_nav_footer": 75,
-   "links_out_contextual": 10,
-   "links_out_nav_footer": 50,
-   "words_main": 1271,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 11,
+   "links_out_nav_footer": 43,
+   "words_main": 1336,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -3023,8 +3053,8 @@
    "breadcrumb_schema": "Home > Permanent Makeup > PMU Correction",
    "links_in_contextual": 0,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 9,
-   "links_out_nav_footer": 51,
+   "links_out_contextual": 6,
+   "links_out_nav_footer": 44,
    "words_main": 1667,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -3082,10 +3112,10 @@
    "breadcrumb_visible": "Home > Hair Services > PRP Hair Therapy",
    "breadcrumb_schema": "Home > Hair Services > PRP Hair Therapy",
    "links_in_contextual": 22,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 9,
-   "links_out_nav_footer": 50,
-   "words_main": 2204,
+   "links_out_nav_footer": 43,
+   "words_main": 2209,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -3112,9 +3142,9 @@
    "breadcrumb_visible": "Home > Skin Services > Q-Switch Laser",
    "breadcrumb_schema": "Home > Skin Services > Q-Switch Laser",
    "links_in_contextual": 7,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 13,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 43,
    "words_main": 2119,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -3174,7 +3204,7 @@
    "links_in_contextual": 1,
    "links_in_nav_footer": 8,
    "links_out_contextual": 8,
-   "links_out_nav_footer": 5,
+   "links_out_nav_footer": 44,
    "words_main": 88,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -3202,9 +3232,9 @@
    "breadcrumb_visible": "Home > Cosmetic Surgery > Rhinoplasty",
    "breadcrumb_schema": "Home > Cosmetic Surgery > Rhinoplasty",
    "links_in_contextual": 4,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 10,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 43,
    "words_main": 2611,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -3232,9 +3262,9 @@
    "breadcrumb_visible": "Home > Cosmetic Surgery > Scar Revision",
    "breadcrumb_schema": "Home > Cosmetic Surgery > Scar Revision",
    "links_in_contextual": 6,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 10,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 43,
    "words_main": 2039,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -3251,8 +3281,8 @@
    "indexable": "yes",
    "primary_intent": "",
    "secondary_intents": "",
-   "title": "Skin Brightening Treatment in Jaipur | Kezza Clinic",
-   "title_len": 51,
+   "title": "Glutathione & Skin Brightening in Jaipur | Kezza Clinic",
+   "title_len": 55,
    "h1": "Glutathione Treatment in Jaipur",
    "meta_description": "Glutathione treatment in Jaipur & Sikar: ₹4,000 per session, course of 10, with the Kezza clinical skin team. An honest guide to the evidence and safety.",
    "desc_len": 153,
@@ -3260,11 +3290,11 @@
    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, MedicalProcedure, MedicalWebPage, Person, WebSite",
    "breadcrumb_visible": "Home > Skin Services > Glutathione Treatment",
-   "breadcrumb_schema": "Home > Skin Services > Skin Brightening Treatment",
-   "links_in_contextual": 3,
-   "links_in_nav_footer": 75,
-   "links_out_contextual": 12,
-   "links_out_nav_footer": 50,
+   "breadcrumb_schema": "Home > Skin Services > Glutathione Treatment",
+   "links_in_contextual": 4,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 11,
+   "links_out_nav_footer": 43,
    "words_main": 1997,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -3283,7 +3313,7 @@
    "secondary_intents": "",
    "title": "Best Skin Clinic in Jaipur | Laser & Acne - Kezza Clinic",
    "title_len": 56,
-   "h1": "Advanced Skin, Laser & Aesthetic Care in Vaishali Nagar, Jaipur",
+   "h1": "Skin, Laser & Aesthetic Care in Khatipura, Jaipur",
    "meta_description": "Top dermatologist-backed skin clinic in Vaishali Nagar, Jaipur: Laser hair removal, HydraFacial, acne scar revision, and chemical peels. Call 9284517427.",
    "desc_len": 153,
    "canonical": "https://www.kezza.co.in/skin-clinic-in-jaipur/",
@@ -3293,9 +3323,9 @@
    "breadcrumb_schema": "Home > Skin Services > Skin Clinic in Jaipur",
    "links_in_contextual": 4,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 14,
-   "links_out_nav_footer": 51,
-   "words_main": 1104,
+   "links_out_contextual": 13,
+   "links_out_nav_footer": 44,
+   "words_main": 1111,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -3321,11 +3351,11 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, Service, WebPage, WebSite",
    "breadcrumb_visible": "Home > Skin Services > Skin Consultation",
    "breadcrumb_schema": "Home > Skin Services > Skin Consultation",
-   "links_in_contextual": 3,
-   "links_in_nav_footer": 46,
-   "links_out_contextual": 17,
-   "links_out_nav_footer": 50,
-   "words_main": 1921,
+   "links_in_contextual": 0,
+   "links_in_nav_footer": 0,
+   "links_out_contextual": 15,
+   "links_out_nav_footer": 44,
+   "words_main": 1892,
    "in_sitemap": "no",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -3351,11 +3381,11 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, MedicalWebPage, WebSite",
    "breadcrumb_visible": "Home > Skin Services",
    "breadcrumb_schema": "Home > Skin Services",
-   "links_in_contextual": 28,
-   "links_in_nav_footer": 76,
-   "links_out_contextual": 26,
-   "links_out_nav_footer": 50,
-   "words_main": 1907,
+   "links_in_contextual": 30,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 23,
+   "links_out_nav_footer": 43,
+   "words_main": 1898,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -3383,8 +3413,8 @@
    "breadcrumb_schema": "Home > Skin Services > Stretch Marks Treatment",
    "links_in_contextual": 0,
    "links_in_nav_footer": 0,
-   "links_out_contextual": 9,
-   "links_out_nav_footer": 51,
+   "links_out_contextual": 8,
+   "links_out_nav_footer": 44,
    "words_main": 2179,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -3404,17 +3434,17 @@
    "title": "Stretch Marks Treatment in Jaipur | Kezza Clinic",
    "title_len": 48,
    "h1": "Stretch Marks Treatment in Jaipur",
-   "meta_description": "Customized stretch marks treatment in Jaipur, Sikar & Ajmer: Fractional CO2 laser, Microneedling RF (MNRF) & PRP for red or white marks. Doctor-led care.",
-   "desc_len": 153,
+   "meta_description": "Stretch marks treatment in Jaipur, Sikar & Ajmer: Fractional CO2 laser, Microneedling RF (MNRF) & PRP for red or white marks. Doctor-led care.",
+   "desc_len": 142,
    "canonical": "https://www.kezza.co.in/stretch-marks/",
    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, MedicalProcedure, MedicalWebPage, WebSite",
    "breadcrumb_visible": "Home > Skin Services > Stretch Marks Treatment",
    "breadcrumb_schema": "Home > Skin Services > Stretch Marks Treatment",
    "links_in_contextual": 2,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 4,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 43,
    "words_main": 1511,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -3441,11 +3471,11 @@
    "schema": "BreadcrumbList, MedicalOrganization, WebPage, WebSite",
    "breadcrumb_visible": "Home > Terms & Conditions",
    "breadcrumb_schema": "Home > Terms & Conditions",
-   "links_in_contextual": 23,
+   "links_in_contextual": 26,
    "links_in_nav_footer": 75,
    "links_out_contextual": 3,
-   "links_out_nav_footer": 50,
-   "words_main": 922,
+   "links_out_nav_footer": 43,
+   "words_main": 1088,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
    "orphan_status": "linked"
@@ -3501,10 +3531,10 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, MedicalWebPage, WebSite",
    "breadcrumb_visible": "Home > Weight Management & Body Sculpting",
    "breadcrumb_schema": "Home > Weight Management & Body Sculpting",
-   "links_in_contextual": 5,
-   "links_in_nav_footer": 75,
-   "links_out_contextual": 11,
-   "links_out_nav_footer": 50,
+   "links_in_contextual": 6,
+   "links_in_nav_footer": 84,
+   "links_out_contextual": 8,
+   "links_out_nav_footer": 43,
    "words_main": 1079,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -3531,10 +3561,10 @@
    "schema": "BreadcrumbList, FAQPage, MedicalOrganization, MedicalTherapy, MedicalWebPage, WebSite",
    "breadcrumb_visible": "Home > Weight Management > Medical Weight Management",
    "breadcrumb_schema": "Home > Weight Management > Medical Weight Management",
-   "links_in_contextual": 2,
-   "links_in_nav_footer": 45,
-   "links_out_contextual": 8,
-   "links_out_nav_footer": 50,
+   "links_in_contextual": 0,
+   "links_in_nav_footer": 0,
+   "links_out_contextual": 6,
+   "links_out_nav_footer": 44,
    "words_main": 1559,
    "in_sitemap": "no",
    "duplication_risk": "none found",
@@ -3592,9 +3622,9 @@
    "breadcrumb_visible": "Home > Hair Services > White & Grey Hair Removal",
    "breadcrumb_schema": "Home > Hair Services > White & Grey Hair Removal",
    "links_in_contextual": 8,
-   "links_in_nav_footer": 75,
+   "links_in_nav_footer": 84,
    "links_out_contextual": 5,
-   "links_out_nav_footer": 50,
+   "links_out_nav_footer": 43,
    "words_main": 1633,
    "in_sitemap": "yes",
    "duplication_risk": "none found",
@@ -3603,2001 +3633,6 @@
  ],
  "issues": [
   {
-   "severity": "claim",
-   "page": "prp-therapy/index.html",
-   "message": "painless (needs qualifying): \"…inic. The technology used is top-notch, virtually painless, and results after 4 sessions have been…\""
-  },
-  {
-   "severity": "warning",
-   "page": "skin-brightening/index.html",
-   "message": "visible breadcrumb ['Home', 'Skin Services', 'Glutathione Treatment'] differs from schema ['Home', 'Skin Services', 'Skin Brightening Treatment']"
-  },
-  {
-   "severity": "critical",
-   "page": "about/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "about/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "about/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "about/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "about/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "about/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "about/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne-scar/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne-scar/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne-scar/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne-scar/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne-scar/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne-scar/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne-scar/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne-scar/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "acne/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "blepharoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "blepharoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "blepharoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "blepharoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "blepharoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "blepharoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "blepharoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "blog/body-sculpting-vs-weight-loss/index.html",
-   "message": "links to a page that is not published (noindex): /contact.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "blog/hair-transplant-cost-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /contact.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "blog/lip-blush-treatment-guide/index.html",
-   "message": "links to a page that is not published (noindex): /branches.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "blog/lip-blush-treatment-guide/index.html",
-   "message": "links to a page that is not published (noindex): /contact.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "blog/meet-dr-dhiral-vijayvargiya-kezza-ajmer/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "blog/meet-dr-dhiral-vijayvargiya-kezza-ajmer/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "blog/meet-dr-dhiral-vijayvargiya-kezza-ajmer/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "blog/meet-dr-dhiral-vijayvargiya-kezza-ajmer/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "blog/meet-dr-dhiral-vijayvargiya-kezza-ajmer/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "blog/microblading-vs-powder-brows/index.html",
-   "message": "links to a page that is not published (noindex): /contact.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "branches/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "branches/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "branches/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "branches/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "branches/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "branches/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "branches/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "chemical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "chemical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "chemical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "chemical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "chemical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "chemical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "chemical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "chemical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "chemical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "contact/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "contact/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "contact/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "contact/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "contact/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "contact/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "contact/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "cosmetic-surgery/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "cosmetic-surgery/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "cosmetic-surgery/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "cosmetic-surgery/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "cosmetic-surgery/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "cosmetic-surgery/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "cosmetic-surgery/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dark-circles/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dark-circles/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dark-circles/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dark-circles/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dark-circles/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dark-circles/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dark-circles/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dermal-fillers/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dermal-fillers/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dermal-fillers/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dermal-fillers/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dermal-fillers/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dermal-fillers/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dermal-fillers/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "dermal-fillers/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "dermal-fillers/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-aliza-rizvi/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-aliza-rizvi/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-aliza-rizvi/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-aliza-rizvi/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-aliza-rizvi/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-aliza-rizvi/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-aliza-rizvi/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-aliza-rizvi/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-aliza-rizvi/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-aliza-rizvi/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-dhiral-vijayvargiya/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-dhiral-vijayvargiya/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-dhiral-vijayvargiya/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-dhiral-vijayvargiya/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-dhiral-vijayvargiya/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-dhiral-vijayvargiya/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-dhiral-vijayvargiya/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-dhiral-vijayvargiya/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-dhiral-vijayvargiya/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-dhiral-vijayvargiya/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-harshit-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-harshit-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-harshit-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-harshit-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-harshit-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-harshit-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-harshit-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-harshit-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-harshit-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-harshit-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-harshit-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-mandhata-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-mandhata-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-mandhata-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-mandhata-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-mandhata-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-mandhata-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-mandhata-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-mandhata-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-mandhata-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-mandhata-sharma/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-nakul-somani/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-nakul-somani/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-nakul-somani/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-nakul-somani/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-nakul-somani/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-nakul-somani/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-nakul-somani/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-nakul-somani/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-nakul-somani/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-nakul-somani/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /glutathione-treatment/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /glutathione-treatment/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-neelam-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-youvraj-singh/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-youvraj-singh/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-youvraj-singh/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-youvraj-singh/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-youvraj-singh/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-youvraj-singh/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-youvraj-singh/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-youvraj-singh/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-youvraj-singh/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/dr-youvraj-singh/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/krishna-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/krishna-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/krishna-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/krishna-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/krishna-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/krishna-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/krishna-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/krishna-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/krishna-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/krishna-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/krishna-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "doctors/krishna-choudhary/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "electrolysis/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "electrolysis/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "electrolysis/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "electrolysis/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "electrolysis/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "electrolysis/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "electrolysis/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "face-scanner.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "face-scanner.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "face-scanner.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "face-scanner.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "face-scanner.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "face-scanner.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "face-scanner.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "gfc/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "gfc/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "gfc/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "gfc/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "gfc/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "gfc/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "gfc/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-and-skin-clinic-sikar/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-and-skin-clinic-sikar/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-and-skin-clinic-sikar/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-and-skin-clinic-sikar/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-and-skin-clinic-sikar/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-and-skin-clinic-sikar/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-and-skin-clinic-sikar/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-and-skin-clinic-sikar/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-loss-consultation/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-loss-consultation/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-loss-consultation/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-loss-consultation/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-loss-consultation/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-loss-consultation/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-loss-consultation/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-services.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-services.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-services.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-services.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-services.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-services.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-services.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-transplant/dhi/index.html",
-   "message": "links to a page that is not published (noindex): /about.html#doctors (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-transplant/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-transplant/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-transplant/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-transplant/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-transplant/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-transplant/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-transplant/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-treatment-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-treatment-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-treatment-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-treatment-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-treatment-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-treatment-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-treatment-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-wig/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-wig/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-wig/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-wig/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-wig/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-wig/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hair-wig/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "hi/hair-transplant/index.html",
-   "message": "links to a page that is not published (noindex): /about.html#doctors (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "index.html",
-   "message": "links to a page that is not published (noindex): hydra-facial/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "index.html",
-   "message": "links to a page that is not published (noindex): hifu-body-sculpting/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "index.html",
-   "message": "links to a page that is not published (noindex): microblading/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "index.html",
-   "message": "links to a page that is not published (noindex): lip-blush/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "index.html",
-   "message": "links to a page that is not published (noindex): permanent-eyeliner/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "laser-hair-removal/full-body/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "laser-hair-removal/full-body/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "laser-hair-removal/full-body/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "laser-hair-removal/full-body/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "laser-hair-removal/full-body/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "laser-hair-removal/full-body/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "laser-hair-removal/full-body/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "lip-neutralization/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "lip-neutralization/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "lip-neutralization/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "lip-neutralization/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "lip-neutralization/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "lip-neutralization/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "lip-neutralization/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "lip-neutralization/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "lip-neutralization/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "locations/ajmer/index.html",
-   "message": "links to a page that is not published (noindex): /contact.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "locations/ajmer/index.html",
-   "message": "links to a page that is not published (noindex): /contact.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "locations/ajmer/index.html",
-   "message": "links to a page that is not published (noindex): /contact.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "locations/index.html",
-   "message": "links to a page that is not published (noindex): /branches.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "locations/jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /contact.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "locations/jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /contact.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "locations/jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /contact.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "locations/sikar/index.html",
-   "message": "links to a page that is not published (noindex): /contact.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "locations/sikar/index.html",
-   "message": "links to a page that is not published (noindex): /contact.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "locations/sikar/index.html",
-   "message": "links to a page that is not published (noindex): /contact.html (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "medical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "medical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "medical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "medical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "medical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "medical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "medical-peel/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "microneedling/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "microneedling/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "microneedling/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "microneedling/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "microneedling/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "microneedling/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "microneedling/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "offers/bridal-packages/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (footer)"
-  },
-  {
-   "severity": "critical",
-   "page": "permanent-makeup.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "permanent-makeup.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "permanent-makeup.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "permanent-makeup.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "permanent-makeup.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "permanent-makeup.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "permanent-makeup.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "permanent-makeup.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "pigmentation/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "pigmentation/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "pigmentation/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "pigmentation/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "pigmentation/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "pigmentation/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "pigmentation/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "prp-therapy/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "prp-therapy/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "prp-therapy/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "prp-therapy/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "prp-therapy/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "prp-therapy/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "prp-therapy/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "q-switch-laser/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "q-switch-laser/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "q-switch-laser/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "q-switch-laser/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "q-switch-laser/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "q-switch-laser/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "q-switch-laser/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "rhinoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "rhinoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "rhinoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "rhinoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "rhinoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "rhinoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "rhinoplasty/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "scar-revision/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "scar-revision/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "scar-revision/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "scar-revision/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "scar-revision/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "scar-revision/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "scar-revision/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-brightening/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-brightening/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-brightening/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-brightening/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-brightening/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-brightening/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-brightening/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-brightening/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-clinic-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-clinic-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-clinic-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-clinic-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-clinic-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-clinic-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-clinic-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-clinic-in-jaipur/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-services.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-services.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-services.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-services.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-services.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-services.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-services.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-services.html",
-   "message": "links to a page that is not published (noindex): hydra-facial/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-services.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-services.html",
-   "message": "links to a page that is not published (noindex): hydra-facial/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-services.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "skin-services.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "stretch-marks/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "stretch-marks/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "stretch-marks/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "stretch-marks/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "stretch-marks/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "stretch-marks/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "stretch-marks/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "terms.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "terms.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "terms.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "terms.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "terms.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "terms.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "terms.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "weight-loss/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "weight-loss/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "weight-loss/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "weight-loss/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "weight-loss/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "weight-loss/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "weight-loss/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "weight-loss/index.html",
-   "message": "links to a page that is not published (noindex): /hifu-body-sculpting/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "weight-loss/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "weight-loss/index.html",
-   "message": "links to a page that is not published (noindex): /hifu-body-sculpting/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "weight-loss/index.html",
-   "message": "links to a page that is not published (noindex): /cryolipolysis/ (main)"
-  },
-  {
-   "severity": "critical",
-   "page": "white-hair-removal/index.html",
-   "message": "links to a page that is not published (noindex): /hydra-facial/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "white-hair-removal/index.html",
-   "message": "links to a page that is not published (noindex): /medical-dermatology/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "white-hair-removal/index.html",
-   "message": "links to a page that is not published (noindex): /skin-consultation/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "white-hair-removal/index.html",
-   "message": "links to a page that is not published (noindex): /weight-management/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "white-hair-removal/index.html",
-   "message": "links to a page that is not published (noindex): /microblading/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "white-hair-removal/index.html",
-   "message": "links to a page that is not published (noindex): /lip-blush/ (nav)"
-  },
-  {
-   "severity": "critical",
-   "page": "white-hair-removal/index.html",
-   "message": "links to a page that is not published (noindex): /permanent-eyeliner/ (nav)"
-  },
-  {
-   "severity": "warning",
-   "page": "hair-services.html",
-   "message": "structured data refers to a page that is not published: https://www.kezza.co.in/gfc-treatment/"
-  },
-  {
    "severity": "info",
    "page": "locations/ajmer/index.html",
    "message": "content 20% similar to locations/sikar/index.html"
@@ -5605,17 +3640,7 @@
   {
    "severity": "info",
    "page": "locations/jaipur/index.html",
-   "message": "content 23% similar to locations/sikar/index.html"
-  },
-  {
-   "severity": "critical",
-   "page": "blog/meet-dr-dhiral-vijayvargiya-kezza-ajmer/index.html",
-   "message": "orphan: no internal links point here"
-  },
-  {
-   "severity": "warning",
-   "page": "branches/index.html",
-   "message": "weak: linked only from navigation/footer (75 pages)"
+   "message": "content 22% similar to locations/sikar/index.html"
   }
  ],
  "near_duplicates": [

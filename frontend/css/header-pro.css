@@ -212,6 +212,26 @@
         pointer-events: none !important;
     }
 
+    .navbar .nav-menu>li:not(.nav-drawer-header):not(.nav-drawer-cta)>a.nav-scanner-link,
+    .nav-menu>li:not(.nav-drawer-header):not(.nav-drawer-cta)>a.nav-scanner-link {
+        color: #006873 !important;
+        background: #edfcfd !important;
+        border: 1px solid #96dbe1 !important;
+        border-radius: 20px !important;
+        font-weight: 700 !important;
+        padding: 4px 10px !important;
+        gap: 5px !important;
+    }
+
+    .navbar .nav-menu>li:not(.nav-drawer-header):not(.nav-drawer-cta)>a.nav-scanner-link:hover,
+    .nav-menu>li:not(.nav-drawer-header):not(.nav-drawer-cta)>a.nav-scanner-link:hover,
+    .navbar .nav-menu>li:not(.nav-drawer-header):not(.nav-drawer-cta)>a.nav-scanner-link.active,
+    .nav-menu>li:not(.nav-drawer-header):not(.nav-drawer-cta)>a.nav-scanner-link.active {
+        background: #d6f7f9 !important;
+        border-color: #0096a6 !important;
+        color: #005b64 !important;
+    }
+
     /* SERVICES DROPDOWN INDICATOR */
     .services-nav-toggle .nav-arrow {
         font-size: 0.65rem !important;
@@ -475,8 +495,19 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. CTA BUTTONS (CALL & BOOK CONSULTATION)
+   3. CTA BUTTONS (CALL & BOOK CONSULTATION) & SCANNER ACCESSIBILITY
    -------------------------------------------------------------------------- */
+.nav-scanner-link:focus-visible,
+.dock-scan:focus-visible {
+    outline: 3px solid #006873;
+    outline-offset: 3px;
+}
+.nav-scanner-link svg,
+.dock-scan svg {
+    flex: none;
+    display: block;
+}
+
 .btn-nav-call {
     display: inline-flex !important;
     align-items: center !important;
@@ -622,6 +653,12 @@
         gap: 2px !important;
     }
 
+    .navbar .nav-menu>li:not(.nav-drawer-header):not(.nav-drawer-cta)>a.nav-scanner-link,
+    .nav-menu>li:not(.nav-drawer-header):not(.nav-drawer-cta)>a.nav-scanner-link {
+        padding: 3px 7px !important;
+        gap: 4px !important;
+    }
+
     .kz-lang-switcher {
         padding: 1px 4px !important;
         gap: 2px !important;
@@ -666,6 +703,7 @@
         display: flex !important;
         justify-content: space-between !important;
         align-items: center !important;
+        column-gap: 0 !important;
         padding: 0 16px !important;
         width: 100% !important;
         max-width: 100% !important;
@@ -677,7 +715,7 @@
         width: auto !important;
     }
 
-    .nav-container>.nav-cta {
+    .navbar .nav-container>.nav-cta {
         display: none !important;
     }
 

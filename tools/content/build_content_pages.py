@@ -37,7 +37,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sync_headers import header_for
+from sync_headers import header_for, sync_dock
 import pseo  # noqa: E402  (registry, status model, quality gates, link rules)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -70,9 +70,7 @@ def template_parts():
     if not m_tail:
         raise ValueError("Shared footer missing from hair-transplant/index.html")
     tail = re.sub(r'<script[^>]*src="/js/jaipur-hair-callback[^"]*"[^>]*></script>\s*', '', m_tail.group(1))
-    if 'dock-scan' in tail:
-        raise ValueError('Duplicate booking action in shared footer')
-    return head_analytics, gtag, gtm_body, tail
+    return head_analytics, gtag, gtm_body, sync_dock(tail)
 
 
 HEAD_GTM, GTAG, GTM_BODY, TAIL = template_parts()

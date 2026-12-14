@@ -1018,7 +1018,7 @@
             event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
         if (link.hasAttribute('download') || link.hasAttribute('data-no-soft-navigation') ||
             (link.target && link.target.toLowerCase() !== '_self')) return false;
-        if (link.closest('.services-nav-toggle, .services-mega-toggle, [data-open-scanner-modal]')) return false;
+        if (link.closest('.services-nav-toggle, .services-mega-toggle, [data-open-scanner-modal], .nav-scanner-link, .dock-scan')) return false;
 
         var href = link.getAttribute('href') || '';
         if (!href || /^(?:#|javascript:|mailto:|tel:|sms:)/i.test(href)) return false;

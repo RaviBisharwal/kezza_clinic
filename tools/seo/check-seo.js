@@ -78,21 +78,34 @@ for (const file of pages) {
   const html = fs.readFileSync(file, 'utf8');
   const noindex = /<meta\s+[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html) || /<meta\s+[^>]*content="[^"]*noindex[^"]*"[^>]*name="robots"/i.test(html);
 
+  if (rel === 'face-scanner.html' && !noindex) err(rel, 'AI scanner utility page must remain noindex');
+
   // The teal Book Consultation button is the only booking action in the global header.
   const navbar = html.match(/<nav\b(?=[^>]*\bclass="[^"]*\bnavbar\b[^"]*")[\s\S]*?<\/nav>/i);
   if (navbar) {
     const headerText = textOf(navbar[0]);
-    if (/\bnav-scanner-link\b/i.test(navbar[0]) || /book\s+a\s+consultation/i.test(headerText)) {
+    if (/book\s+a\s+consultation/i.test(headerText)) {
       err(rel, 'legacy "Book a consultation" duplicate remains in the global header');
+    }
+    if (/\bbtn-nav-scanner\b/i.test(navbar[0])) {
+      err(rel, 'AI Scanner link belongs in nav-menu beside SERVICES, not nav-cta');
     }
     const headerCtas = [...navbar[0].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].filter((m) => {
       const classes = (m[1].match(/\bclass="([^"]*)"/i) || [])[1] || '';
       return /(?:^|\s)btn-primary(?:\s|$)/i.test(classes) && norm(textOf(m[2])) === 'book consultation';
     });
     if (headerCtas.length !== 1) err(rel, `expected one Book Consultation header CTA, found ${headerCtas.length}`);
-  }
-  if (/<a\b(?=[^>]*\bclass="[^"]*\bdock-scan\b)/i.test(html)) {
-    err(rel, 'legacy floating "Book a consultation" duplicate remains');
+    const dock = html.match(/<div\b[^>]*class="floating-quick-dock"[^>]*>[\s\S]*?<\/div>/i);
+    for (const [name, block] of [['header', navbar[0]], ['bottom bar', dock?.[0] || '']]) {
+      const actions = [...block.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+      const scanners = actions.filter(m => /\bhref="\/face-scanner\.html"/.test(m[1]));
+      if (scanners.length !== 1 || norm(textOf(scanners[0][2])) !== 'ai scanner') {
+        err(rel, `expected one AI Scanner link in the ${name}`);
+      }
+      if (actions.some(m => /\bdock-scan\b/.test(m[1]) && !m[1].includes('href="/face-scanner.html"'))) {
+        err(rel, 'floating scanner must never point to booking');
+      }
+    }
   }
 
   const words = textOf(html);

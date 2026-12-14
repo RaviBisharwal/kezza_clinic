@@ -33,7 +33,8 @@ DATA = json.load(open(os.path.join(ROOT, "tools", "seo", "site-data.json"), enco
 BASE = DATA["base_url"]
 TAX_FILE = os.path.join(ROOT, "tools", "seo", "taxonomy.json")
 SKIP_DIRS = {"images", "video", "posters", "uploads", "css", "js", "fonts"}
-UTILITY = {"404.html", "admin.html", "review.html"}
+# The public scanner status page is navigable and intentionally excluded from search.
+UTILITY = {"404.html", "admin.html", "review.html", "face-scanner.html"}
 
 # Wording a medical page should not use unless it is proven and approved (see SEO-CHANGES / pSEO report).
 CLAIMS = [

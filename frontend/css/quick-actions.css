@@ -411,9 +411,9 @@ body.nav-drawer-open .floating-quick-dock {
     }
 }
 
-/* AI Scanner Button - Signature Kezza Frosted Cyan Jewel */
+/* Scanner */
 .dock-item.dock-scan {
-    background: linear-gradient(135deg, rgba(0, 185, 205, 0.92) 0%, rgba(0, 143, 156, 0.92) 100%) !important;
+    background: linear-gradient(135deg, #00818e, #006b76) !important;
     color: #ffffff !important;
     border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
     backdrop-filter: blur(12px) !important;
@@ -429,20 +429,6 @@ body.nav-drawer-open .floating-quick-dock {
     color: #ffffff !important;
     transform: translateY(-2px) scale(1.03) !important;
     box-shadow: 0 8px 25px rgba(0, 175, 192, 0.6), inset 0 1px 0 #ffffff !important;
-}
-
-.dock-item.dock-scan i {
-    animation: sparkleSpin 3s ease-in-out infinite;
-    color: #ffffff;
-}
-
-@keyframes sparkleSpin {
-    0%, 100% {
-        transform: scale(1) rotate(0deg);
-    }
-    50% {
-        transform: scale(1.25) rotate(12deg);
-    }
 }
 
 /* Book Visit Button - Frosted Glass Teal Capsule */
@@ -596,7 +582,7 @@ body.nav-drawer-open .floating-quick-dock {
 }
 
 @media (max-width: 360px) {
-    .dock-item span {
+    .dock-item:not(.dock-scan) span {
         display: none !important;
     }
     .dock-item {
