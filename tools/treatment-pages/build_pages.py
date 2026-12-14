@@ -28,6 +28,10 @@ ORGANIZATION_NAME = SITE_DATA["organization"]["name"]
 TODAY = "2026-10-17"
 
 
+sys.path.insert(0, os.path.join(ROOT, "tools", "content"))
+from sync_headers import header_for  # noqa: E402
+
+
 CLINIC_CARDS = {
     "jaipur": """<div class="pg-branch-card">
 <strong><a href="/locations/jaipur/">Kezza Jaipur · Khatipura</a></strong>
@@ -48,131 +52,6 @@ CLINIC_CARDS = {
 <div class="pg-branch-links"><a href="https://maps.app.goo.gl/zMajvKmT5N7coswJA" rel="noopener" target="_blank">Get directions</a><a href="/locations/ajmer/">Clinic page</a></div>
 </div>"""
 }
-
-
-def build_navbar():
-    return """<nav class="navbar">
-<div class="nav-container">
-<div class="nav-logo">
-<a aria-label="Kezza Clinic Home" href="/"><img alt="Kezza Clinic" decoding="async" height="42" loading="eager" src="/images/logo.webp" style="height:42px;width:auto;max-height:42px;max-width:160px;object-fit:contain;" width="160"/></a>
-</div>
-<ul class="nav-menu" id="navMenu">
-<li><a href="/">Home</a></li>
-<li><a href="/about/">About</a></li>
-<li class="nav-item-services-dropdown">
-<a aria-controls="servicesDropdownMenu" aria-expanded="false" aria-haspopup="true" class="services-nav-toggle active" href="javascript:void(0)" id="servicesNavToggle" role="button">
-<span>SERVICES</span> <i class="fas fa-chevron-down nav-arrow"></i>
-</a>
-<div aria-label="Services Menu" class="services-dropdown-menu mega-menu-panel" id="servicesDropdownMenu" role="region">
-<div class="mega-menu-grid">
-<div class="mega-col">
-<div class="mega-col-header">
-<i class="fas fa-user-md mega-col-icon"></i>
-<a class="mega-col-title" href="/hair-services.html">Hair Services</a>
-</div>
-<ul class="mega-link-list">
-<li><a class="mega-link" href="/hair-transplant/">Hair Transplant (HT)</a></li>
-<li><a class="mega-link" href="/hair-transplant/fue/">FUE Hair Transplant</a></li>
-<li><a class="mega-link" href="/hair-transplant/dhi/">DHI Hair Transplant</a></li>
-<li><a class="mega-link" href="/hair-transplant/beard/">Beard Transplant</a></li>
-<li><a class="mega-link" href="/hair-transplant/eyebrow/">Eyebrow Transplant</a></li>
-<li><a class="mega-link" href="/prp-therapy/">PRP Therapy</a></li>
-<li><a class="mega-link" href="/gfc/">GFC Therapy</a></li>
-<li><a class="mega-link" href="/white-hair-removal/">White Hair Removal</a></li>
-<li><a class="mega-link" href="/electrolysis/">Electrolysis</a></li>
-<li><a class="mega-link" href="/hair-wig/">Hair Wig / Hair Replacement</a></li>
-<li><a class="mega-link" href="/hair-loss-consultation/">Hair Loss Consultation</a></li>
-</ul>
-<div class="mega-col-header" style="margin-top:18px;">
-<i class="fas fa-bolt mega-col-icon"></i>
-<span class="mega-col-title">Laser Treatments</span>
-</div>
-<ul class="mega-link-list">
-<li><a class="mega-link" href="/laser-hair-removal/">Laser Hair Removal</a></li>
-<li><a class="mega-link" href="/laser-hair-removal/full-body/">Full Body Laser Hair Removal</a></li>
-<li><a class="mega-link" href="/q-switch-laser/">Q-Switch Laser</a></li>
-</ul>
-</div>
-<div class="mega-col">
-<div class="mega-col-header">
-<i class="fas fa-spa mega-col-icon"></i>
-<a class="mega-col-title" href="/skin-services.html">Skin Services</a>
-</div>
-<ul class="mega-link-list">
-<li><a class="mega-link" href="/skin-services.html#hydra-facial" data-pseo="hydra-facial" data-pseo-fallback="/skin-services.html#hydra-facial">Hydra Facial</a></li>
-<li><a class="mega-link" href="/chemical-peel/">Chemical Peel</a></li>
-<li><a class="mega-link" href="/medical-peel/">Medical Peel</a></li>
-<li><a class="mega-link" href="/microneedling/">Microneedling</a></li>
-<li><a class="mega-link" href="/skin-brightening/">Skin Brightening</a></li>
-<li><a class="mega-link" href="/acne/">Acne &amp; Acne Scars</a></li>
-<li><a class="mega-link" href="/acne-scar/">Acne Scars</a></li>
-<li><a class="mega-link" href="/pigmentation/">Pigmentation &amp; Melasma</a></li>
-<li><a class="mega-link" href="/dermal-fillers/">Dermal Fillers</a></li>
-<li><a class="mega-link" href="/dark-circles/">Dark Circles</a></li>
-<li><a class="mega-link" href="/stretch-marks/">Stretch Marks</a></li>
-<li><a class="mega-link" href="/skin-services.html#medical-derma" data-pseo="medical-dermatology" data-pseo-fallback="/skin-services.html#medical-derma">Medical Dermatology</a></li>
-<li><a class="mega-link" href="/skin-services.html#consultation" data-pseo="skin-consultation" data-pseo-fallback="/skin-services.html#consultation">Skin Consultation</a></li>
-</ul>
-</div>
-<div class="mega-col">
-<div class="mega-col-header">
-<i class="fas fa-user-doctor mega-col-icon"></i>
-<a class="mega-col-title" href="/cosmetic-surgery/">Cosmetic Surgery</a>
-</div>
-<ul class="mega-link-list">
-<li><a class="mega-link" href="/rhinoplasty/">Rhinoplasty (Nose)</a></li>
-<li><a class="mega-link" href="/blepharoplasty/">Blepharoplasty (Eyelids)</a></li>
-<li><a class="mega-link" href="/scar-revision/">Scar Revision</a></li>
-</ul>
-<div class="mega-col-header" style="margin-top:18px;">
-<i class="fas fa-weight-scale mega-col-icon"></i>
-<a class="mega-col-title" href="/weight-loss/">Weight Management</a>
-</div>
-<ul class="mega-link-list">
-<li><a class="mega-link" href="/weight-loss/#medical-weight-management" data-pseo="weight-management" data-pseo-fallback="/weight-loss/#medical-weight-management">Medical Weight Loss</a></li>
-<li><a class="mega-link" href="/weight-loss/#body-sculpting">Body Sculpting</a></li>
-</ul>
-<div class="mega-col-header" style="margin-top:18px;">
-<i class="fas fa-paint-brush mega-col-icon"></i>
-<a class="mega-col-title" href="/permanent-makeup.html">Permanent Makeup</a>
-</div>
-<ul class="mega-link-list">
-<li><a class="mega-link" href="/permanent-makeup.html#microblading" data-pseo="microblading" data-pseo-fallback="/permanent-makeup.html#microblading">Microblading</a></li>
-<li><a class="mega-link" href="/lip-neutralization/">Lip Neutralization</a></li>
-<li><a class="mega-link" href="/permanent-makeup.html#lip-blush" data-pseo="lip-blush" data-pseo-fallback="/permanent-makeup.html#lip-blush">Lip Blush PMU</a></li>
-<li><a class="mega-link" href="/permanent-makeup.html#eyeliner" data-pseo="permanent-eyeliner" data-pseo-fallback="/permanent-makeup.html#eyeliner">Permanent Eyeliner</a></li>
-</ul>
-</div>
-</div>
-</div>
-</li>
-<li><a class="nav-scanner-link" href="/contact/">Book a consultation</a></li>
-<li><a href="/locations/">Clinics</a></li>
-<li><a href="/blog/">Blog</a></li>
-<li><a href="/branches/">Franchise</a></li>
-<li><a href="/contact/">Contact</a></li>
-</ul>
-<div class="nav-cta">
-<div aria-label="Select Language" class="kz-lang-switcher notranslate" role="group" translate="no">
-<i aria-hidden="true" class="fas fa-globe kz-globe-icon"></i>
-<button aria-label="English" class="kz-lang-btn active" data-lang="en" title="English" type="button">EN</button>
-<span aria-hidden="true" class="kz-lang-sep">/</span>
-<button aria-label="हिंदी" class="kz-lang-btn" data-lang="hi" title="हिंदी" type="button">हिंदी</button>
-</div>
-<a class="btn-nav-call" href="tel:+919284517427" title="Call Kezza Clinic"><i class="fas fa-phone-alt"></i> <span>+91-9284517427</span></a>
-<a class="btn-primary" href="#schedule-assessment">Book Consultation</a>
-</div>
-<div aria-label="Select Language" class="kz-lang-switcher kz-lang-switcher-mobile notranslate" role="group" translate="no">
-<i aria-hidden="true" class="fas fa-globe kz-globe-icon"></i>
-<button aria-label="English" class="kz-lang-btn active" data-lang="en" title="English" type="button">EN</button>
-<span aria-hidden="true" class="kz-lang-sep">/</span>
-<button aria-label="हिंदी" class="kz-lang-btn" data-lang="hi" title="हिंदी" type="button">हिंदी</button>
-</div>
-<div aria-label="Toggle navigation menu" class="hamburger" id="hamburger" role="button" tabindex="0">
-<span></span><span></span><span></span>
-</div>
-</div>
-</nav>"""
 
 
 def build_footer():
@@ -275,9 +154,6 @@ def build_footer():
 <a class="dock-item dock-wa" href="https://wa.me/919284517427" rel="noopener noreferrer" target="_blank" title="WhatsApp Doctor Team">
 <i class="fab fa-whatsapp"></i> <span>WhatsApp Us</span>
 </a>
-<a class="dock-item dock-scan" href="/contact/" title="Book a consultation">
-<i class="fas fa-calendar-alt"></i> <span>Book a consultation</span>
-</a>
 <a class="dock-item dock-book" href="#schedule-assessment" title="Book Consultation">
 <i class="fas fa-calendar-alt"></i> <span>Book Visit</span>
 </a>
@@ -317,7 +193,7 @@ def build_schema(doc):
                 "width": 900,
                 "height": 220
             },
-            "image": f"{BASE_URL}/images/fallbacks/hair-services-bg.webp",
+            "image": f"{BASE_URL}/images/hair-services/shared/shared-clinic-interior-surgical-suite-kezza-jaipur.webp",
             "telephone": "+91-9284517427",
             "email": "support@kezza.co.in",
             "address": {
@@ -623,7 +499,7 @@ def generate_doctor_page(doc):
 <body>
 <a class="skip-to-content" href="#content-start">Skip to main content</a>
 <noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-P5C9295R" style="display:none;visibility:hidden" width="0"></iframe></noscript>
-{build_navbar()}
+{header_for("/doctors/" + slug + "/")}
 <main class="service-page-main pg-page" id="content-start">
 <div class="pg-crumbs">
 <div class="pg-container">

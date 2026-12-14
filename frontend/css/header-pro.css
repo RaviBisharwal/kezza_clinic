@@ -212,11 +212,6 @@
         pointer-events: none !important;
     }
 
-    .nav-scanner-link {
-        color: #0d9488 !important;
-        font-weight: 700 !important;
-    }
-
     /* SERVICES DROPDOWN INDICATOR */
     .services-nav-toggle .nav-arrow {
         font-size: 0.65rem !important;
@@ -1780,4 +1775,22 @@ header.md-hero {
             background: #edf9fa !important;
         }
     }
+}
+
+/* Fixed navigation clearance on standalone guides and campaign pages. */
+html {
+    --kz-header-space: 78px;
+    scroll-padding-top: var(--kz-header-space);
+}
+:is(.navbar + main, #kz-route-outlet > main)#content-start:not([class]),
+.navbar + .whr-main-content,
+#kz-route-outlet > .whr-main-content {
+    padding-top: var(--kz-header-space);
+}
+body.lp-body > .navbar + nav[aria-label="Breadcrumb"],
+body.lp-body #kz-route-outlet > nav[aria-label="Breadcrumb"] {
+    margin-top: var(--kz-header-space);
+}
+@media (max-width: 1024px) {
+    html { --kz-header-space: 70px; }
 }

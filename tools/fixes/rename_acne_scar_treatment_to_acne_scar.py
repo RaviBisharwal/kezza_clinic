@@ -100,7 +100,7 @@ STUB_HTML = f"""<!DOCTYPE html>
   <link rel="canonical" href="{NEW_URL}">
   <meta property="og:url" content="{NEW_URL}">
   <meta property="og:title" content="Acne Scar Treatment in Jaipur | Kezza Clinic">
-  <meta property="og:image" content="https://www.kezza.co.in/images/fallbacks/og/acne-scar-treatment.webp">
+  <meta property="og:image" content="https://www.kezza.co.in/images/og/acne-scar-treatment.jpg">
   <meta http-equiv="refresh" content="0; url=/{NEW_SLUG}/">
   <script>window.location.replace("/{NEW_SLUG}/")</script>
 </head>

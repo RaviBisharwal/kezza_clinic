@@ -171,9 +171,7 @@
     /* ── 3b. Attention pulses on the floating buttons: a few times, then rest ── */
     .kezza-chat-fab,
     #kezzaChatFab,
-    .dock-item.dock-scan,
-    .dock-item.dock-wa i,
-    .dock-item.dock-scan i {
+    .dock-item.dock-wa i {
         animation-iteration-count: 3 !important;
     }
 

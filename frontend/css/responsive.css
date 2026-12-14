@@ -367,27 +367,6 @@
         display:none!important;
         content:none!important
     }
-    .navbar .nav-menu>li>a.nav-scanner-link {
-        display:flex!important;
-        align-items:center!important;
-        justify-content:flex-start!important;
-        gap:8px!important;
-        color:#00afc0!important;
-        font-weight:600!important;
-        background:rgba(0,175,192,.04)!important;
-        padding:16px 20px!important;
-        min-height:52px!important;
-        font-size:1rem!important;
-        border-left:3px solid transparent!important;
-        border-radius:0!important
-    }
-    .navbar .nav-menu>li>a.nav-scanner-link:hover {
-        background:rgba(0,175,192,.08)!important;
-        color:#008f9c!important
-    }
-    .navbar .nav-menu>li>a.nav-scanner-link.active {
-        border-left:3px solid #00AFC0!important
-    }
     .navbar .nav-item-services-dropdown,.navbar .nav-item-services-mega {
         position:relative!important;
         width:100%!important;

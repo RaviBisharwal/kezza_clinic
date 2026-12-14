@@ -89,11 +89,22 @@ function walk(dir) {
   });
 }
 const TAG = /<script\b[^>]*\ssrc="(\/?)js\/([A-Za-z0-9._-]+?)(?:\.min)?\.js(?:\?v=[^"]*)?"[^>]*>/g;
+// These images have been replaced at URLs previously cached for a year.
+// Use the same digest for visible images, preloads, social tags and JSON-LD.
+const IMAGE = /\/images\/(?:Doctor1\.webp|doctors\/dr-harshit-sharma(?:-sm)?\.webp|og\/(?:doctor-dr-harshit-sharma|cosmetic-surgery|blog-botox-vs-dermal-fillers)\.jpg)(?:\?v=[a-zA-Z0-9._-]+)?/g;
+const imageVersions = new Map();
+function stampImage(url) {
+  const rel = url.split('?')[0];
+  if (!imageVersions.has(rel)) imageVersions.set(rel, versionOf(rel));
+  const digest = imageVersions.get(rel);
+  if (!digest) throw new Error('Missing image ' + rel);
+  return rel + '?v=' + digest;
+}
 let pagesChanged = 0;
 const missing = new Set();
 for (const file of walk(FE)) {
   const html = fs.readFileSync(file, 'utf8');
-  const out = html.replace(TAG, (tag, slash, name) => {
+  const out = html.replace(IMAGE, stampImage).replace(TAG, (tag, slash, name) => {
     const rel = `js/${name}.min.js`;
     const v = versionOf(rel);
     if (!v) { missing.add(`${path.relative(FE, file)} -> js/${name}.js`); return tag; }

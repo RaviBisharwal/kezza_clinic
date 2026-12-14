@@ -22,6 +22,10 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const FE = path.join(ROOT, 'frontend');
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'site-data.json'), 'utf8'));
 const BASE = DATA.base_url;
+const surgeonImage = '/images/og/doctor-dr-harshit-sharma.jpg';
+const imageHash = require('crypto').createHash('md5')
+  .update(fs.readFileSync(path.join(FE, surgeonImage))).digest('hex').slice(0, 8);
+const surgeonUrl = surgeonImage + '?v=' + imageHash;
 const digits = (s) => String(s).replace(/\D/g, '').slice(-10);
 const PHONES = new Set([DATA.organization.telephone, ...Object.values(DATA.branches).flatMap((b) => b.phones)].map(digits));
 const SKIP_DIRS = new Set(['images', 'video', 'posters', 'uploads', 'css', 'js']);
@@ -60,7 +64,7 @@ function localTarget(fromFile, href) {
 }
 
 function urlToFile(url) {
-  let p = url.replace(BASE, '') || '/';
+  let p = decodeURI(url.replace(BASE, '').split('#')[0].split('?')[0]) || '/';
   if (p.endsWith('/')) p += 'index.html';
   return path.join(FE, p);
 }
@@ -73,6 +77,54 @@ for (const file of pages) {
   const rel = path.relative(FE, file).replace(/\\/g, '/');
   const html = fs.readFileSync(file, 'utf8');
   const noindex = /<meta\s+[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html) || /<meta\s+[^>]*content="[^"]*noindex[^"]*"[^>]*name="robots"/i.test(html);
+
+  // The teal Book Consultation button is the only booking action in the global header.
+  const navbar = html.match(/<nav\b(?=[^>]*\bclass="[^"]*\bnavbar\b[^"]*")[\s\S]*?<\/nav>/i);
+  if (navbar) {
+    const headerText = textOf(navbar[0]);
+    if (/\bnav-scanner-link\b/i.test(navbar[0]) || /book\s+a\s+consultation/i.test(headerText)) {
+      err(rel, 'legacy "Book a consultation" duplicate remains in the global header');
+    }
+    const headerCtas = [...navbar[0].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].filter((m) => {
+      const classes = (m[1].match(/\bclass="([^"]*)"/i) || [])[1] || '';
+      return /(?:^|\s)btn-primary(?:\s|$)/i.test(classes) && norm(textOf(m[2])) === 'book consultation';
+    });
+    if (headerCtas.length !== 1) err(rel, `expected one Book Consultation header CTA, found ${headerCtas.length}`);
+  }
+  if (/<a\b(?=[^>]*\bclass="[^"]*\bdock-scan\b)/i.test(html)) {
+    err(rel, 'legacy floating "Book a consultation" duplicate remains');
+  }
+
+  const words = textOf(html);
+  if (/\bankit\b|अंकित\s+भालोथिया/i.test(html)) err(rel, 'retired doctor attribution remains');
+  if (/\/images\/(?:treatments\/(?:blepharoplasty|scar-revision)\/|treatments\/cosmetic-surgery\/cosmetic-surgery-team-|og\/(?:blepharoplasty|scar-revision)\.jpg)/i.test(html)) {
+    err(rel, 'retired surgeon banner referenced');
+  }
+  if (/^(?:blepharoplasty|scar-revision)\/index\.html$/.test(rel)) {
+    for (const key of ['og:image', 'twitter:image']) {
+      const tags = (html.match(/<meta\b[^>]*>/gi) || []).filter(t => t.includes('="' + key + '"'));
+      if (tags.length !== 1 || !tags[0].includes('content="' + BASE + surgeonUrl + '"')) {
+        err(rel, key + ' must use the approved, versioned surgeon image');
+      }
+    }
+    if (!html.includes('href="' + surgeonUrl + '"') || !html.includes('src="' + surgeonUrl + '"')) {
+      err(rel, 'hero and preload must use the same approved surgeon image');
+    }
+    const ogAltTag = html.match(/<meta\b(?=[^>]*property="og:image:alt")[^>]*>/i);
+    if (!ogAltTag || !/content="[^"]*Dr\. Harshit Sharma/i.test(ogAltTag[0])) {
+      err(rel, 'social-sharing image alt text does not identify the approved surgeon');
+    }
+  }
+  if (rel === 'rhinoplasty/index.html' &&
+      (!words.includes('Dr. Mandhata Sharma') || !words.includes('Dr. Nakul Somani') || !words.includes('₹80,000'))) {
+    err(rel, 'approved Rhinoplasty surgeons or starting price changed');
+  }
+  if (rel === 'cosmetic-surgery/index.html' &&
+      (!words.includes('₹80,000') || !words.includes('₹30,000') || !words.includes('₹25,000'))) {
+    err(rel, 'cosmetic surgery pricing changed');
+  }
+  if (rel === 'blepharoplasty/index.html' && !words.includes('₹30,000')) err(rel, 'Blepharoplasty pricing changed');
+  if (rel === 'scar-revision/index.html' && !words.includes('₹25,000 per session')) err(rel, 'Scar Revision pricing changed');
 
   if (/kezzaclinic\.com/i.test(html)) err(rel, 'references the dead domain kezzaclinic.com');
   if (!/<html[^>]*\blang="(en-IN|hi-IN)"/.test(html)) err(rel, 'missing lang="en-IN" (or "hi-IN" on Hindi pages)');

@@ -375,6 +375,21 @@
     function updateActiveNavigation(url, sourceDocument) {
         var sourceMenu = sourceDocument && sourceDocument.querySelector('.nav-menu');
         if (sourceMenu) {
+            // Soft navigation retains the shell. Keep local booking anchors and branch numbers in sync.
+            var primary = sourceDocument.querySelector('.nav-cta .btn-primary');
+            var phone = sourceDocument.querySelector('.nav-cta .btn-nav-call');
+            if (primary) document.querySelectorAll('.nav-cta .btn-primary, .btn-drawer-book').forEach(function (link) {
+                link.setAttribute('href', primary.getAttribute('href'));
+            });
+            if (phone) document.querySelectorAll('.nav-cta .btn-nav-call, .btn-drawer-call').forEach(function (link) {
+                link.setAttribute('href', phone.getAttribute('href'));
+                var number = phone.textContent.trim();
+                if (link.classList.contains('btn-drawer-call')) link.lastChild.textContent = ' Call ' + number;
+                else {
+                    link.title = phone.title;
+                    link.querySelector('span').textContent = number;
+                }
+            });
             // A header link and its counterpart in the new page's header: same address (or id) and same
             // classes. Several links can share an address (the drawer logo and "Home" both go to /).
             var keyOf = function (link, reference) {
@@ -1003,7 +1018,7 @@
             event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
         if (link.hasAttribute('download') || link.hasAttribute('data-no-soft-navigation') ||
             (link.target && link.target.toLowerCase() !== '_self')) return false;
-        if (link.closest('.services-nav-toggle, .services-mega-toggle, [data-open-scanner-modal], .nav-scanner-link')) return false;
+        if (link.closest('.services-nav-toggle, .services-mega-toggle, [data-open-scanner-modal]')) return false;
 
         var href = link.getAttribute('href') || '';
         if (!href || /^(?:#|javascript:|mailto:|tel:|sms:)/i.test(href)) return false;

@@ -56,6 +56,7 @@ CARDS = [
     ("blog-white-hair-laser", "White Hair Removal", "Why Laser Can't Remove White Hair", "keeza-machine.jpg"),
     ("blog-norwood-scale", "Hair Loss Basics", "The Norwood Scale, Explained", "norwood-stage-3.jpg"),
     ("blog-semaglutide", "Weight Loss Guide", "Semaglutide for Weight Loss, Explained", "keeza-inside-clinic-room.jpg"),
+    ("blog-botox-vs-dermal-fillers", "Kezza Clinic Blog", "Botox vs Dermal Fillers", "anti-aging-2.jpg"),
     # Treatment pages (tools/content/pages)
     ("fue-hair-transplant", "Hair Transplant", "FUE Hair Transplant in Jaipur", "fui-hair-2.jpg"),
     ("dhi-hair-transplant", "Hair Transplant", "DHI Hair Transplant in Jaipur", "dhi-hair-2.jpg"),

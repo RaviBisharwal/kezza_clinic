@@ -42,42 +42,36 @@
         });
         return chatbotLoad;
     }
-    window.kezzaLoadChatbot = loadChatbot;
+    window.kezzaLoadChatbot = function (onReady) {
+        return loadChatbot().then(onReady, function () {});
+    };
 
-    function scheduleChatbot() {
-        var path = (window.location.pathname || '').toLowerCase();
-        if (path.indexOf('admin') !== -1) return;
-
-        // Progressive lazy loading: load chatbot only on user interaction or idle time
-        // This eliminates 212KB JS execution during initial first-paint & render.
-        var loaded = false;
-        function triggerLoad() {
-            if (loaded) return;
-            loaded = true;
-            ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(function (ev) {
-                window.removeEventListener(ev, triggerLoad, { passive: true });
+    function addChatLauncher(showError) {
+        if (window.KezzaAI || /admin/i.test(window.location.pathname) || document.getElementById('kezzaChatLauncher')) return;
+        var launcher = document.createElement('button');
+        launcher.id = 'kezzaChatLauncher';
+        launcher.type = 'button';
+        launcher.className = 'kezza-chat-fab';
+        launcher.setAttribute('aria-label', 'Open Kezza Assistant');
+        launcher.setAttribute('aria-haspopup', 'dialog');
+        launcher.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8l-6 4V4a2 2 0 0 1 2-2Zm0 2v14.3L7.4 16H20V4H4Zm3 5h2v2H7V9Zm4 0h2v2h-2V9Zm4 0h2v2h-2V9Z"/></svg>';
+        launcher.addEventListener('click', function () {
+            if (launcher.getAttribute('aria-busy') === 'true') return;
+            launcher.setAttribute('aria-busy', 'true');
+            loadChatbot().then(function () {
+                window.KezzaAI.openChat();
+            }).catch(function () {
+                launcher.removeAttribute('aria-busy');
+                showError('The assistant could not load. Please try again.');
             });
-            loadChatbot();
-        }
-
-        ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(function (ev) {
-            window.addEventListener(ev, triggerLoad, { passive: true, once: true });
         });
-
-        // Idle fallback so the floating chat button is ready if the user is reading quietly
-        if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(function () {
-                setTimeout(triggerLoad, 3000);
-            }, { timeout: 5000 });
-        } else {
-            setTimeout(triggerLoad, 3500);
-        }
+        document.body.appendChild(launcher);
     }
 
     function loadSoftNavigation() {
         if (document.querySelector('script[data-kezza-soft-navigation]')) return;
         var script = document.createElement('script');
-        script.src = '/js/soft-navigation.min.js?v=37687611';
+        script.src = '/js/soft-navigation.min.js?v=4af49ae6';
         script.async = false;
         script.defer = true;
         script.dataset.kezzaSoftNavigation = 'true';
@@ -351,7 +345,7 @@
 
         // Photo-based assessment links now lead to the status page.
 
-        // 4. Header / Drawer "Book Consultation" opens the AI chat consultant
+        // 4. Open the assistant only for explicitly marked chat actions
         function openChatbotConsultant() {
             var navMenu = document.getElementById('navMenu') || document.querySelector('.nav-links');
             var hamburger = document.getElementById('hamburger');
@@ -365,22 +359,16 @@
             document.body.classList.remove('nav-drawer-open');
             document.documentElement.classList.remove('nav-drawer-open');
 
-            if (typeof window.openKezzaChat === 'function') { window.openKezzaChat(true); return; }
-            loadChatbot(function () {
-                setTimeout(function () {
-                    if (typeof window.openKezzaChat === 'function') {
-                        window.openKezzaChat(true);
-                    } else {
-                        var f = document.getElementById('kezzaChatFab');
-                        if (f) f.click();
-                    }
-                }, 120);
+            loadChatbot().then(function () {
+                window.KezzaAI.openChat(true);
+            }).catch(function () {
+                showShareToast('The assistant could not load. Please try again.');
             });
         }
         window.kezzaOpenChatConsultant = openChatbotConsultant;
 
         document.addEventListener('click', function (e) {
-            var btn = e.target.closest('.btn-drawer-book, [data-open-chatbot-consultant]');
+            var btn = e.target.closest('[data-open-chatbot-consultant]');
             if (btn) {
                 var targetHref = (btn.getAttribute('href') || '').toLowerCase();
                 if (targetHref.indexOf('contact') !== -1) {

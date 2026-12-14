@@ -12,7 +12,7 @@ Builds, from tools/seo/site-data.json, tools/content/blog/*.html and tools/conte
   frontend/sitemap.xml                     every indexable page, lastmod from git
   frontend/llms.txt                        AI-crawler summary of the site (llmstxt.org format)
 
-The header, footer, social bar and floating dock are copied from
+The header comes from header.html. The footer, social bar and floating dock come from
 frontend/hair-transplant/index.html at build time, so new pages always match
 the live navigation. Run from the repo root:
 
@@ -37,6 +37,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sync_headers import header_for
 import pseo  # noqa: E402  (registry, status model, quality gates, link rules)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -51,7 +52,8 @@ E = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 # Stylesheets for the generated pages. build-css.js swaps these for one bundle.
 CSS = ["/css/styles.css?v=2.2", "/css/services-navigation.css?v=3.6", "/css/quick-actions.css?v=2.0",
        "/css/service-page.css?v=2.0", "/css/responsive.css?v=3.8", "/css/kezza-ai.css?v=5.5",
-       "/css/content-pages.css?v=2.0", "/css/header-pro.css?v=5.0",
+       "/css/content-pages.css?v=2.0", "/css/treatment-pg.css", "/css/site-footer.css",
+       "/css/genuine-reviews.css", "/css/site-quality.css", "/css/header-pro.css",
        "/css/mobile-perf.css?v=2026-10"]
 
 
@@ -64,24 +66,17 @@ def template_parts():
     gtag = m_gtag.group(1) if m_gtag else '<script async src="https://www.googletagmanager.com/gtag/js?id=G-MSPYR195VS"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-MSPYR195VS");</script>'
     m_gtm_body = re.search(r'(<noscript><iframe height="0" src="https://www\.googletagmanager\.com/ns\.html\?id=GTM-P5C9295R".*?</iframe></noscript>)', ref, re.S)
     gtm_body = m_gtm_body.group(1) if m_gtm_body else '<noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-P5C9295R" style="display:none;visibility:hidden" width="0"></iframe></noscript>'
-    m_nav = re.search(r'(<nav class="navbar">.*?</nav>)', ref, re.S)
-    nav = m_nav.group(1) if m_nav else ''
     m_tail = re.search(r'(<footer class="footer.*?)</body>', ref, re.S)
-    tail = m_tail.group(1) if m_tail else ''
-    # Neutral nav: nothing "active" by default
-    nav = nav.replace(' class="services-nav-toggle active"', ' class="services-nav-toggle"')
-    nav = nav.replace(' class="services-sub-link active"', ' class="services-sub-link"')
-    # Page-specific script tags stay; drop page-specific inline scripts if any
-    return head_analytics, gtag, gtm_body, nav, tail
+    if not m_tail:
+        raise ValueError("Shared footer missing from hair-transplant/index.html")
+    tail = re.sub(r'<script[^>]*src="/js/jaipur-hair-callback[^"]*"[^>]*></script>\s*', '', m_tail.group(1))
+    if 'dock-scan' in tail:
+        raise ValueError('Duplicate booking action in shared footer')
+    return head_analytics, gtag, gtm_body, tail
 
 
-HEAD_GTM, GTAG, GTM_BODY, NAV, TAIL = template_parts()
+HEAD_GTM, GTAG, GTM_BODY, TAIL = template_parts()
 
-
-def nav_for(active_href=None):
-    if not active_href:
-        return NAV
-    return NAV.replace(f'<li><a href="{active_href}">', f'<li><a href="{active_href}" class="active">', 1)
 
 
 # ───────────────────────────── schema helpers ─────────────────────────────
@@ -177,8 +172,8 @@ def graph(nodes):
 
 
 # ───────────────────────────── page shell ─────────────────────────────
-def page(path, title, desc, og_image, og_alt, nodes, main_html, active_nav=None, preload=None,
-         lang="en-IN", alternates=None, nav_html=None, robots=pseo.INDEX_ROBOTS):
+def page(path, title, desc, og_image, og_alt, nodes, main_html, preload=None,
+         lang="en-IN", alternates=None, robots=pseo.INDEX_ROBOTS):
     url = f"{BASE}{path}"
     css = "\n".join(f'    <link rel="stylesheet" href="{c}">' for c in CSS)
     pre = f'    <link rel="preload" as="image" href="{preload}">\n' if preload else ""
@@ -234,7 +229,7 @@ def page(path, title, desc, og_image, og_alt, nodes, main_html, active_nav=None,
     {GTM_BODY}
 
     <!-- Navigation -->
-    {nav_html or nav_for(active_nav)}
+    {header_for(path)}
 
     <!-- Main Content -->
     <main class="service-page-main">
@@ -566,7 +561,7 @@ def build_location(k):
     nodes.append(faq_node(url, faqs))
     write(f"locations/{k}/index.html",
           page(path, title, desc, b["og_image"], f"Kezza Hair & Skin Clinic, {city}", nodes, main,
-               active_nav="/locations/", preload=b["image"]))
+               preload=b["image"]))
 
 
 def build_locations_hub():
@@ -847,7 +842,7 @@ def build_locations_hub():
     nodes += [branch_node(k, full=True) for k in DATA["branches"]]
     nodes.append(faq_node(url, faqs))
     write("locations/index.html", page(path, title, desc, "/images/og/locations.jpg", "Kezza clinics in Jaipur, Sikar and Ajmer",
-                                       nodes, main, active_nav="/locations/"))
+                                       nodes, main))
 
 
 # ───────────────────────────── blog ─────────────────────────────
@@ -944,7 +939,7 @@ def build_article(a, arts):
                 </div>
                 <div class="kz-article-hero">
                     <img src="{hero_src}" width="{a.get('real_w', 1200)}" height="{a.get('real_h', 630)}" fetchpriority="high" decoding="async" alt="{E(hero_alt)}">
-                    {real_note}
+{real_note}
                 </div>
             </div>
         </header>
@@ -997,12 +992,24 @@ def build_article(a, arts):
     if reviewed:
         nodes.append(person_node(a["reviewer"]))
     write(f"blog/{a['slug']}/index.html",
-          page(path, a["title"], a["description"], og, a["hero_alt"], nodes, main, active_nav="/blog/",
-               robots=pseo.INDEX_ROBOTS if a["live"] else pseo.NOINDEX_ROBOTS),
+          page(path, a["title"], a["description"], og, a["hero_alt"], nodes, main, robots=pseo.INDEX_ROBOTS if a["live"] else pseo.NOINDEX_ROBOTS),
           live=a["live"])
 
 
 def build_blog_index(arts):
+    # This standalone feature has its own page and is outside the article generator.
+    profile = {
+        "slug": "meet-dr-dhiral-vijayvargiya-kezza-ajmer",
+        "category": "Our Doctors", "minutes": 8, "modified": "2026-10-19",
+        "h1": "Meet Dr. Dhiral Vijayvargiya at Kezza Clinic Ajmer",
+        "description": "Dr. Dhiral Vijayvargiya at Kezza Ajmer: hair transplant, hair loss diagnosis, PRP therapy and facial aesthetics. Real patient conversations.",
+        "hero_alt": "Dr. Dhiral Vijayvargiya, hair transplant surgeon at Kezza Clinic Ajmer",
+        "og": "doctor-dr-dhiral-vijayvargiya", "keywords": ["hair transplant surgeon Ajmer"],
+    }
+    if not any(a["slug"] == profile["slug"] for a in arts):
+        arts = list(arts)
+        arts.insert(next((i for i, a in enumerate(arts) if a["modified"] <= profile["modified"]), len(arts)), profile)
+
     path = "/blog/"
     url = f"{BASE}{path}"
     title = "Hair & Skin Blog: Guides From Kezza Clinic Doctors"
@@ -1010,7 +1017,7 @@ def build_blog_index(arts):
 
     def cat_key(c):
         c = c.lower()
-        if "transplant" in c: return "hair-transplant"
+        if "transplant" in c or c == "our doctors": return "hair-transplant"
         if "hair loss" in c or "prp" in c: return "hair-loss"
         if "laser" in c or "white hair" in c: return "laser"
         if "skin" in c: return "skin"
@@ -1211,7 +1218,7 @@ def build_blog_index(arts):
              webpage(url, title, desc, typ="CollectionPage", about=f"{url}#blog", image=f"{BASE}/images/og/blog.jpg"),
              breadcrumb(url, [("Home", "/"), ("Blog", path)]), blog,
              faq_node(url, blog_faqs)]
-    write("blog/index.html", page(path, title, desc, "/images/og/blog.jpg", "Kezza Hair & Skin Clinic blog", nodes, main, active_nav="/blog/"))
+    write("blog/index.html", page(path, title, desc, "/images/og/blog.jpg", "Kezza Hair & Skin Clinic blog", nodes, main))
 
 
 # ───────────────────────────── treatment pages ─────────────────────────────
@@ -1560,11 +1567,6 @@ def load_pages():
     return pages
 
 
-def nav_for_service(href):
-    """Main nav with the Services toggle and this page's sub-link marked active."""
-    nav = NAV.replace(' class="services-nav-toggle"', ' class="services-nav-toggle active"', 1)
-    return re.sub(r'(<a href="' + re.escape(href) + r'"[^>]*class="services-sub-link)"', r'\1 active"', nav, count=1)
-
 
 def related_cards(p, resolver):
     """Legacy hand-written cards are kept (dropping any whose page is not live); otherwise the registry rules pick them."""
@@ -1688,7 +1690,6 @@ def build_service(p, resolver, eff):
     rel = path.strip("/") + "/index.html"
     out = page(path, p["title"], p["description"], og, p["og_alt"], nodes, main,
                preload=p["hero_image"]["src"], lang=p["lang"], alternates=p.get("alternates"),
-               nav_html=nav_for_service(p.get("nav_href", path)),
                robots=pseo.INDEX_ROBOTS if live else pseo.NOINDEX_ROBOTS)
     if p["lang"] != "en-IN":  # the shared header and footer stay in English
         out = out.replace('<nav class="navbar">', '<nav class="navbar" lang="en-IN">', 1)
@@ -1880,7 +1881,7 @@ if __name__ == "__main__":
             note = " (pointed at their fallback until they are)" if eff[p["id"]] == "published" else ""
             gates[p["id"]].append(("warning", "links to pages that are not published yet: " + ", ".join(bad) + note))
     pseo.sync_links(resolver)                                   # static pages first (incl. the nav template)
-    HEAD_GTM, GTAG, GTM_BODY, NAV, TAIL = template_parts()      # re-read the synced navigation
+    HEAD_GTM, GTAG, GTM_BODY, TAIL = template_parts()      # re-read the synced navigation
     resolve_links_in_data(arts, resolver)
     build_locations_hub()
     for key in DATA["branches"]:

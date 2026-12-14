@@ -230,6 +230,7 @@ function buildHomeCriticalDeferred() {
 function main() {
   // 1. Build optimized FontAwesome subset
   buildFaSubset(minify);
+  const faHash = hash(fs.readFileSync(path.join(FE, 'css/fa-subset.min.css')));
 
   let cfg;
   if (fs.existsSync(CONFIG)) cfg = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
@@ -277,40 +278,24 @@ function main() {
     if (!fs.existsSync(file)) { console.warn('missing page', rel); continue; }
     let html = fs.readFileSync(file, 'utf8');
 
+    if (/http-equiv=["']refresh/i.test(html)) continue;
     // Upgrade FontAwesome CDN link to local fa-subset.min.css
     html = html.replace(/https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome\/6\.4\.0\/css\/all\.min\.css/g, '/css/fa-subset.min.css');
 
-    if (rel === 'index.html' || name === 'home') {
-      const homeReplacement = `    <link rel="stylesheet" href="css/bundle-home.min.css?v=${versions['home']}"><!-- built by tools/build-css.js -->\n`;
-      const homePattern = /[ \t]*<link\b[^>]*href=["'][^"']*bundle-home(?:-critical)?\.min\.css[^"']*["'][^>]*>(?:[ \t]*<!--[\s\S]*?-->)?[ \t]*(?:\r?\n[ \t]*<!--[\s\S]*?-->)*(?:\r?\n[ \t]*<noscript>[\s\S]*?<\/noscript>)*(?:\r?\n[ \t]*<script>[\s\S]*?<\/script>)*\r?\n?/i;
-      if (homePattern.test(html)) {
-        html = html.replace(homePattern, homeReplacement);
-      } else {
-        const basicLink = /[ \t]*<link\b[^>]*href=["'][^"']*bundle-home[^"']*["'][^>]*>(?:[ \t]*<!--[\s\S]*?-->)?[ \t]*\r?\n?/i;
-        if (basicLink.test(html)) {
-          html = html.replace(basicLink, homeReplacement);
-        }
-      }
-      fs.writeFileSync(file, html);
-      continue;
-    }
-
     const srcs = new Set(cfg.bundles[name]);
     const tagRe = /[ \t]*<link\b[^>]*>(?:<!-- built by tools\/build-css\.js[^>]*?-->)?[ \t]*\r?\n?/gi;
-    let prefix = null;
     let first = -1;
     html = html.replace(tagRe, (m, offset) => {
       if (!/rel=["']stylesheet["']/i.test(m)) return m;
       const hrefMatch = m.match(/href=["'](\/?)(css\/[^"'?]+\.css)(?:\?[^"']*)?["']/i);
       if (!hrefMatch) return m;
-      const slash = hrefMatch[1] || '';
       const href = hrefMatch[2];
       if (!srcs.has(href) && href !== `css/bundle-${name}.min.css`) return m;
-      if (prefix === null) { prefix = slash; first = offset; return '\u0000BUNDLE\u0000'; }
+      if (first === -1) { first = offset; return '\u0000BUNDLE\u0000'; }
       return '';
     });
     if (first === -1) { console.warn('no stylesheet links found in', rel); continue; }
-    const tag = `    <link rel="stylesheet" href="${prefix}css/bundle-${name}.min.css?v=${versions[name]}"><!-- built by tools/build-css.js from: ${cfg.bundles[name].map((f) => path.basename(f)).join(', ')} -->\n`;
+    const tag = `    <link rel="stylesheet" href="/css/bundle-${name}.min.css?v=${versions[name]}"><!-- built by tools/build-css.js from: ${cfg.bundles[name].map((f) => path.basename(f)).join(', ')} -->\n`;
     html = html.replace('\u0000BUNDLE\u0000', tag);
     fs.writeFileSync(file, html);
   }
@@ -339,7 +324,8 @@ function main() {
         if (!['images', 'video', 'posters', 'uploads', 'css', 'js'].includes(d.name)) restampBundles(p);
       } else if (d.name.endsWith('.html')) {
         const h = fs.readFileSync(p, 'utf8');
-        const next = h.replace(/(href=(["'])\/?css\/bundle-([a-z0-9-]+)\.min\.css)(?:\?v=[^"']*)?\2/g,
+        const next = h.replace(/(href=["'])\/?css\/fa-subset\.min\.css(?:\?v=[^"']*)?/g, `$1/css/fa-subset.min.css?v=${faHash}`)
+          .replace(/(href=(["'])\/?css\/bundle-([a-z0-9-]+)\.min\.css)(?:\?v=[^"']*)?\2/g,
           (whole, start, quote, name) => (versions[name] ? `${start}?v=${versions[name]}${quote}` : whole));
         if (next !== h) { fs.writeFileSync(p, next); restamped += 1; }
       }

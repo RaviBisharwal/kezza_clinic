@@ -1,6 +1,10 @@
 {
   "bundles": {
     "404": [
+      "css/services-navigation.css",
+      "css/quick-actions.css",
+      "css/kezza-ai.css",
+      "css/responsive.css",
       "css/styles.css",
       "css/scroll-3d.css",
       "css/header-pro.css",
@@ -327,6 +331,7 @@
     "book-appointment.html": "home",
     "blog/acne-scars-treatment-options/index.html": "content",
     "blog/body-sculpting-vs-weight-loss/index.html": "content",
+    "blog/botox-vs-dermal-fillers/index.html": "content",
     "blog/chemical-peels-vs-laser-toning/index.html": "content",
     "blog/cryolipolysis-fat-freezing-guide/index.html": "content",
     "blog/fue-vs-dhi-hair-transplant/index.html": "content",

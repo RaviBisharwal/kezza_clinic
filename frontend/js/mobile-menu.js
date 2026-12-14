@@ -49,6 +49,15 @@
             navMenu.appendChild(drawerCta);
         }
 
+        const call = document.querySelector(".nav-cta .btn-nav-call");
+        const booking = document.querySelector(".nav-cta .btn-primary");
+        const drawerCall = drawerCta.querySelector(".btn-drawer-call");
+        if (call && drawerCall) {
+            drawerCall.href = call.href;
+            drawerCall.lastChild.textContent = " Call " + call.textContent.trim();
+        }
+        if (booking) drawerCta.querySelector(".btn-drawer-book").href = booking.getAttribute("href");
+
         const closeBtn = document.getElementById("drawerCloseBtn");
         let lastActiveEl = null;
         let closeTimer = 0;

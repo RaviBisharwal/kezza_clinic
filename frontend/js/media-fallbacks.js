@@ -7,7 +7,7 @@
   function chooseFallback(p,alt){
     if(/logo\.(png|webp|jpe?g|svg)|\bkezza[-_ ]?logo/.test(p))return F+'logo.webp';
     if(/doctor|dr[-_ ]?[a-z]|\bdoctor\d/.test(p))return F+'clinical-team.webp';
-    if(/hair|scalp|follic|transplant|prp|gfc|wig|beard/.test(p))return F+'hair-restoration.webp';
+    if(/hair|scalp|follic|transplant|prp|gfc|wig|beard/.test(p))return '/images/hair-services/hair-transplant/hair-transplant-hero-clinical-procedure-kezza-jaipur.webp';
     if(/laser|electrolysis|hair[-_ ]?removal|q[-_ ]?switch|ipl/.test(p))return F+'laser-treatment.webp';
     if(/lip|microblad|eyeliner|permanent[-_ ]?makeup|pmu|neutralization/.test(p))return F+'permanent-makeup.webp';
     if(/hifu|cryo|body|weight|stretch[-_ ]?mark|contour/.test(p))return F+'body-treatment.webp';
