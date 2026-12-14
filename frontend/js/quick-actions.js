@@ -71,7 +71,7 @@
     function loadSoftNavigation() {
         if (document.querySelector('script[data-kezza-soft-navigation]')) return;
         var script = document.createElement('script');
-        script.src = '/js/soft-navigation.min.js?v=c8af3c05';
+        script.src = '/js/soft-navigation.min.js?v=f27ba7ff';
         script.async = false;
         script.defer = true;
         script.dataset.kezzaSoftNavigation = 'true';

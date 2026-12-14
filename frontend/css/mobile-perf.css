@@ -941,3 +941,198 @@ body {
     from { opacity: 0.3; }
     to { opacity: 1; }
 }
+
+/* ── 12. Clinical Skeleton Loading System (Media, Reviews & Route Transitions) ── */
+@keyframes kzSkeletonSweep {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.kz-sk-block {
+    background: linear-gradient(100deg, #e7eef4 25%, #f4f8fb 50%, #e7eef4 75%);
+    background-size: 200% 100%;
+    animation: kzSkeletonSweep 1.45s ease-in-out infinite;
+    border-radius: 8px;
+}
+
+.kz-img-loading {
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.kz-img-loading::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(100deg, #e7eef4 25%, #f5f9fc 50%, #e7eef4 75%);
+    background-size: 200% 100%;
+    animation: kzSkeletonSweep 1.45s ease-in-out infinite;
+}
+
+.hero-slideshow.kz-img-loading::before,
+.gallery-carousel-card.kz-img-loading::before,
+.kz-branch-media.kz-img-loading::before,
+.ba-slider-container.kz-img-loading::before {
+    background: linear-gradient(100deg, #0b1c2e 25%, #16324d 50%, #0b1c2e 75%);
+    background-size: 200% 100%;
+}
+
+.kz-img-loading img {
+    opacity: 0 !important;
+}
+
+.kz-img-ready img {
+    opacity: 1;
+    transition: opacity 0.32s ease;
+}
+
+/* Review Skeleton Cards (#testiGrid) */
+.kz-review-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e6eef5;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(12, 35, 56, 0.04);
+    min-height: 215px;
+}
+
+.kz-sk-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.kz-sk-pill {
+    width: 112px;
+    height: 18px;
+    border-radius: 999px;
+}
+
+.kz-sk-stars {
+    width: 92px;
+    height: 14px;
+    border-radius: 6px;
+}
+
+.kz-sk-line {
+    height: 12px;
+    border-radius: 6px;
+}
+
+.kz-sk-line.w-100 { width: 100%; }
+.kz-sk-line.w-92 { width: 92%; }
+.kz-sk-line.w-74 { width: 74%; }
+.kz-sk-line.w-50 { width: 50%; }
+.kz-sk-line.w-35 { width: 35%; }
+
+.kz-sk-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.kz-sk-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.kz-sk-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+/* Soft-Navigation Page Skeleton Shell */
+#kz-soft-nav-skeleton {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    background: #f8fbfd;
+    padding: 36px 20px;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+#kz-soft-nav-skeleton.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.kz-nav-sk-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.kz-nav-sk-hero {
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid #e6eef5;
+    padding: clamp(24px, 4vw, 44px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.kz-nav-sk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.kz-nav-sk-card {
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid #e6eef5;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.kz-nav-sk-thumb {
+    width: 100%;
+    height: 150px;
+    border-radius: 12px;
+}
+
+@media (max-width: 860px) {
+    .kz-nav-sk-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kz-sk-block,
+    .kz-img-loading::before {
+        animation: none !important;
+        background: #e7eef4;
+    }
+    .hero-slideshow.kz-img-loading::before,
+    .gallery-carousel-card.kz-img-loading::before,
+    .kz-branch-media.kz-img-loading::before,
+    .ba-slider-container.kz-img-loading::before {
+        background: #0e2236;
+    }
+}

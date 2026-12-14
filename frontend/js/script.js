@@ -128,4 +128,46 @@
       window.openKezzaChat(true);
     }
   });
+
+  // 6. Progressive Skeleton Shimmer for Unloaded Images across pages
+  function initMediaSkeletons() {
+    const frameSelectors = [
+      '.hero-slideshow',
+      '.gallery-carousel-card',
+      '.treatment-thumb-box',
+      '.kz-branch-media',
+      '.ba-slider-container',
+      '.service-media-frame',
+      '.dc-hero-media-wrap',
+      '.sm-hero-media-wrap',
+      '.doctor-image-wrapper',
+      '.doctor-card-img',
+      '.kz-doc-mini'
+    ];
+    document.querySelectorAll(frameSelectors.join(',')).forEach(function (frame) {
+      if (frame.dataset.kzSkelBound === '1') return;
+      const img = frame.classList.contains('hero-slideshow')
+        ? frame.querySelector('.slide:first-child img')
+        : frame.classList.contains('ba-slider-container')
+          ? frame.querySelector('img.ba-img-after')
+          : frame.querySelector('img');
+      if (!img) return;
+      frame.dataset.kzSkelBound = '1';
+      if (img.complete && img.naturalWidth > 0) return;
+
+      frame.classList.add('kz-img-loading');
+      let cleared = false;
+      function finish() {
+        if (cleared) return;
+        cleared = true;
+        frame.classList.remove('kz-img-loading');
+        frame.classList.add('kz-img-ready');
+      }
+      img.addEventListener('load', finish, { once: true });
+      img.addEventListener('error', finish, { once: true });
+      setTimeout(finish, 4000);
+    });
+  }
+  initMediaSkeletons();
+  document.addEventListener('kezza:routechange', initMediaSkeletons);
 });

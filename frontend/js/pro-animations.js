@@ -282,7 +282,12 @@
             }
 
             reveals.forEach(el => {
-                revealObserver.observe(el);
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight + 60) {
+                    el.classList.add('is-revealed');
+                } else {
+                    revealObserver.observe(el);
+                }
             });
         } else {
             reveals.forEach(el => el.classList.add('is-revealed'));
@@ -367,7 +372,7 @@
         if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
 
         const tiltElements = (scope || document).querySelectorAll(
-            '.stat-box-pro, .dc-metric-card, .sm-metric-card, .dc-treatment-card, .sm-treatment-card, .benefit-card'
+            '.dc-metric-card, .sm-metric-card, .dc-treatment-card, .sm-treatment-card, .benefit-card'
         );
         if (!tiltElements.length) return;
 

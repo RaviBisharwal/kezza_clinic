@@ -113,10 +113,22 @@
             '</div>';
     }
 
+    var SKELETON_CARD =
+        '<div class="kz-review-skeleton" aria-hidden="true">' +
+            '<div class="kz-sk-row"><span class="kz-sk-block kz-sk-stars"></span><span class="kz-sk-block kz-sk-pill"></span></div>' +
+            '<div class="kz-sk-block kz-sk-line w-100"></div>' +
+            '<div class="kz-sk-block kz-sk-line w-92"></div>' +
+            '<div class="kz-sk-block kz-sk-line w-74"></div>' +
+            '<div class="kz-sk-footer"><span class="kz-sk-block kz-sk-avatar"></span><div class="kz-sk-meta"><span class="kz-sk-block kz-sk-line w-50"></span><span class="kz-sk-block kz-sk-line w-35"></span></div></div>' +
+        '</div>';
+
     var cachedReviews = null;
 
     function loadReviews(clinic, clinicLabel, grid, loading) {
         if (loading) loading.style.display = 'flex';
+        if (!cachedReviews && !grid.querySelector('.kz-review-skeleton')) {
+            grid.innerHTML = SKELETON_CARD + SKELETON_CARD + SKELETON_CARD;
+        }
 
         function applyData(all) {
             if (loading) loading.style.display = 'none';

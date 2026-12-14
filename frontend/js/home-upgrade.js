@@ -126,13 +126,22 @@
             verticalBlocks.forEach(function (block) {
                 var isActive = block.getAttribute('data-vertical') === tabName;
                 block.classList.toggle('active', isActive);
+                var cards = block.querySelectorAll('.treatment-item-card');
                 if (isActive) {
+                    cards.forEach(function (card, idx) {
+                        card.style.setProperty('--kz-i', String(Math.min(idx, 4)));
+                        card.classList.add('kz-cascade-in');
+                    });
                     var track = block.querySelector('.kz-cards-scroll-track');
                     if (track) {
                         setTimeout(function () {
                             track.dispatchEvent(new Event('scroll'));
                         }, 50);
                     }
+                } else {
+                    cards.forEach(function (card) {
+                        card.classList.remove('kz-cascade-in');
+                    });
                 }
             });
         }
@@ -253,6 +262,7 @@
         var filterBtns = document.querySelectorAll('.kz-visit-pill-btn');
         var branches = document.querySelectorAll('.kz-branch-grid .kz-branch');
         if (!filterBtns.length || !branches.length) return;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         filterBtns.forEach(function (btn) {
             btn.addEventListener('click', function () {
@@ -261,23 +271,355 @@
                 filterBtns.forEach(function (b) { b.classList.remove('active'); });
                 this.classList.add('active');
 
+                var visibleIdx = 0;
                 branches.forEach(function (branch) {
                     var branchCity = branch.getAttribute('data-city');
+                    branch.classList.remove('kz-cascade-in');
                     if (city === 'all' || branchCity === city) {
                         branch.style.display = 'flex';
-                        branch.style.opacity = '0';
-                        branch.style.transform = 'translateY(12px)';
-                        setTimeout(function () {
-                            branch.style.transition = 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)';
-                            branch.style.opacity = '1';
-                            branch.style.transform = 'translateY(0)';
-                        }, 25);
+                        branch.classList.add('is-revealed');
+                        if (!reduced) {
+                            branch.style.setProperty('--kz-i', String(visibleIdx));
+                            void branch.offsetWidth;
+                            branch.classList.add('kz-cascade-in');
+                        }
+                        visibleIdx++;
                     } else {
                         branch.style.display = 'none';
                     }
                 });
             });
         });
+    }
+
+    /* ── 6. Modern Editorial Motion Architecture ─────────────────────────── */
+    var routeCleanups = [];
+    function registerCleanup(fn) {
+        routeCleanups.push(fn);
+    }
+
+    function prefersReducedMotion() {
+        return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    /* 6a. Scroll-linked Hero Depth Parallax (Desktop only) */
+    function initHeroParallax() {
+        if (prefersReducedMotion()) return;
+        var desktopMq = window.matchMedia && window.matchMedia('(min-width: 993px)');
+        if (!desktopMq || !desktopMq.matches) return;
+
+        var stage = document.querySelector('.hero-stage');
+        if (!stage) return;
+
+        var stageHeight = stage.offsetHeight || 640;
+        var inView = true;
+        var rafId = 0;
+
+        function updateDepth() {
+            rafId = 0;
+            if (!inView) return;
+            var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+            var p = Math.min(1, Math.max(0, y / Math.max(stageHeight * 0.9, 1)));
+            stage.style.setProperty('--kz-hero-p', p.toFixed(4));
+        }
+
+        function onScroll() {
+            if (!inView || rafId) return;
+            rafId = requestAnimationFrame(updateDepth);
+        }
+
+        function onResize() {
+            stageHeight = stage.offsetHeight || 640;
+            if (!rafId) rafId = requestAnimationFrame(updateDepth);
+        }
+
+        var io = null;
+        if ('IntersectionObserver' in window) {
+            io = new IntersectionObserver(function (entries) {
+                inView = entries[0].isIntersecting;
+                if (inView) onScroll();
+            }, { rootMargin: '100px 0px' });
+            io.observe(stage);
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onResize, { passive: true });
+        updateDepth();
+
+        registerCleanup(function () {
+            if (io) io.disconnect();
+            if (rafId) cancelAnimationFrame(rafId);
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onResize);
+        });
+    }
+
+    /* 6b. Fluid Gliding Pill Indicator for Tab & Filter Bars */
+    function initSlidingTabs() {
+        var configs = [
+            { container: '.kz-verticals-nav-inner', active: '.kz-vnav-btn.active' },
+            { container: '.testi-clinic-tabs', active: '.testi-clinic-tab.active' },
+            { container: '.kz-visit-filters', active: '.kz-visit-pill-btn.active' }
+        ];
+
+        configs.forEach(function (cfg) {
+            var container = document.querySelector(cfg.container);
+            if (!container || container.dataset.gliderInit === 'true') return;
+            container.dataset.gliderInit = 'true';
+
+            var glider = container.querySelector('.kz-tab-glider');
+            if (!glider) {
+                glider = document.createElement('span');
+                glider.className = 'kz-tab-glider is-instant';
+                glider.setAttribute('aria-hidden', 'true');
+                container.insertBefore(glider, container.firstChild);
+            }
+            container.classList.add('has-glider');
+
+            function syncGlider(instant) {
+                var activeBtn = container.querySelector(cfg.active);
+                if (!activeBtn || activeBtn.offsetWidth === 0) {
+                    glider.style.opacity = '0';
+                    return;
+                }
+                if (instant) glider.classList.add('is-instant');
+                glider.style.width = activeBtn.offsetWidth + 'px';
+                glider.style.height = activeBtn.offsetHeight + 'px';
+                glider.style.transform = 'translate3d(' + activeBtn.offsetLeft + 'px, ' + activeBtn.offsetTop + 'px, 0)';
+                glider.style.opacity = '1';
+                if (instant) {
+                    requestAnimationFrame(function () {
+                        glider.classList.remove('is-instant');
+                    });
+                }
+            }
+
+            syncGlider(true);
+
+            function onClick() {
+                requestAnimationFrame(function () {
+                    syncGlider(false);
+                });
+            }
+            container.addEventListener('click', onClick);
+
+            var ro = null;
+            if ('ResizeObserver' in window) {
+                ro = new ResizeObserver(function () { syncGlider(true); });
+                ro.observe(container);
+            }
+
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(function () { syncGlider(true); });
+            }
+
+            registerCleanup(function () {
+                container.removeEventListener('click', onClick);
+                if (ro) ro.disconnect();
+            });
+        });
+    }
+
+    /* 6c. Editorial Scroll Reveals for Section Headings not handled by pro-animations.js */
+    function initEditorialReveals() {
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+        document.documentElement.classList.add('kz-motion-ready');
+
+        var targets = [];
+        var branchHeader = document.querySelector('.kz-branches-header');
+        if (branchHeader) targets.push({ el: branchHeader, delay: 0 });
+
+        var faqTitle = document.querySelector('.kz-faq-title');
+        if (faqTitle) targets.push({ el: faqTitle, delay: 0 });
+
+        if (!targets.length) return;
+
+        var io = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                el.classList.add('kz-in');
+                observer.unobserve(el);
+                setTimeout(function () {
+                    el.style.removeProperty('--kz-delay');
+                }, 850);
+            });
+        }, { threshold: 0.06, rootMargin: '120px 0px 40px 0px' });
+
+        targets.forEach(function (item) {
+            var el = item.el;
+            if (el.classList.contains('kz-in')) return;
+            el.classList.add('kz-reveal-up');
+            if (item.delay > 0) {
+                el.style.setProperty('--kz-delay', item.delay.toFixed(3) + 's');
+            }
+            var rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight + 60) {
+                el.classList.add('kz-in');
+                el.style.removeProperty('--kz-delay');
+            } else {
+                io.observe(el);
+            }
+        });
+
+        registerCleanup(function () { io.disconnect(); });
+    }
+
+    /* 6d. Desktop Cursor-Follow Specular Sheen on Feature & Stat Cards */
+    function initCursorSheen() {
+        if (prefersReducedMotion()) return;
+        var pointerMq = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)');
+        if (!pointerMq || !pointerMq.matches) return;
+
+        var grids = document.querySelectorAll('.features-grid-pro, .stats-grid-pro');
+        grids.forEach(function (grid) {
+            var activeCard = null;
+            var latestX = 0;
+            var latestY = 0;
+            var rafId = 0;
+
+            function paint() {
+                rafId = 0;
+                if (!activeCard) return;
+                var rect = activeCard.getBoundingClientRect();
+                activeCard.style.setProperty('--kz-mx', (latestX - rect.left).toFixed(1) + 'px');
+                activeCard.style.setProperty('--kz-my', (latestY - rect.top).toFixed(1) + 'px');
+            }
+
+            function onMove(e) {
+                if (document.body && document.body.classList.contains('is-scrolling')) return;
+                var card = e.target.closest('.feature-card-pro, .stat-box-pro');
+                if (!card) return;
+                activeCard = card;
+                latestX = e.clientX;
+                latestY = e.clientY;
+                if (!rafId) rafId = requestAnimationFrame(paint);
+            }
+
+            function onLeave() {
+                activeCard = null;
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = 0;
+                }
+            }
+
+            grid.addEventListener('pointermove', onMove, { passive: true });
+            grid.addEventListener('pointerleave', onLeave, { passive: true });
+
+            registerCleanup(function () {
+                if (rafId) cancelAnimationFrame(rafId);
+                grid.removeEventListener('pointermove', onMove);
+                grid.removeEventListener('pointerleave', onLeave);
+            });
+        });
+    }
+
+    /* 6e. One-Time Architectural Before/After Reveal Sweep */
+    function initComparisonPeek() {
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+        var container = document.getElementById('hairComparisonSlider');
+        if (!container || container.dataset.peekDone === 'true') return;
+
+        var beforeWrap = container.querySelector('.ba-img-before-wrap');
+        var beforeImg = beforeWrap ? beforeWrap.querySelector('img') : null;
+        var divider = container.querySelector('.ba-divider');
+        var handle = container.querySelector('.ba-handle');
+        if (!beforeWrap || !divider) return;
+
+        var cancelled = false;
+        var rafId = 0;
+
+        function cancelPeek() {
+            cancelled = true;
+            if (rafId) cancelAnimationFrame(rafId);
+            beforeWrap.style.transition = '';
+        }
+
+        container.addEventListener('pointerdown', cancelPeek, { once: true, passive: true });
+        container.addEventListener('touchstart', cancelPeek, { once: true, passive: true });
+        if (handle) handle.addEventListener('keydown', cancelPeek, { once: true });
+
+        var io = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting || cancelled) return;
+            io.disconnect();
+            container.dataset.peekDone = 'true';
+
+            setTimeout(function () {
+                if (cancelled) return;
+                if (beforeImg && container.offsetWidth > 0 && container.offsetHeight > 0) {
+                    beforeImg.style.width = Math.round(container.offsetWidth) + 'px';
+                    beforeImg.style.height = Math.round(container.offsetHeight) + 'px';
+                }
+                beforeWrap.style.transition = 'none';
+                var start = performance.now();
+                var duration = 1450;
+
+                function step(now) {
+                    if (cancelled) return;
+                    var t = Math.min(1, (now - start) / duration);
+                    // Smooth single-period sine sweep: 50 -> 34 -> 66 -> 50
+                    var envelope = Math.sin(Math.PI * t);
+                    var offset = Math.sin(Math.PI * 2 * t) * 16 * envelope;
+                    var pct = 50 - offset;
+
+                    beforeWrap.style.width = pct.toFixed(2) + '%';
+                    divider.style.left = pct.toFixed(2) + '%';
+                    if (handle) handle.setAttribute('aria-valuenow', String(Math.round(pct)));
+
+                    if (t < 1) {
+                        rafId = requestAnimationFrame(step);
+                    } else {
+                        beforeWrap.style.width = '50%';
+                        divider.style.left = '50%';
+                        beforeWrap.style.transition = '';
+                        if (handle) handle.setAttribute('aria-valuenow', '50');
+                    }
+                }
+                rafId = requestAnimationFrame(step);
+            }, 200);
+        }, { threshold: 0.45 });
+
+        io.observe(container);
+
+        registerCleanup(function () {
+            cancelPeek();
+            io.disconnect();
+            container.removeEventListener('pointerdown', cancelPeek);
+            container.removeEventListener('touchstart', cancelPeek);
+            if (handle) handle.removeEventListener('keydown', cancelPeek);
+        });
+    }
+
+    /* 6f. Staggered Entrance for Dynamically Loaded Patient Reviews */
+    function initReviewsCascade() {
+        if (prefersReducedMotion() || !('MutationObserver' in window)) return;
+        var grid = document.getElementById('testiGrid');
+        if (!grid) return;
+
+        function cascadeCards() {
+            var cards = grid.querySelectorAll('.testi-card-pro');
+            cards.forEach(function (card, idx) {
+                card.style.setProperty('--kz-i', String(Math.min(idx, 5)));
+                card.classList.add('kz-cascade-in');
+            });
+        }
+
+        cascadeCards();
+
+        var mo = new MutationObserver(function () {
+            cascadeCards();
+        });
+        mo.observe(grid, { childList: true });
+
+        registerCleanup(function () { mo.disconnect(); });
+    }
+
+    function cleanupAll() {
+        while (routeCleanups.length) {
+            try { routeCleanups.pop()(); } catch (e) {}
+        }
+        document.documentElement.classList.remove('kz-motion-ready');
     }
 
     function boot() {
@@ -287,6 +629,17 @@
         initFaq();
         initTeaserAutoDismiss();
         initBranchFilters();
+        initEditorialReveals();
+        initHeroParallax();
+        initSlidingTabs();
+        initCursorSheen();
+        initComparisonPeek();
+        initReviewsCascade();
+
+        // Defer binding route-leave cleanup past soft-navigation's synchronous kezza:routechange dispatch.
+        setTimeout(function () {
+            document.addEventListener('kezza:routechange', cleanupAll, { once: true });
+        }, 0);
     }
 
     if (document.readyState === 'loading') {

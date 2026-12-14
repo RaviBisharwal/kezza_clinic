@@ -810,6 +810,27 @@
         progress.id = 'kz-soft-nav-progress';
         progress.setAttribute('aria-hidden', 'true');
         document.body.appendChild(progress);
+
+        var navSkeleton = document.createElement('div');
+        navSkeleton.id = 'kz-soft-nav-skeleton';
+        navSkeleton.setAttribute('aria-hidden', 'true');
+        navSkeleton.innerHTML = [
+            '<div class="kz-nav-sk-inner">',
+                '<div class="kz-nav-sk-hero">',
+                    '<div class="kz-sk-block" style="width:160px;height:22px;border-radius:999px;"></div>',
+                    '<div class="kz-sk-block" style="width:68%;height:34px;"></div>',
+                    '<div class="kz-sk-block" style="width:48%;height:34px;"></div>',
+                    '<div class="kz-sk-block" style="width:82%;height:14px;margin-top:6px;"></div>',
+                '</div>',
+                '<div class="kz-nav-sk-grid">',
+                    '<div class="kz-nav-sk-card"><div class="kz-sk-block kz-nav-sk-thumb"></div><div class="kz-sk-block kz-sk-line w-74"></div><div class="kz-sk-block kz-sk-line w-100"></div></div>',
+                    '<div class="kz-nav-sk-card"><div class="kz-sk-block kz-nav-sk-thumb"></div><div class="kz-sk-block kz-sk-line w-74"></div><div class="kz-sk-block kz-sk-line w-100"></div></div>',
+                    '<div class="kz-nav-sk-card"><div class="kz-sk-block kz-nav-sk-thumb"></div><div class="kz-sk-block kz-sk-line w-74"></div><div class="kz-sk-block kz-sk-line w-100"></div></div>',
+                '</div>',
+            '</div>'
+        ].join('');
+        document.body.appendChild(navSkeleton);
+
         history.replaceState(Object.assign({}, history.state || {}, {
             kzSoftNavigation: true,
             kzScrollY: window.scrollY,
@@ -818,10 +839,26 @@
         return true;
     }
 
+    var skeletonTimer = null;
+
     function setProgress(active) {
         var progress = document.getElementById('kz-soft-nav-progress');
+        var navSkeleton = document.getElementById('kz-soft-nav-skeleton');
         if (progress) progress.classList.toggle('is-loading', active);
         if (outlet) outlet.classList.toggle('is-loading', active);
+        if (skeletonTimer) {
+            clearTimeout(skeletonTimer);
+            skeletonTimer = null;
+        }
+        if (navSkeleton) {
+            if (active) {
+                skeletonTimer = setTimeout(function () {
+                    if (activeRequest) navSkeleton.classList.add('is-visible');
+                }, 140);
+            } else {
+                navSkeleton.classList.remove('is-visible');
+            }
+        }
     }
 
     // A newly opened page fades in and rises a little; only the content between header and footer moves.

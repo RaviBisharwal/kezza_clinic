@@ -272,19 +272,7 @@ h1, h2, h3, h4, h5, h6, .hero-h1 {
     z-index: 5;
 }
 
-/* Staggered Entrance Animations */
-@keyframes heroFadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(22px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Eyebrow Pill with Live Pulse Dot */
+/* Eyebrow Pill with Subtle Live Status Dot */
 .hero-eyebrow {
     display: inline-flex;
     align-items: center;
@@ -294,35 +282,26 @@ h1, h2, h3, h4, h5, h6, .hero-h1 {
     font-weight: 700;
     letter-spacing: .15em;
     text-transform: uppercase;
-    color: #00AFC0;
+    color: #a5f3fc;
     padding: 8px 18px;
-    border: 1.5px solid rgba(255, 215, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 100px;
     background: rgba(8, 20, 36, 0.72);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     margin-bottom: 22px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(255, 215, 0, 0.15);
-    animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both 0.15s;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
 }
 
 .hero-eyebrow .pulse-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: #10b981;
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-    animation: livePulse 2s infinite;
+    background: #2dd4bf;
     display: inline-block;
 }
 
-@keyframes livePulse {
-    0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-    70%  { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-}
-
-/* Grand Hero Heading — Modern Clinical Aesthetic */
+/* Grand Hero Heading — Modern Clinical Editorial Aesthetic */
 .hero-h1 {
     font-family: var(--kz-font-heading) !important;
     font-size: clamp(2rem, 4.2vw, 3.75rem);
@@ -331,7 +310,6 @@ h1, h2, h3, h4, h5, h6, .hero-h1 {
     color: #ffffff;
     margin: 0 0 22px;
     text-shadow: 0 3px 25px rgba(0, 0, 0, 0.45);
-    animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both 0.35s;
 }
 
 .hero-h1 .hero-line {
@@ -355,14 +333,13 @@ h1, h2, h3, h4, h5, h6, .hero-h1 {
 .hero-h1 .hero-amp,
 .hero-h1 .hero-plus {
     display: inline-block;
-    color: #00AFC0;
+    color: #5eead4;
     font-family: var(--kz-font-heading) !important;
     font-weight: 700;
     font-style: normal !important;
     font-size: 0.9em;
     margin: 0 0.14em;
     vertical-align: 0;
-    filter: drop-shadow(0 2px 8px rgba(0, 175, 192, 0.45));
 }
 
 .hero-h1 .hero-amp-city,
@@ -382,40 +359,16 @@ h1, h2, h3, h4, h5, h6, .hero-h1 {
     white-space: nowrap;
 }
 
-/* Metallic Teal-Gold on Jaipur & Sikar */
-.hero-h1 em {
-    font-style: normal;
-    font-weight: 800;
-    background: linear-gradient(135deg, #00AFC0 0%, #fff0a8 25%, #00d2e0 55%, #00AFC0 85%, #ffb700 100%);
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: heroGoldShimmer 6s ease-in-out infinite;
-    display: inline-block;
-    filter: drop-shadow(0 2px 14px rgba(255, 215, 0, 0.25));
-}
-
-@keyframes heroGoldShimmer {
-    0%, 100% { background-position: 0% 50%; }
-    50%      { background-position: 100% 50%; }
-}
-
-/* Teal-emerald shimmer for "Ajmer" */
+/* Clean Luminous Clinical Accent on City Names */
+.hero-h1 em,
 .hero-h1 em.hero-ajmer {
     font-style: normal;
     font-weight: 800;
-    background: linear-gradient(135deg, #00d2e0 0%, #00f5c0 30%, #00bfd2 60%, #4df5c0 85%, #00d2e0 100%);
-    background-size: 250% auto;
+    color: #5eead4;
+    background: linear-gradient(135deg, #a5f3fc 0%, #5eead4 55%, #2dd4bf 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: heroTealShimmer 6s ease-in-out infinite 1s;
     display: inline-block;
-    filter: drop-shadow(0 2px 14px rgba(0, 210, 224, 0.3));
-}
-
-@keyframes heroTealShimmer {
-    0%, 100% { background-position: 0% 50%; }
-    50%      { background-position: 100% 50%; }
 }
 
 /* Refined Subtitle */
@@ -428,7 +381,6 @@ h1, h2, h3, h4, h5, h6, .hero-h1 {
     max-width: 32em;
     font-weight: 400;
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-    animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both 0.55s;
 }
 
 /* Standalone Modern CTAs */
@@ -442,7 +394,6 @@ h1, h2, h3, h4, h5, h6, .hero-h1 {
     border: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both 0.75s;
 }
 
 .hero-btn {
@@ -1464,14 +1415,12 @@ h1, h2, h3, h4, h5, h6, .hero-h1 {
     transform: scale(1.05);
 }
 
-/* Gold sheen sweep on primary buttons */
-.hero-btn-primary,
+/* Subtle sheen sweep on view-more button */
 .kz-more-btn {
     position: relative;
     overflow: hidden;
 }
 
-.hero-btn-primary::after,
 .kz-more-btn::after {
     content: "";
     position: absolute;
@@ -1485,7 +1434,6 @@ h1, h2, h3, h4, h5, h6, .hero-h1 {
     pointer-events: none;
 }
 
-.hero-btn-primary:hover::after,
 .kz-more-btn:hover::after {
     left: 130%;
 }
@@ -1504,7 +1452,6 @@ h1, h2, h3, h4, h5, h6, .hero-h1 {
     .kz-branch:hover,
     .stat-box-pro:hover { transform: none; }
 
-    .hero-btn-primary::after,
     .kz-more-btn::after { display: none; }
 }
 
@@ -2215,151 +2162,214 @@ p.section-subhead,
 }
 
 /* ==========================================================================
-   13. PROFESSIONAL CLINICAL ANIMATIONS & MICRO-INTERACTIONS SUITE
-   Silky smooth, GPU-accelerated micro-interactions & scroll-driven physics.
+   13. MODERN EDITORIAL MOTION & INTERACTION ARCHITECTURE
+   Restrained architectural easing, scroll depth, fluid tab gliders & media curtains.
    ========================================================================== */
 
 /* ── A. Progressive Scroll-Driven Reveal Engine ── */
+.pro-reveal:not(.is-revealed),
 .pro-anim-active .pro-reveal:not(.is-revealed) {
     opacity: 0 !important;
-    transform: translateY(28px) !important;
+    transform: translate3d(0, 18px, 0) !important;
     pointer-events: none;
-    will-change: opacity, transform;
 }
 
+.pro-reveal,
 .pro-anim-active .pro-reveal {
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) !important;
     will-change: opacity, transform;
 }
 
+.pro-reveal.is-revealed,
 .pro-anim-active .pro-reveal.is-revealed {
     opacity: 1 !important;
-    transform: translateY(0) !important;
+    transform: translate3d(0, 0, 0) !important;
     pointer-events: auto;
+    will-change: auto;
 }
 
-.pro-anim-active .pro-reveal.stagger-1 { transition-delay: 0.06s !important; }
-.pro-anim-active .pro-reveal.stagger-2 { transition-delay: 0.12s !important; }
-.pro-anim-active .pro-reveal.stagger-3 { transition-delay: 0.18s !important; }
-.pro-anim-active .pro-reveal.stagger-4 { transition-delay: 0.24s !important; }
-.pro-anim-active .pro-reveal.stagger-5 { transition-delay: 0.30s !important; }
-.pro-anim-active .pro-reveal.stagger-6 { transition-delay: 0.36s !important; }
+.pro-reveal.stagger-1 { transition-delay: 0.04s !important; }
+.pro-reveal.stagger-2 { transition-delay: 0.09s !important; }
+.pro-reveal.stagger-3 { transition-delay: 0.14s !important; }
+.pro-reveal.stagger-4 { transition-delay: 0.19s !important; }
+.pro-reveal.stagger-5 { transition-delay: 0.24s !important; }
+.pro-reveal.stagger-6 { transition-delay: 0.29s !important; }
 
-/* ── B. Hero Section Staggered Entrance & Ambient Keyframes ── */
+/* Editorial reveals for branches, FAQ, and bottom CTA (only active when JS marks html.kz-motion-ready) */
+html.kz-motion-ready .kz-reveal-up:not(.kz-in) {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+}
+
+html.kz-motion-ready .kz-reveal-up {
+    transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+    transition-delay: var(--kz-delay, 0s);
+}
+
+html.kz-motion-ready .kz-reveal-up.kz-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Editorial Media Curtain Settle */
+html.kz-motion-ready .case-card-pro:not(.is-revealed) .case-img-pair,
+html.kz-motion-ready .kz-branch:not(.is-revealed) .kz-branch-media {
+    clip-path: inset(5% 0 0 0);
+}
+
+html.kz-motion-ready .case-card-pro .case-img-pair,
+html.kz-motion-ready .kz-branch .kz-branch-media {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.88s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.kz-motion-ready .case-card-pro:not(.is-revealed) .case-img-pair img,
+html.kz-motion-ready .kz-branch:not(.is-revealed) .kz-branch-media img,
+html.kz-motion-ready .results-interactive-wrap:not(.is-revealed) .ba-slider-container .ba-img-after {
+    transform: scale(1.07);
+}
+
+html.kz-motion-ready .case-card-pro:not(:hover) .case-img-pair img,
+html.kz-motion-ready .kz-branch:not(:hover) .kz-branch-media img,
+html.kz-motion-ready .results-interactive-wrap .ba-slider-container .ba-img-after {
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── B. Hero Masked Typography Reveal & Scroll Depth Parallax ── */
 @keyframes kzHeroEyebrow {
     0% {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translate3d(0, -10px, 0);
     }
     100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
-@keyframes kzHeroTextUp {
+@keyframes kzEditorialLineIn {
     0% {
         opacity: 0;
-        transform: translateY(22px);
+        transform: translate3d(0, 26px, 0);
+        clip-path: inset(-12% -4% 110% -4%);
     }
     100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
+        clip-path: inset(-12% -4% -24% -4%);
     }
 }
 
-@keyframes kzPulseRing {
+@keyframes kzHeroSubIn {
     0% {
-        transform: scale(0.9);
-        box-shadow: 0 0 0 0 rgba(0, 175, 192, 0.65);
-    }
-    70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 9px rgba(0, 175, 192, 0);
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
     }
     100% {
-        transform: scale(0.9);
-        box-shadow: 0 0 0 0 rgba(0, 175, 192, 0);
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
     }
 }
 
-@keyframes kzShimmerSweep {
-    0% {
-        transform: translateX(-120%) rotate(25deg);
+@keyframes kzStatusBreath {
+    0%, 100% {
+        opacity: 0.72;
+        transform: scale(0.92);
     }
-    100% {
-        transform: translateX(240%) rotate(25deg);
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
     }
 }
 
 @keyframes kzPlayPulse {
     0% {
-        box-shadow: 0 0 0 0 rgba(0, 175, 192, 0.7);
+        box-shadow: 0 0 0 0 rgba(0, 175, 192, 0.55);
     }
     70% {
-        box-shadow: 0 0 0 14px rgba(0, 175, 192, 0);
+        box-shadow: 0 0 0 12px rgba(0, 175, 192, 0);
     }
     100% {
         box-shadow: 0 0 0 0 rgba(0, 175, 192, 0);
     }
 }
 
-@keyframes kzHandleBeacon {
-    0%, 100% {
-        box-shadow: 0 0 0 0 rgba(0, 175, 192, 0.6), 0 8px 24px rgba(0, 0, 0, 0.28);
+@keyframes kzCardCascade {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.985);
     }
-    50% {
-        box-shadow: 0 0 0 12px rgba(0, 175, 192, 0), 0 12px 28px rgba(0, 0, 0, 0.32);
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
     }
 }
 
-@keyframes kzScanBreath {
-    0%, 100% {
-        box-shadow: 0 4px 14px rgba(0, 175, 192, 0.28);
-    }
-    50% {
-        box-shadow: 0 4px 22px rgba(0, 175, 192, 0.65);
-    }
+.kz-cascade-in {
+    animation: kzCardCascade 0.48s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--kz-i, 0) * 48ms) backwards;
 }
 
 /* Hero elements entry */
 .hero-copy .hero-eyebrow {
-    animation: kzHeroEyebrow 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: kzHeroEyebrow 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .hero-copy .hero-eyebrow .pulse-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--kz-teal);
-    vertical-align: middle;
-    margin-right: 6px;
-    animation: kzPulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    animation: kzStatusBreath 3.2s ease-in-out infinite;
 }
 
 .hero-copy .hero-h1 .hero-line-1 {
-    display: inline-block;
-    animation: kzHeroTextUp 0.85s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+    display: block;
+    animation: kzEditorialLineIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.10s both;
 }
 
 .hero-copy .hero-h1 .hero-line-2 {
-    display: inline-block;
-    animation: kzHeroTextUp 0.85s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+    display: block;
+    animation: kzEditorialLineIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.20s both;
 }
 
 .hero-copy .hero-h1 .hero-line-3 {
-    display: inline-block;
-    animation: kzHeroTextUp 0.85s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+    display: block;
+    animation: kzEditorialLineIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both;
 }
 
 .hero-copy .hero-sub {
-    animation: kzHeroTextUp 0.85s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: kzHeroSubIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
 }
 
 .hero-copy .hero-ctas {
-    animation: kzHeroTextUp 0.85s 0.40s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: kzHeroSubIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+}
+
+/* Scroll-linked desktop hero depth */
+@media (min-width: 993px) {
+    .hero-stage {
+        --kz-hero-p: 0;
+    }
+
+    .hero-section .hero-slideshow {
+        transform: translate3d(0, calc(var(--kz-hero-p, 0) * 52px), 0) scale(calc(1 + var(--kz-hero-p, 0) * 0.03));
+        will-change: transform;
+    }
+
+    .hero-section .hero-copy {
+        transform: translate3d(0, calc(var(--kz-hero-p, 0) * -22px), 0);
+        opacity: calc(1 - var(--kz-hero-p, 0) * 0.48);
+        will-change: transform, opacity;
+    }
+}
+
+.hero-progress {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.hero-progress span {
+    background: linear-gradient(90deg, rgba(0, 175, 192, 0.65), #5eead4);
 }
 
 /* ── C. High-End Button Micro-Physics ── */
@@ -2368,8 +2378,8 @@ p.section-subhead,
 .cta-banner-card .hero-btn-primary {
     position: relative;
     overflow: hidden;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                 background 0.3s ease !important;
 }
 
@@ -2377,27 +2387,29 @@ p.section-subhead,
 .nav-cta .btn-primary::after {
     content: '';
     position: absolute;
-    top: -60%;
-    left: -80%;
-    width: 60%;
-    height: 220%;
+    top: -40%;
+    left: -115%;
+    width: 52%;
+    height: 180%;
     background: linear-gradient(
         90deg,
         rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0.24) 50%,
         rgba(255, 255, 255, 0) 100%
     );
+    transform: skewX(-22deg);
+    transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
 }
 
 .hero-btn-primary:hover::after,
 .nav-cta .btn-primary:hover::after {
-    animation: kzShimmerSweep 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+    left: 145%;
 }
 
 .hero-btn-primary:hover {
     transform: translateY(-2px) !important;
-    box-shadow: 0 12px 28px -4px rgba(0, 175, 192, 0.45) !important;
+    box-shadow: 0 12px 28px -4px rgba(0, 175, 192, 0.42) !important;
 }
 
 .hero-btn-primary:active,
@@ -2406,7 +2418,7 @@ p.section-subhead,
 }
 
 .hero-btn-primary .cta-arrow {
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-btn-primary:hover .cta-arrow {
@@ -2414,7 +2426,7 @@ p.section-subhead,
 }
 
 .hero-btn-ghost {
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 0.3s ease,
                 background-color 0.3s ease,
                 box-shadow 0.3s ease !important;
@@ -2429,14 +2441,14 @@ p.section-subhead,
     transform: translateY(1px) scale(0.985) !important;
 }
 
-/* ── D. Trust Strip Micro-Interactions ── */
+/* ── D. Trust Strip & Gallery Spotlight Focus ── */
 .kz-trust-list li {
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, border-color 0.28s ease !important;
     cursor: default;
 }
 
 .kz-trust-list li:hover {
-    transform: translateY(-2px) scale(1.02);
+    transform: translateY(-2px);
 }
 
 .kz-trust-list li strong {
@@ -2447,28 +2459,160 @@ p.section-subhead,
     color: var(--kz-teal-light);
 }
 
-/* ── E. Feature Cards Squircle & Gradient Glow ── */
+@media (hover: hover) and (pointer: fine) {
+    .gallery-carousel-card {
+        transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.42s ease,
+                    filter 0.42s ease,
+                    box-shadow 0.42s ease,
+                    border-color 0.35s ease !important;
+    }
+
+    .gallery-carousel-track:hover .gallery-carousel-card:not(:hover) {
+        opacity: 0.72;
+        filter: saturate(0.86);
+        transform: scale(0.985) !important;
+    }
+
+    .gallery-card-overlay .gallery-card-tag,
+    .gallery-card-overlay .item-heading {
+        transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-carousel-card:hover .gallery-card-overlay .gallery-card-tag {
+        transform: translate3d(0, -3px, 0);
+    }
+
+    .gallery-carousel-card:hover .gallery-card-overlay .item-heading {
+        transform: translate3d(0, -2px, 0);
+    }
+}
+
+/* ── E. Feature Cards Hairline Draw, Tabular Stats & Cursor Specular Sheen ── */
+.feature-card-pro::before {
+    transform: scaleX(0);
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.14s !important;
+}
+
+.feature-card-pro.is-revealed::before {
+    transform: scaleX(0.32);
+}
+
+.feature-card-pro:hover::before {
+    transform: scaleX(1) !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.38s !important;
+}
+
 .feature-card-pro .icon-squircle {
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .feature-card-pro:hover .icon-squircle {
-    transform: scale(1.08) rotate(-3deg) !important;
+    transform: scale(1.06) !important;
 }
 
 .feature-card-pro .card-footer-micro i {
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .feature-card-pro:hover .card-footer-micro i {
     transform: translateX(4px) !important;
 }
 
-/* ── F. Clinical Treatment & Services Cards ── */
+.stat-number-pro {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .feature-card-pro::after,
+    .stat-box-pro::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+            260px circle at var(--kz-mx, 50%) var(--kz-my, 50%),
+            rgba(0, 175, 192, 0.085),
+            transparent 72%
+        );
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+        z-index: 0;
+    }
+
+    .feature-card-pro > *,
+    .stat-box-pro > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .feature-card-pro:hover::after,
+    .stat-box-pro:hover::after {
+        opacity: 1;
+    }
+}
+
+/* ── F. Fluid Gliding Pill Indicator for Tab & Filter Bars ── */
+.kz-verticals-nav-inner.has-glider,
+.testi-clinic-tabs.has-glider,
+.kz-visit-filters.has-glider {
+    position: relative !important;
+}
+
+.kz-tab-glider {
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #00afc0 0%, #008f9c 100%);
+    box-shadow: 0 5px 16px rgba(0, 143, 156, 0.28);
+    pointer-events: none;
+    z-index: 0;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.2s ease;
+    will-change: transform, width, height;
+}
+
+.kz-tab-glider.is-instant {
+    transition: none !important;
+}
+
+.kz-verticals-nav-inner.has-glider .kz-vnav-btn,
+.testi-clinic-tabs.has-glider .testi-clinic-tab,
+.kz-visit-filters.has-glider .kz-visit-pill-btn {
+    position: relative;
+    z-index: 1;
+}
+
+.kz-verticals-nav-inner.has-glider .kz-vnav-btn.active,
+.kz-verticals-nav-inner.has-glider .kz-vnav-btn.active:hover,
+.testi-clinic-tabs.has-glider .testi-clinic-tab.active,
+.testi-clinic-tabs.has-glider .testi-clinic-tab.active:hover,
+.kz-visit-filters.has-glider .kz-visit-pill-btn.active,
+.kz-visit-filters.has-glider .kz-visit-pill-btn.active:hover {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+@media (max-width: 768px) {
+    .kz-verticals-nav-inner.has-glider .kz-tab-glider {
+        border-radius: 11px;
+    }
+}
+
+/* ── G. Clinical Treatment & Services Cards ── */
 .treatment-item-card {
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 0.3s ease !important;
 }
 
@@ -2479,7 +2623,7 @@ p.section-subhead,
 }
 
 .treatment-item-card .treatment-thumb img {
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
     will-change: transform;
 }
 
@@ -2492,8 +2636,8 @@ p.section-subhead,
 }
 
 .service-category-card {
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 0.3s ease !important;
 }
 
@@ -2502,22 +2646,21 @@ p.section-subhead,
     box-shadow: 0 14px 30px -8px rgba(0, 175, 192, 0.14) !important;
 }
 
-/* ── G. Before/After Comparison Interactive Beacon ── */
+/* ── H. Before/After Comparison Tactile Handle ── */
 .ba-handle {
-    animation: kzHandleBeacon 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite !important;
-    transition: transform 0.2s ease !important;
+    animation: none !important;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important;
 }
 
 .ba-handle:hover,
 .ba-slider-container:active .ba-handle {
-    transform: translate(-50%, -50%) scale(1.12) !important;
-    animation: none !important;
-    box-shadow: 0 0 0 6px rgba(0, 175, 192, 0.4), 0 14px 32px rgba(0, 0, 0, 0.35) !important;
+    transform: translate(-50%, -50%) scale(1.1) !important;
+    box-shadow: 0 0 0 4px #ffffff, 0 10px 28px rgba(0, 175, 192, 0.45) !important;
 }
 
 .case-card-pro {
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 0.3s ease !important;
 }
 
@@ -2528,17 +2671,17 @@ p.section-subhead,
 }
 
 .case-card-pro .case-img-wrap img {
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .case-card-pro:hover .case-img-wrap img {
     transform: scale(1.04) !important;
 }
 
-/* ── H. Patient Reviews & Video Testimonials ── */
+/* ── I. Patient Reviews & Video Testimonials ── */
 .testi-card-pro {
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 0.3s ease !important;
 }
 
@@ -2549,7 +2692,7 @@ p.section-subhead,
 }
 
 .testi-filter-btn {
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
                 background 0.25s ease,
                 color 0.25s ease,
                 box-shadow 0.25s ease !important;
@@ -2564,18 +2707,18 @@ p.section-subhead,
 }
 
 .testi-video-card .video-play-btn {
-    animation: kzPlayPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite !important;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    animation: kzPlayPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite !important;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .testi-video-card:hover .video-play-btn {
-    transform: translate(-50%, -50%) scale(1.12) !important;
+    transform: translate(-50%, -50%) scale(1.1) !important;
 }
 
-/* ── I. Branch Clinic Cards & Quick Dock ── */
+/* ── J. Branch Clinic Cards & Quick Dock ── */
 .kz-branch-grid .kz-branch {
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 0.3s ease !important;
 }
 
@@ -2586,7 +2729,7 @@ p.section-subhead,
 }
 
 .floating-quick-dock .dock-item {
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 0.25s ease,
                 background 0.25s ease !important;
 }
@@ -2596,17 +2739,29 @@ p.section-subhead,
 }
 
 .floating-quick-dock .dock-scan {
-    animation: kzScanBreath 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite !important;
+    animation: none !important;
 }
 
-/* ── J. Reduced Motion Accessibility Override ── */
+/* ── K. Reduced Motion Accessibility Override ── */
 @media (prefers-reduced-motion: reduce) {
     .pro-anim-active .pro-reveal:not(.is-revealed),
-    .pro-reveal {
+    .pro-reveal,
+    html.kz-motion-ready .kz-reveal-up:not(.kz-in),
+    html.kz-motion-ready .kz-reveal-up {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
         pointer-events: auto !important;
+    }
+
+    html.kz-motion-ready .case-card-pro:not(.is-revealed) .case-img-pair,
+    html.kz-motion-ready .kz-branch:not(.is-revealed) .kz-branch-media,
+    html.kz-motion-ready .case-card-pro:not(.is-revealed) .case-img-pair img,
+    html.kz-motion-ready .kz-branch:not(.is-revealed) .kz-branch-media img,
+    html.kz-motion-ready .results-interactive-wrap:not(.is-revealed) .ba-slider-container .ba-img-after {
+        clip-path: none !important;
+        transform: none !important;
+        transition: none !important;
     }
 
     .hero-copy .hero-eyebrow,
@@ -2616,12 +2771,17 @@ p.section-subhead,
     .hero-copy .hero-h1 .hero-line-3,
     .hero-copy .hero-sub,
     .hero-copy .hero-ctas,
+    .hero-section .hero-slideshow,
+    .hero-section .hero-copy,
+    .kz-cascade-in,
+    .kz-tab-glider,
     .ba-handle,
     .testi-video-card .video-play-btn,
     .floating-quick-dock .dock-scan,
     .hero-btn-primary::after,
     .nav-cta .btn-primary::after {
         animation: none !important;
+        clip-path: none !important;
         transform: none !important;
         transition: none !important;
     }
